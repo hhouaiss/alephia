@@ -354,7 +354,7 @@ const { title = 'Parlons de votre formation.', presetTopics = [] } = Astro.props
       } catch (err) {
         console.error('Formation submit error:', err);
         if (globalError) {
-          globalError.textContent = 'Une erreur est survenue. Réessayez ou écrivez-moi à hassan@alefia.co.';
+          globalError.textContent = 'Une erreur est survenue. Réessayez ou écrivez-moi à hello@alefia.co.';
           globalError.hidden = false;
         }
         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = defaultLabel; }

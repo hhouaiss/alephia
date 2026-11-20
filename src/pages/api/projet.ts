@@ -10,8 +10,8 @@ export const prerender = false;
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 
-// Seule boîte qui reçoit : hassan@alefia.co (en dur, voir /api/formation)
-const CONTACT_EMAIL = 'hassan@alefia.co';
+// Seule boîte qui reçoit : hello@alefia.co (en dur, voir /api/formation)
+const CONTACT_EMAIL = 'hello@alefia.co';
 const FROM_LEAD = `Hassan de Alefia <${CONTACT_EMAIL}>`;
 const FROM_NOTIF = 'Alefia Notifications <notifications@alefia.co>';
 
