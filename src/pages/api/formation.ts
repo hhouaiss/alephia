@@ -9,8 +9,8 @@ export const prerender = false;
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 
-// Seule boîte qui reçoit : hassan@alefia.co. Volontairement en dur, pour qu'une
-// ancienne variable d'environnement ne renvoie pas les demandes vers hello@.
+// Boîte de contact : hassan@alefia.co (IONOS, depuis le 2026-12-04). Volontairement en dur, pour qu'une
+// ancienne variable d'environnement ne renvoie pas les demandes vers une autre adresse.
 const CONTACT_EMAIL = 'hassan@alefia.co';
 const FROM_LEAD = `Hassan de Alefia <${CONTACT_EMAIL}>`;
 const FROM_NOTIF = 'Alefia Notifications <notifications@alefia.co>';

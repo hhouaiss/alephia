@@ -1,0 +1,110 @@
+/*
+Home "conseil IA" (2026-12-04). S'appuie sur alefia.css et studio.css (hero, boutons, apparitions).
+Classes préfixées cs-. Même charte : blanc, bleu Alefia en aplats, ambre en accent, Archivo seul.
+*/
+
+.cs-h1 { max-width: 17ch; }
+
+/* ---------- Hero : le parcours en quatre étapes sur un aplat bleu ---------- */
+.cs-hero-visual { position: relative; padding: 28px 18px 56px; }
+.cs-hero-visual::before { content: ''; position: absolute; inset: 0 0 0 8%; border-radius: 24px; background: var(--blue); }
+@media (min-width: 1024px) { .cs-hero-visual { padding: 48px 0 76px; } .cs-hero-visual::before { inset: 0 -40px 0 14%; } }
+.cs-path { position: relative; z-index: 1; display: grid; gap: 10px; counter-reset: none; }
+@media (min-width: 1024px) { .cs-path { margin-left: 6%; } }
+.cs-path li {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--white); border-radius: 16px; padding: 16px 18px;
+  box-shadow: 0 18px 36px -24px rgba(5, 6, 60, 0.7);
+}
+.cs-path li:nth-child(2) { margin-left: 4%; }
+.cs-path li:nth-child(3) { margin-left: 8%; }
+.cs-path li:nth-child(4) { margin-left: 12%; }
+.cs-path-n {
+  flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--mist); color: var(--blue); font-weight: 800; font-stretch: 118%; font-size: 14px;
+}
+.cs-path li:last-child .cs-path-n { background: var(--amber); color: var(--ink); }
+.cs-path strong { display: block; font-size: 19px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
+.cs-path span:not(.cs-path-n) { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+.cs-hero-tag { max-width: 170px; }
+.st-anim .cs-path li { animation: st-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.st-anim .cs-path li:nth-child(2) { animation-delay: 0.1s; }
+.st-anim .cs-path li:nth-child(3) { animation-delay: 0.2s; }
+.st-anim .cs-path li:nth-child(4) { animation-delay: 0.3s; }
+.st-anim .cs-hero-tag { animation: st-pop 0.5s 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+/* Bandeau outils : plus discret que des logos */
+.cs-tools li { font-size: 17px; }
+
+/* ---------- Constat ---------- */
+.cs-pains-grid { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .cs-pains-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; } }
+.cs-pains li { padding: 22px 0; border-top: 1px solid var(--line); }
+.cs-pains li:last-child { border-bottom: 1px solid var(--line); }
+.cs-pains h3 { font-size: 21px; font-weight: 800; font-stretch: 110%; }
+.cs-pains p { margin-top: 6px; color: var(--ink-2); max-width: 46ch; }
+
+/* ---------- Approche ---------- */
+.cs-pillars { margin-top: 44px; display: grid; gap: 16px; }
+@media (min-width: 760px) { .cs-pillars { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .cs-pillars { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+.cs-pillars > li {
+  display: flex; flex-direction: column; padding: 28px 24px 24px;
+  border: 1.5px solid var(--line); border-radius: 20px; background: var(--white);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cs-pillars > li:hover { border-color: var(--blue); transform: translateY(-2px); }
+.cs-pillar-top { display: flex; align-items: baseline; gap: 12px; }
+.cs-pillar-name { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+.cs-pillars h3 { margin-top: 18px; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.cs-pillar-desc { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+.cs-pillar-out { margin-top: auto; padding-top: 18px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.cs-pillar-out span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+.cs-pillar-link {
+  margin-top: 18px; align-self: flex-start; font-size: 15px; font-weight: 700; color: var(--blue);
+  text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 5px;
+}
+.cs-pillar-link:hover { color: var(--blue-hover); }
+
+/* ---------- Cas clients ---------- */
+.cs-cases { margin-top: 44px; display: grid; gap: 16px; }
+@media (min-width: 1024px) { .cs-cases { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.cs-cases > li { display: flex; flex-direction: column; background: var(--white); border-radius: 20px; padding: 28px 24px 24px; }
+.cs-case-meta { font-size: 14px; color: var(--ink-3); line-height: 1.4; }
+.cs-case-meta span {
+  display: inline-block; margin-right: 8px; padding: 3px 10px; border-radius: 999px;
+  background: var(--blue); color: var(--white); font-size: 12.5px; font-weight: 700;
+}
+.cs-cases h3 { margin-top: 16px; font-size: 22px; font-weight: 800; font-stretch: 108%; line-height: 1.2; letter-spacing: -0.01em; }
+.cs-case-steps { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-case-steps li { padding: 4px 10px; border-radius: 999px; background: var(--mist); font-size: 13px; font-weight: 600; color: var(--blue); }
+.cs-case-body { margin-top: 18px; display: grid; gap: 14px; }
+.cs-case-body dt { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+.cs-case-body dd { margin-top: 4px; font-size: 15.5px; color: var(--ink-2); line-height: 1.45; }
+.cs-case-result {
+  margin-top: auto; padding: 14px 16px; border-radius: 12px;
+  background: #fff4dc; box-shadow: inset 4px 0 0 var(--amber);
+  font-size: 16px; font-weight: 700; line-height: 1.35;
+}
+.cs-case-body + .cs-case-result { margin-top: 20px; }
+@media (min-width: 1024px) { .cs-case-body { flex: 1; } }
+
+/* ---------- À propos ---------- */
+.cs-about { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 900px) { .cs-about { grid-template-columns: 340px 1fr; gap: 64px; } }
+.cs-about-photo { position: relative; max-width: 340px; }
+.cs-about-photo::before { content: ''; position: absolute; inset: 18% 0 0 0; border-radius: 24px; background: var(--blue); }
+.cs-about-photo img { position: relative; width: 100%; height: auto; }
+.cs-about-role { margin-top: 8px; font-weight: 600; color: var(--ink-2); }
+.cs-about-bio { margin-top: 20px; display: grid; gap: 12px; font-size: 17.5px; color: var(--ink-2); max-width: 56ch; }
+.cs-about-links { margin-top: 22px; display: flex; gap: 20px; }
+.cs-about-links a {
+  font-weight: 700; color: var(--blue);
+  text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 5px;
+}
+.cs-reviews li { background: var(--mist); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-path li, .cs-hero-tag { animation: none !important; }
+  .cs-pillars > li { transition: none; }
+}

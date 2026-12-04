@@ -11,8 +11,8 @@ interface Props {
 
 const {
   title,
-  description = "Alefia crée des sites web professionnels pour les TPE, indépendants, artisans et commerçants. Site Express dès 299 € HT, Site Business dès 599 € HT.",
-  image = '/og-studio.jpg',
+  description = "Alefia est une agence de conseil IA. Elle aide les entreprises à comprendre l’IA, cadrer leurs projets, former leurs équipes et construire des solutions IA adaptées à leur métier.",
+  image = '/og-image.jpg',
   noindex = false,
   ogType = 'website',
   breadcrumbs = [],
@@ -35,13 +35,13 @@ const organizationSchema = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: 'Alefia',
-  alternateName: 'Alefia, studio de création de sites web',
+  alternateName: 'Alefia, agence de conseil IA',
   url: SITE,
   logo: `${SITE}/images/brand/alefia-logo.svg`,
   image: ogImage,
   email: 'hassan@alefia.co',
   description:
-    "Alefia est un studio de création de sites web basé à Paris. Il conçoit des sites professionnels pour les TPE, indépendants, artisans et commerçants, livrés en quelques jours, à prix accessible, avec un interlocuteur avant et après la mise en ligne.",
+    "Alefia est une agence de conseil en intelligence artificielle basée à Paris. Elle aide les entreprises à comprendre l’IA, à cadrer leurs projets, à former leurs équipes (formations éligibles OPCO) et à construire des agents IA et des automatisations adaptés à leurs process.",
   founder: {
     '@type': 'Person',
     name: 'Hassan Houaiss',
@@ -59,10 +59,11 @@ const organizationSchema = {
     name: 'France',
   },
   knowsAbout: [
-    'Création de site internet',
-    'Site vitrine pour TPE et artisans',
-    'Webdesign et expérience utilisateur',
-    'Référencement naturel (SEO)',
+    'Conseil en intelligence artificielle',
+    'Cadrage de projets IA',
+    'Formation IA en entreprise',
+    'Agents IA',
+    'Automatisation des process',
   ],
 };
 
