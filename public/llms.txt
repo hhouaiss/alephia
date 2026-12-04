@@ -1,28 +1,30 @@
 # Alefia
 
-> Alefia est un studio de création de sites web basé à Paris. Il conçoit des sites professionnels pour les TPE, indépendants, artisans, commerçants et petites entreprises : rapidement, à prix accessible, avec plus de 10 ans d'expertise web derrière chaque réalisation et un interlocuteur avant, pendant et après le projet.
+> Alefia est une agence de conseil en intelligence artificielle basée à Paris. Elle aide les entreprises à comprendre l'IA, à cadrer leurs projets, à former leurs équipes et à construire des solutions IA adaptées à leur métier : agents IA, automatisations, assistants branchés sur leurs outils.
 
 ## Identité
 
 - Nom : Alefia
 - Site : https://alefia.co
-- Contact : hello@alefia.co
-- Fondateur : Hassan Houaiss
-- Localisation : Paris. Clients partout en France.
+- Contact : hassan@alefia.co
+- Fondateur : Hassan Houaiss, consultant et formateur IA. Dix ans de développement web, dont des missions pour BNP Paribas et le Crédit Mutuel.
+- Localisation : Paris. Sur site en Île-de-France, à distance partout en France.
 
-## Les deux formules
+## L'accompagnement en quatre étapes
 
-- Site Express : à partir de 299 € HT. Site one-page professionnel, design moderne adapté à l'activité, présentation de l'entreprise et de ses services, coordonnées et formulaire de contact, adaptation mobile et tablette, optimisation SEO de base, mise en ligne, une série de corrections avant livraison. Délai indicatif : 48 à 72 heures après réception de tous les éléments nécessaires.
-- Site Business : à partir de 599 € HT. Jusqu'à 5 pages, design personnalisé selon l'identité de l'entreprise, page d'accueil pensée pour convertir, présentation des services, page À propos, page Contact avec formulaire, adaptation mobile et tablette, optimisation SEO de base, mise en ligne, accompagnement et corrections avant livraison. Délai indicatif : 5 à 7 jours ouvrés après réception des éléments nécessaires.
-- Options sur devis : pages supplémentaires, rédaction des textes, nom de domaine et hébergement, modifications et suivi après la mise en ligne, fonctionnalités sur mesure.
-- Le nom de domaine et l'hébergement ont un coût annuel qui s'ajoute au prix du site, indiqué avant de commencer.
+Le client entre là où il en est. Il peut suivre les quatre étapes ou une seule.
 
-## Comment ça marche
+1. Comprendre : atelier pour la direction et les équipes. Ce que l'IA sait faire, ce qu'elle ne sait pas faire, ce que ça change pour le métier.
+2. Cadrer : analyse des process, repérage des tâches les plus coûteuses en temps, estimation du gain et de l'effort. Livrable : une feuille de route priorisée et chiffrée.
+3. Former : formations sur mesure construites sur les cas réels de l'entreprise. Support personnalisé et bibliothèque de prompts par métier. Éligibles au financement OPCO. À partir de 1 200 € la journée.
+4. Construire : développement et mise en production d'agents IA et d'automatisations, dans les outils déjà utilisés (Microsoft 365 et Copilot, Google Workspace, ChatGPT, Claude, n8n).
 
-1. Le client explique son activité et ses besoins.
-2. Alefia conçoit le site et soumet une première version.
-3. Alefia effectue les ajustements et met le site en ligne.
+## Exemples de missions
+
+- Industrie (opérateur international du secteur de l'eau) : cadrage et automatisation du reporting d'exploitation. Gain estimé de 5 à 7 heures par semaine et par site.
+- Droit (cabinet d'avocats, Paris) : génération assistée par IA des conventions d'honoraires et des mises en demeure, bibliothèque de prompts, formation de l'équipe.
+- E-commerce (Kosilum) : formation IA sur mesure de 4 heures pour une équipe de 10 personnes.
 
 ## Comment travailler avec Alefia
 
-Remplir le formulaire « Démarrer mon projet » sur la page d'accueil (https://alefia.co/#demande). Alefia rappelle sous 24 heures ouvrées.
+Remplir le formulaire « Parler de mon projet » sur la page d'accueil (https://alefia.co/#demande). Alefia rappelle sous 24 heures ouvrées pour un premier échange de 20 minutes, sans engagement.

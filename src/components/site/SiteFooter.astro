@@ -1,25 +1,33 @@
 ---
 // Pied de page volontairement court : logo, slogan, liens, email.
-// "studio" : home (offre sites web). "formation" : pages /formation-ia et archive.
+// "conseil" : home (conseil IA). "studio" : archive sites web. "formation" : pages /formation-ia et archive.
 import { CONTACT_EMAIL, SLOGAN } from '../../data/offer';
 import { STUDIO_SLOGAN } from '../../data/studio';
+import { CONSEIL_SLOGAN } from '../../data/conseil';
 import Logo from './Logo.astro';
 
 interface Props {
-  variant?: 'studio' | 'formation';
+  variant?: 'conseil' | 'studio' | 'formation';
 }
 const { variant = 'formation' } = Astro.props;
 const studio = variant === 'studio';
+const conseil = variant === 'conseil';
 ---
 
 <footer class="nl-footer">
   <div class="nl-wrap nl-footer-inner">
     <div class="nl-footer-brand">
       <Logo variant="white" />
-      <p>{studio ? STUDIO_SLOGAN : SLOGAN}</p>
+      <p>{conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
     </div>
     <nav class="nl-footer-links" aria-label="Liens du pied de page">
-      {studio ? (
+      {conseil ? (
+        <>
+          <a href="/#approche">Notre approche</a>
+          <a href="/#cas">Cas clients</a>
+          <a href="/formation-ia">Formations par métier</a>
+        </>
+      ) : studio ? (
         <>
           <a href="/#offres">Nos offres</a>
           <a href="/#faq">Questions fréquentes</a>

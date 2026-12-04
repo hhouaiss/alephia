@@ -2,7 +2,7 @@
 // Règle : rien de fictif. Pas de chiffre, de client ni de témoignage inventé.
 
 export const SITE_URL = 'https://alefia.co';
-export const CONTACT_EMAIL = 'hello@alefia.co';
+export const CONTACT_EMAIL = 'hassan@alefia.co';
 export const PRICE_FROM = '1 200 €';
 export const MALT_URL = 'https://www.malt.fr/profile/hassanhouaiss';
 // Profils LinkedIn et X de Hassan (affichés dans la section formateur)
