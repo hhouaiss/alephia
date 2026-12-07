@@ -12,33 +12,45 @@ interface Props {
 const { variant = 'formation' } = Astro.props;
 const studio = variant === 'studio';
 const conseil = variant === 'conseil';
+const year = new Date().getFullYear();
 ---
 
 <footer class="nl-footer">
-  <div class="nl-wrap nl-footer-inner">
-    <div class="nl-footer-brand">
-      <Logo variant="white" />
-      <p>{conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
-    </div>
-    <nav class="nl-footer-links" aria-label="Liens du pied de page">
-      {conseil ? (
-        <>
-          <a href="/#approche">Notre approche</a>
-          <a href="/#cas">Cas clients</a>
+  <div class="nl-wrap">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <Logo variant="white" />
+        <p>{conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
+      </div>
+      <nav class="nl-footer-links" aria-label="Liens du pied de page">
+        {conseil ? (
+          <>
+            <a href="/#approche">Notre approche</a>
+            <a href="/adv">Saisie des commandes</a>
+            <a href="/#cas">Cas clients</a>
+            <a href="/formation-ia">Formations par métier</a>
+          </>
+        ) : studio ? (
+          <>
+            <a href="/#offres">Nos offres</a>
+            <a href="/#faq">Questions fréquentes</a>
+          </>
+        ) : (
           <a href="/formation-ia">Formations par métier</a>
-        </>
-      ) : studio ? (
-        <>
-          <a href="/#offres">Nos offres</a>
-          <a href="/#faq">Questions fréquentes</a>
-        </>
-      ) : (
-        <a href="/formation-ia">Formations par métier</a>
-      )}
-      <a href="/legal">Mentions légales</a>
-      <a href="/privacy">Confidentialité</a>
-      <button type="button" class="nl-footer-btn" data-cookie-open>Gérer les cookies</button>
-    </nav>
-    <a href={`mailto:${CONTACT_EMAIL}`} class="nl-footer-mail">{CONTACT_EMAIL}</a>
+        )}
+      </nav>
+      <a href={`mailto:${CONTACT_EMAIL}`} class="nl-footer-mail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        {CONTACT_EMAIL}
+      </a>
+    </div>
+    <div class="nl-footer-legal">
+      <p>© {year} Alefia</p>
+      <nav aria-label="Informations légales">
+        <a href="/legal">Mentions légales</a>
+        <a href="/privacy">Confidentialité</a>
+        <button type="button" class="nl-footer-btn" data-cookie-open>Gérer les cookies</button>
+      </nav>
+    </div>
   </div>
 </footer>
