@@ -1,0 +1,142 @@
+/*
+Landing /adv (2026-12-07). S'appuie sur alefia.css et studio.css (hero, boutons, apparitions).
+Classes préfixées adv-. Même charte : blanc, bleu Alefia en aplats, ambre en accent, Archivo seul.
+*/
+
+.adv-h1 { max-width: 18ch; font-size: clamp(36px, 3.8vw, 54px); }
+
+/* ---------- Hero : email → brouillon ERP, sur un aplat bleu ---------- */
+.adv-demo { position: relative; padding: 28px 18px 64px; display: grid; gap: 12px; }
+.adv-demo::before { content: ''; position: absolute; inset: 0 0 0 8%; border-radius: 24px; background: var(--blue); }
+@media (min-width: 1024px) { .adv-demo { padding: 44px 0 76px 8%; } .adv-demo::before { inset: 0 -40px 0 14%; } }
+.adv-demo > * { position: relative; z-index: 1; }
+
+.adv-mail, .adv-erp {
+  background: var(--white); border-radius: 16px; padding: 16px 18px;
+  box-shadow: 0 18px 36px -24px rgba(5, 6, 60, 0.7);
+}
+.adv-mail { width: 88%; }
+.adv-erp { width: 92%; margin-left: auto; }
+.adv-mail-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.adv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+.adv-mail-subject { margin-top: 6px; font-size: 17px; font-weight: 800; font-stretch: 110%; }
+.adv-mail-body { margin-top: 4px; font-size: 14.5px; color: var(--ink-2); line-height: 1.4; }
+.adv-mail-file {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 8px; background: var(--mist); font-size: 13.5px; font-weight: 600;
+}
+.adv-mail-file span { padding: 2px 6px; border-radius: 4px; background: #c62828; color: var(--white); font-size: 11px; font-weight: 800; }
+
+.adv-arrow { display: flex; align-items: center; gap: 10px; padding-left: 18px; color: var(--white); font-size: 14px; font-weight: 600; }
+.adv-arrow svg { flex-shrink: 0; color: var(--amber); }
+
+.adv-erp-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800; }
+.adv-erp-tag { padding: 3px 10px; border-radius: 999px; background: #fff4dc; color: #8a5a00; font-size: 12px; font-weight: 700; }
+.adv-erp ul { margin-top: 10px; display: grid; gap: 6px; }
+.adv-erp li {
+  display: grid; grid-template-columns: 1fr auto 96px; gap: 10px; align-items: center;
+  padding: 8px 10px; border-radius: 8px; background: var(--mist); font-size: 13.5px;
+}
+.adv-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adv-qty { font-weight: 700; text-align: right; }
+.adv-state { justify-self: end; padding: 2px 8px; border-radius: 999px; background: #e5f4e4; color: #1b6b2a; font-size: 12px; font-weight: 700; }
+.adv-erp li.is-warn { background: #fff4dc; box-shadow: inset 3px 0 0 var(--amber); }
+.adv-erp li.is-warn .adv-state { background: var(--amber); color: var(--ink); }
+.adv-erp-foot { margin-top: 12px; text-align: right; }
+.adv-btn-fake { display: inline-block; padding: 8px 14px; border-radius: 10px; background: var(--blue); color: var(--white); font-size: 13.5px; font-weight: 700; }
+.adv-tag { left: 0; bottom: 14px; max-width: 190px; }
+@media (min-width: 1024px) { .adv-tag { left: -12px; } }
+
+.st-anim .adv-mail { animation: st-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.st-anim .adv-arrow { animation: st-rise 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.st-anim .adv-erp { animation: st-rise 0.7s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.st-anim .adv-tag { animation: st-pop 0.5s 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+.adv-demo { display: none; }
+@media (min-width: 768px) { .adv-demo { display: grid; } }
+
+/* ---------- Problème ---------- */
+.adv-pains-grid { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .adv-pains-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; } }
+.adv-pains li { padding: 22px 0; border-top: 1px solid var(--line); }
+.adv-pains li:last-child { border-bottom: 1px solid var(--line); }
+.adv-pains h3 { font-size: 21px; font-weight: 800; font-stretch: 110%; }
+.adv-pains p { margin-top: 6px; color: var(--ink-2); max-width: 50ch; }
+
+/* ---------- Fonctionnement ---------- */
+.adv-steps { margin-top: 44px; display: grid; gap: 16px; counter-reset: none; }
+@media (min-width: 760px) { .adv-steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .adv-steps { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+.adv-steps > li { padding: 26px 22px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--white); }
+.adv-steps > li:last-child { border-color: var(--blue); }
+.adv-step-n {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--mist); color: var(--blue); font-weight: 800; font-stretch: 118%;
+}
+.adv-steps > li:last-child .adv-step-n { background: var(--amber); color: var(--ink); }
+.adv-steps h3 { margin-top: 16px; font-size: 20px; font-weight: 800; font-stretch: 108%; }
+.adv-steps p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+.adv-inputs { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.adv-inputs p { font-size: 14px; color: var(--ink-3); margin-right: 6px; }
+.adv-inputs ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.adv-inputs li { padding: 6px 12px; border-radius: 999px; background: var(--mist); font-size: 14px; font-weight: 600; color: var(--blue); }
+
+/* ---------- Calculateur ---------- */
+.adv-calc-grid { display: grid; gap: 36px; }
+@media (min-width: 1024px) { .adv-calc-grid { grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; } }
+.adv-calc { display: grid; gap: 16px; }
+@media (min-width: 760px) { .adv-calc { grid-template-columns: 1fr 1fr; gap: 18px; } }
+.adv-calc-inputs { display: grid; gap: 22px; padding: 26px 22px; border-radius: 20px; background: var(--white); }
+.adv-range { display: grid; gap: 10px; }
+.adv-range-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; }
+.adv-range output { font-size: 20px; font-weight: 800; font-stretch: 112%; color: var(--blue); white-space: nowrap; }
+.adv-range input[type="range"] {
+  --pct: 50%;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(to right, var(--blue) var(--pct), #d9dcef var(--pct));
+}
+.adv-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--white); border: 4px solid var(--blue); box-shadow: 0 2px 6px rgba(5, 6, 60, 0.3);
+}
+.adv-range input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 4px solid var(--blue);
+}
+.adv-range input[type="range"]:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+
+.adv-calc-result { display: flex; flex-direction: column; gap: 18px; padding: 26px 22px; border-radius: 20px; background: var(--blue); color: var(--white); }
+.adv-result-main { font-size: 18px; line-height: 1.35; }
+.adv-result-main strong { display: block; font-size: 56px; line-height: 1; font-weight: 900; font-stretch: 120%; letter-spacing: -0.02em; color: var(--amber); }
+.adv-result-list { display: grid; gap: 10px; }
+.adv-result-list div { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.adv-result-list dt { font-size: 14.5px; color: rgba(255, 255, 255, 0.78); }
+.adv-result-list dd { font-weight: 800; white-space: nowrap; }
+.adv-calc-result .nl-btn { margin-top: auto; background: var(--amber); color: var(--ink); }
+.adv-calc-result .nl-btn:hover { background: var(--amber-soft); }
+.adv-calc-note { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Offre ---------- */
+.adv-offers { margin-top: 44px; display: grid; gap: 16px; }
+@media (min-width: 960px) { .adv-offers { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; } }
+.adv-offers > li { display: flex; flex-direction: column; padding: 28px 24px 24px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--white); }
+.adv-offers > li.is-featured { border: 2px solid var(--blue); box-shadow: 0 24px 48px -32px rgba(16, 17, 139, 0.6); }
+.adv-offer-step { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+.is-featured .adv-offer-step { color: var(--blue); }
+.adv-offers h3 { margin-top: 8px; font-size: 26px; font-weight: 800; font-stretch: 112%; }
+.adv-offer-price { margin-top: 14px; font-size: 22px; font-weight: 800; color: var(--blue); }
+.adv-offer-unit { margin-top: 2px; font-size: 14px; color: var(--ink-3); }
+.adv-offer-desc { margin: 16px 0 22px; font-size: 16px; color: var(--ink-2); flex: 1; }
+
+.adv-scope { margin-top: 40px; display: grid; gap: 16px; }
+@media (min-width: 760px) { .adv-scope { grid-template-columns: 1fr 1fr; gap: 18px; } }
+.adv-scope > div { padding: 24px 22px; border-radius: 20px; background: var(--mist); }
+.adv-scope h3 { font-size: 18px; font-weight: 800; }
+.adv-scope ul { margin-top: 12px; display: grid; gap: 8px; }
+.adv-scope li { position: relative; padding-left: 28px; font-size: 16px; color: var(--ink-2); }
+.adv-scope li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.adv-yes li::before { content: '✓'; color: var(--blue); }
+.adv-no li::before { content: '✕'; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .adv-mail, .adv-arrow, .adv-erp, .adv-tag { animation: none !important; }
+}

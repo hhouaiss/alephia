@@ -432,19 +432,32 @@ html { scroll-behavior: smooth; }
 .nl-btn-amber:hover { background: #ffb733; }
 
 /* ---------- Pied de page ---------- */
-.nl-footer { background: var(--ink); color: rgba(255, 255, 255, 0.66); font-size: 15px; padding: 44px 0 110px; }
-@media (min-width: 768px) { .nl-footer { padding-bottom: 44px; } }
-.nl-footer-inner { display: grid; gap: 24px; }
-@media (min-width: 900px) { .nl-footer-inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; } }
-.nl-footer-brand p { margin-top: 4px; }
-.nl-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.nl-footer-links a, .nl-footer-btn { white-space: nowrap; }
-@media (min-width: 1100px) { .nl-footer-links { flex-wrap: nowrap; } }
-@media (min-width: 900px) { .nl-footer-links { justify-content: center; } }
-.nl-footer-btn { color: inherit; font: inherit; }
-.nl-footer-links a, .nl-footer-btn, .nl-footer-mail { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.15s, text-decoration-color 0.15s; }
-.nl-footer-links a:hover, .nl-footer-btn:hover, .nl-footer-mail:hover { color: var(--white); text-decoration-color: var(--amber); }
-.nl-footer-mail { font-weight: 600; color: var(--white); }
+.nl-footer { background: var(--ink); color: rgba(255, 255, 255, 0.66); font-size: 15px; padding: 48px 0 110px; }
+@media (min-width: 768px) { .nl-footer { padding-bottom: 32px; } }
+.nl-footer-inner { display: grid; gap: 28px; }
+@media (min-width: 900px) { .nl-footer-inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; } }
+.nl-footer-brand p { margin-top: 10px; max-width: 30ch; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.5); }
+.nl-footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; font-weight: 600; }
+.nl-footer-links a { color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+@media (min-width: 900px) { .nl-footer-links { justify-content: center; gap: 10px 22px; } }
+@media (min-width: 1200px) { .nl-footer-links { flex-wrap: nowrap; } }
+.nl-footer-mail {
+  display: inline-flex; align-items: center; gap: 10px; justify-self: start;
+  padding: 11px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.22);
+  font-size: 15px; font-weight: 700; color: var(--white);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.nl-footer-mail svg { color: var(--amber); flex-shrink: 0; }
+.nl-footer-mail:hover { border-color: var(--amber); background: rgba(255, 255, 255, 0.06); }
+.nl-footer-legal {
+  margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+  font-size: 13px; color: rgba(255, 255, 255, 0.45);
+}
+.nl-footer-legal nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.nl-footer-legal a, .nl-footer-btn { color: inherit; font: inherit; white-space: nowrap; }
+.nl-footer-links a, .nl-footer-legal a, .nl-footer-btn { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.15s, text-decoration-color 0.15s; }
+.nl-footer-links a:hover, .nl-footer-legal a:hover, .nl-footer-btn:hover { color: var(--white); text-decoration-color: var(--amber); }
 
 /* ---------- Retour en haut ---------- */
 .nl-totop {
@@ -566,3 +579,36 @@ html.has-cookie-banner .nl-sticky, html.has-cookie-banner .nl-totop { visibility
 .nl-legal a:not(.nl-btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .nl-legal-date { margin-top: 48px; font-size: 14px; color: var(--ink-3); }
 .nl-legal .lead { margin-top: 8px; font-size: 19px; color: var(--ink-2); }
+
+/* ---------- Bandeau de logos qui défilent (LogoMarquee.astro) ---------- */
+.nl-logos {
+  margin-top: 56px; padding: 24px 0; display: grid; gap: 18px; align-items: center;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+@media (max-width: 767px) { .nl-logos { margin-top: 40px; } }
+@media (min-width: 1024px) { .nl-logos { grid-template-columns: 220px 1fr; gap: 40px; } }
+.nl-logos > p { font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+.nl-logos > p span { opacity: 0.8; }
+.nl-logos-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.nl-logos-track {
+  display: flex; align-items: center; gap: 56px; width: max-content;
+  animation: nl-logos var(--duration, 30s) linear infinite;
+}
+.nl-logos-viewport:hover .nl-logos-track { animation-play-state: paused; }
+.nl-logos-track li {
+  flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 44px;
+  filter: grayscale(1); opacity: 0.7; transition: filter 0.2s, opacity 0.2s;
+}
+.nl-logos-track li:hover { filter: none; opacity: 1; }
+.nl-logos-track img { width: auto; max-width: none; }
+.nl-logos-track span { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+/* Décale d'une copie exactement (gap compris) : la copie suivante reprend la place de la première */
+@keyframes nl-logos { to { transform: translateX(calc((-100% - 56px) / var(--copies, 2))); } }
+@media (prefers-reduced-motion: reduce) {
+  .nl-logos-track { animation: none; flex-wrap: wrap; width: auto; gap: 20px 40px; }
+  .nl-logos-track li[aria-hidden] { display: none; }
+}

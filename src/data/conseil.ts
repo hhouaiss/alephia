@@ -46,7 +46,14 @@ export const pains = [
 ];
 
 // Outils cités sur le profil Malt. On travaille avec ce que le client utilise déjà.
-export const TOOLS = ['Microsoft 365 et Copilot', 'Google Workspace', 'ChatGPT', 'Claude', 'n8n'];
+// Logos officiels (public/images/tools, Wikimedia Commons). label : nom écrit à côté quand le fichier n'est qu'un symbole.
+export const TOOLS = [
+  { name: 'Microsoft 365 et Copilot', src: '/images/tools/m365.svg', h: 30, label: 'Microsoft 365 et Copilot' },
+  { name: 'Google Workspace', src: '/images/tools/gworkspace.svg', h: 24 },
+  { name: 'ChatGPT', src: '/images/tools/chatgpt.svg', h: 28, label: 'ChatGPT' },
+  { name: 'Claude', src: '/images/tools/claude.svg', h: 28 },
+  { name: 'n8n', src: '/images/tools/n8n.svg', h: 54 },
+];
 
 export const cases = [
   {

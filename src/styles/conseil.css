@@ -7,6 +7,7 @@ Classes préfixées cs-. Même charte : blanc, bleu Alefia en aplats, ambre en a
 
 /* ---------- Hero : le parcours en quatre étapes sur un aplat bleu ---------- */
 .cs-hero-visual { position: relative; padding: 28px 18px 56px; }
+@media (max-width: 767px) { .cs-hero-visual { display: none; } }
 .cs-hero-visual::before { content: ''; position: absolute; inset: 0 0 0 8%; border-radius: 24px; background: var(--blue); }
 @media (min-width: 1024px) { .cs-hero-visual { padding: 48px 0 76px; } .cs-hero-visual::before { inset: 0 -40px 0 14%; } }
 .cs-path { position: relative; z-index: 1; display: grid; gap: 10px; counter-reset: none; }
@@ -34,7 +35,7 @@ Classes préfixées cs-. Même charte : blanc, bleu Alefia en aplats, ambre en a
 .st-anim .cs-hero-tag { animation: st-pop 0.5s 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 
 /* Bandeau outils : plus discret que des logos */
-.cs-tools li { font-size: 17px; }
+
 
 /* ---------- Constat ---------- */
 .cs-pains-grid { display: grid; gap: 32px; }
@@ -108,3 +109,12 @@ Classes préfixées cs-. Même charte : blanc, bleu Alefia en aplats, ambre en a
   .cs-path li, .cs-hero-tag { animation: none !important; }
   .cs-pillars > li { transition: none; }
 }
+
+/* Lien vers la landing /adv (saisie des commandes, négoce B2B) */
+.cs-adv-link {
+  margin-top: 22px; display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline;
+  padding: 10px 14px; border-radius: 12px; background: #fff4dc; box-shadow: inset 4px 0 0 var(--amber);
+  font-size: 15px; color: var(--ink); transition: background 0.2s ease;
+}
+.cs-adv-link:hover { background: #ffe9bd; }
+.cs-adv-link strong { font-weight: 800; }

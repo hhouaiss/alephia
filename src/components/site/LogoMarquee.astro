@@ -1,0 +1,38 @@
+---
+// Bandeau de logos officiels qui défile en boucle (home, /adv). Styles : .nl-logos dans alefia.css.
+// La liste est répétée `copies` fois ; l'animation décale d'exactement une copie, d'où une boucle sans à-coup.
+export interface MarqueeLogo {
+  name: string;
+  alt?: string;
+  src: string;
+  /** hauteur d'affichage en px, ajustée à l'œil selon les marges du fichier */
+  h: number;
+  /** nom affiché à côté quand le fichier n'est qu'un symbole */
+  label?: string;
+}
+
+interface Props {
+  label: string;
+  note?: string;
+  logos: MarqueeLogo[];
+}
+
+const { label, note, logos } = Astro.props;
+// Peu de logos : plus de copies pour que la piste dépasse toujours la largeur visible.
+const copies = logos.length < 7 ? 4 : 2;
+const seconds = Math.round(logos.length * 4.5);
+---
+
+<div class="nl-logos">
+  <p>{label}{note && <>, <span>{note}</span></>}</p>
+  <div class="nl-logos-viewport">
+    <ul class="nl-logos-track" style={`--copies:${copies};--duration:${seconds}s`}>
+      {Array.from({ length: copies }, (_, copy) => logos.map((l) => (
+        <li aria-hidden={copy > 0 ? 'true' : undefined}>
+          <img src={l.src} alt={copy === 0 && !l.label ? (l.alt ?? l.name) : ''} style={`height:${l.h}px`} decoding="async" />
+          {l.label && <span>{l.label}</span>}
+        </li>
+      )))}
+    </ul>
+  </div>
+</div>

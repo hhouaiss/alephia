@@ -7,6 +7,7 @@ import { LINKEDIN_URL, MALT_URL, faqSchema, reviews, SITE_URL } from '../data/of
 import { FORM_ANCHOR, TOOLS, cases, conseilFaq, pains, pillars } from '../data/conseil';
 import '../styles/studio.css';
 import '../styles/conseil.css';
+import LogoMarquee from '../components/site/LogoMarquee.astro';
 
 // Home depuis le 2026-12-04 : agence de conseil IA (comprendre, cadrer, former, construire).
 // Contenu tiré du profil Malt de Hassan. Une seule conversion : le formulaire #demande (POST /api/conseil).
@@ -96,6 +97,7 @@ const serviceSchema = {
             <li><strong>Missions réelles</strong> en industrie, droit et e-commerce</li>
             <li><strong>Formations éligibles</strong> OPCO</li>
           </ul>
+          <a href="/adv" class="cs-adv-link st-reveal" data-cta="hero-adv"><strong>Distributeurs, grossistes :</strong> on automatise la saisie de vos commandes <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="cs-hero-visual">
@@ -115,12 +117,7 @@ const serviceSchema = {
       </div>
 
       <div class="nl-wrap">
-        <div class="st-brands cs-tools">
-          <p>On travaille avec les outils que vous utilisez déjà</p>
-          <ul>
-            {TOOLS.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
+        <LogoMarquee label="On travaille avec les outils que vous utilisez déjà" logos={TOOLS} />
       </div>
     </section>
 
