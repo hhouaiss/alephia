@@ -1,292 +1,411 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Logo from '../components/site/Logo.astro';
-import SectionFaq from '../components/site/SectionFaq.astro';
-import ConseilForm from '../components/site/ConseilForm.astro';
-import { LINKEDIN_URL, MALT_URL, faqSchema, reviews, SITE_URL } from '../data/offer';
-import { FORM_ANCHOR, TOOLS, cases, conseilFaq, pains, pillars } from '../data/conseil';
+import { CONTACT_EMAIL, MALT_URL, SITE_URL, reviews } from '../data/offer';
+import { NEED_CHOICES } from '../lib/proximiteLead';
+import {
+  CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR,
+  example, included, mottos, services, steps,
+} from '../data/proximite';
 import '../styles/studio.css';
-import '../styles/conseil.css';
-import LogoMarquee from '../components/site/LogoMarquee.astro';
+import '../styles/proximite.css';
 
-// Home depuis le 2026-12-04 : agence de conseil IA (comprendre, cadrer, former, construire).
-// Contenu tiré du profil Malt de Hassan. Une seule conversion : le formulaire #demande (POST /api/conseil).
-// Ancienne home "studio web" archivée sur /archive/studio-web (noindex).
-
-const seoTitle = 'Agence de conseil IA pour les entreprises : cadrage, formation, agents IA | Alefia';
-const seoDescription = 'Alefia aide les entreprises à comprendre l’IA, cadrer leurs projets, former leurs équipes et construire des agents IA et des automatisations adaptés à leur métier. Formations éligibles OPCO.';
-
-const navLinks = [
-  { href: '#approche', label: 'Approche' },
-  { href: '#cas', label: 'Cas clients' },
-  { href: '#apropos', label: 'À propos' },
-  { href: '#faq', label: 'FAQ' },
-];
-
-// Correspondance étape → besoin pré-coché dans le formulaire
-const needFor: Record<string, string> = {
-  comprendre: 'Comprendre ce que l’IA peut faire pour nous',
-  cadrer: 'Cadrer un projet IA',
-  former: 'Former mon équipe',
-  construire: 'Construire une solution IA',
-};
-
+// Home depuis le 2026-12-09 : Alefia, partenaire IA de proximité en Île-de-France (60 € HT/h).
+// Ancienne home conseil IA archivée sur /archive/conseil (noindex).
+// Une seule promesse, un prix affiché, un formulaire court (POST /api/coup-de-main).
+const seoTitle = 'Besoin d’un coup de main avec l’IA ? On vient. | Alefia, Île-de-France';
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Conseil, formation et développement IA',
+  name: 'Accompagnement IA de proximité',
   provider: { '@id': `${SITE_URL}/#organization` },
-  areaServed: { '@type': 'Country', name: 'France' },
-  audience: { '@type': 'BusinessAudience', name: 'TPE, PME et ETI' },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Accompagnement IA',
-    itemListElement: pillars.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })),
+  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  audience: { '@type': 'BusinessAudience', name: 'Indépendants, commerçants, TPE et PME' },
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
   },
 };
+const seoDescription = 'Alefia aide les indépendants et les petites entreprises d’Île-de-France à se servir de l’IA : prise en main, automatisations, assistants. Sur place ou à distance, 60 € HT de l’heure, sans abonnement.';
 ---
 
 <SiteLayout
   title={seoTitle}
   description={seoDescription}
-  variant="home-conseil"
-  ctaHref={FORM_ANCHOR}
-  stickyLabel="Parler de mon projet"
-  footer="conseil"
+  variant="proximite"
+  ctaHref={PX_FORM_ANCHOR}
+  stickyLabel="Être rappelé sous 24 h"
+  footer="proximite"
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(conseilFaq))} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <script slot="head" is:inline>
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('st-anim');
-  </script>
-
-  <!-- ============ BARRE DU HAUT ============ -->
-  <header class="nl-top" slot="header">
+  <header class="nl-top px-top" slot="header">
     <div class="nl-wrap nl-top-inner">
-      <Logo href="#top" />
-      <nav class="nl-nav" id="nl-nav" aria-label="Sections de la page">
-        <ul>
-          {navLinks.map((l) => <li><a href={l.href} data-nav>{l.label}</a></li>)}
-        </ul>
-      </nav>
-      <div class="nl-top-right">
-        <a href={FORM_ANCHOR} class="nl-top-cta" data-cta="header"><span class="st-cta-long">Parler de mon projet</span><span class="st-cta-short" aria-hidden="true">Contact</span></a>
-        <button type="button" class="nl-burger" id="nl-burger" aria-expanded="false" aria-controls="nl-nav">
-          <span class="nl-burger-icon" aria-hidden="true"></span>
-          <span class="nl-sr">Ouvrir le menu</span>
-        </button>
+      <div class="px-top-left">
+        <Logo href="#top" />
+        <a href="#qui" class="px-top-who">
+          <span class="px-top-who-text"><strong>Hassan, fondateur</strong><span>Votre expert IA local</span></span>
+        </a>
       </div>
+      <nav class="nl-top-right" aria-label="Accès rapide">
+        <a href="#prix" class="px-top-link" data-cta="header-tarif">Tarif <strong>60&nbsp;€/h</strong></a>
+        <a href={PX_FORM_ANCHOR} class="nl-top-cta px-top-cta" data-cta="header">Être rappelé</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="nl-hero st-hero">
-      <div class="nl-wrap st-hero-grid">
-        <div class="st-hero-text">
-          <p class="nl-kicker st-reveal">Agence de conseil en intelligence artificielle</p>
-          <h1 class="nl-h1 cs-h1 st-reveal">Passez de «&nbsp;on teste ChatGPT&nbsp;» à <span class="nl-hl">l’IA dans vos process.</span></h1>
-          <p class="nl-lead st-lead st-reveal">
-            Alefia aide les entreprises à comprendre l’IA, à cadrer leurs projets, à former leurs équipes et à construire les solutions adaptées à leur métier. Un seul interlocuteur, du premier atelier à la mise en production.
-          </p>
-          <div class="st-hero-ctas st-reveal">
-            <a href={FORM_ANCHOR} class="nl-btn" data-cta="hero-projet">Parler de mon projet <span aria-hidden="true">→</span></a>
-            <a href="#approche" class="nl-btn st-btn-ghost" data-cta="hero-approche">Voir notre approche</a>
+  <main id="top" class="px">
+    <!-- ============ 1. HERO ============ -->
+    <section class="nl-hero px-hero">
+      <div class="nl-wrap px-hero-grid">
+        <div class="px-hero-text">
+          <p class="px-kicker">L’IA près de chez vous · Île-de-France</p>
+          <h1 class="nl-h1 px-h1">Besoin d’un coup de main avec l’IA&nbsp;? <span class="nl-hl">On vient.</span></h1>
+          <p class="px-lead">On vous aide à utiliser l’IA pour gagner du temps et vous simplifier le quotidien.</p>
+          <p class="px-lead-2">Indépendant, commerçant ou dirigeant&nbsp;: on vient chez vous, dans vos locaux, ou on travaille à distance.</p>
+          <div class="px-hero-ctas">
+            <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
           </div>
-          <ul class="st-hero-proof st-reveal">
-            <li><strong>Missions réelles</strong> en industrie, droit et e-commerce</li>
-            <li><strong>Formations éligibles</strong> OPCO</li>
-          </ul>
-          <a href="/adv" class="cs-adv-link st-reveal" data-cta="hero-adv"><strong>Distributeurs, grossistes :</strong> on automatise la saisie de vos commandes <span aria-hidden="true">→</span></a>
+          <div class="px-models">
+            <p class="px-models-label">On vous aide à tirer le meilleur de</p>
+            <ul class="px-models-list">
+              <li><img src="/images/tools/chatgpt.svg" alt="ChatGPT" width="18" height="18" /><span aria-hidden="true">ChatGPT</span></li>
+              <li><img src="/images/tools/claude.svg" alt="Claude" width="70" height="15" class="px-model-wordmark" /></li>
+              <li><img src="/images/tools/gemini.svg" alt="Gemini" width="18" height="18" /><span aria-hidden="true">Gemini</span></li>
+              <li><img src="/images/tools/m365.svg" alt="Copilot" width="18" height="18" /><span aria-hidden="true">Copilot</span></li>
+              <li><img src="/images/tools/mistral.svg" alt="Mistral" width="18" height="18" /><span aria-hidden="true">Mistral</span></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="cs-hero-visual">
-          <ol class="cs-path" aria-label="Notre accompagnement en quatre étapes">
-            {pillars.map((p, i) => (
-              <li>
-                <span class="cs-path-n" aria-hidden="true">0{i + 1}</span>
-                <div>
-                  <strong>{p.name}</strong>
-                  <span>{p.out}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p class="st-hero-tag cs-hero-tag"><strong>Vous entrez</strong> là où vous en êtes.</p>
+        <div class="px-hero-visual">
+          <div class="px-hero-photo">
+            <img src="/images/team/hassan-hero.webp" alt="Hassan, fondateur d’Alefia" width="800" height="800" fetchpriority="high" />
+          </div>
+          <a href="#prix" class="px-sticker" data-cta="hero-prix">
+            <span class="px-sticker-amount">{PRICE_HT}&nbsp;€</span>
+            <span class="px-sticker-unit">HT / heure</span>
+            <span class="px-sticker-sub">Sans abonnement</span>
+          </a>
+          <p class="px-hero-cap"><strong>Hassan</strong>, fondateur.<br />C’est lui qui vient.</p>
         </div>
-      </div>
-
-      <div class="nl-wrap">
-        <LogoMarquee label="On travaille avec les outils que vous utilisez déjà" logos={TOOLS} />
       </div>
     </section>
 
-    <!-- ============ CONSTAT ============ -->
-    <section class="nl-section nl-mist" id="constat">
-      <div class="nl-wrap cs-pains-grid">
-        <div class="st-head">
-          <p class="nl-kicker">Le constat</p>
-          <h2 class="nl-h2">Tout le monde a testé. Peu ont changé leur façon de travailler.</h2>
-        </div>
-        <ul class="cs-pains">
-          {pains.map((p) => (
-            <li class="st-reveal">
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <!-- Bandeau de phrases signature -->
+    <div class="px-band" aria-label="Notre état d’esprit">
+      <ul class="px-band-track">
+        {[...mottos, ...mottos].map((m, i) => <li aria-hidden={i >= mottos.length ? 'true' : undefined}>{m}</li>)}
+      </ul>
+    </div>
 
-    <!-- ============ APPROCHE ============ -->
-    <section class="nl-section" id="approche">
+    <!-- ============ 3. CE QU'ON FAIT ============ -->
+    <section class="nl-section px-cream" id="services">
       <div class="nl-wrap">
-        <div class="st-head">
-          <p class="nl-kicker">Notre approche</p>
-          <h2 class="nl-h2">Comprendre, cadrer, former, construire.</h2>
-          <p class="st-head-lead">Quatre étapes, un même interlocuteur. Vous pouvez tout faire avec nous, ou seulement ce dont vous avez besoin.</p>
+        <div class="px-head">
+          <h2 class="nl-h2">On ne va pas vous faire un cours sur l’IA. On va faire quelque chose d’utile.</h2>
         </div>
-
-        <ol class="cs-pillars">
-          {pillars.map((p, i) => (
-            <li class="st-reveal" id={`etape-${p.id}`}>
-              <p class="cs-pillar-top">
-                <span class="st-pillar-n" aria-hidden="true">0{i + 1}</span>
-                <span class="cs-pillar-name">{p.name}</span>
-              </p>
-              <h3>{p.title}</h3>
-              <p class="cs-pillar-desc">{p.desc}</p>
-              <p class="cs-pillar-out"><span>Ce que vous obtenez</span>{p.out}</p>
-              <a href={FORM_ANCHOR} class="cs-pillar-link" data-need={needFor[p.id]} data-cta={`etape-${p.id}`}>
-                En parler <span aria-hidden="true">→</span>
-              </a>
+        <ol class="px-services">
+          {services.map((s, i) => (
+            <li>
+              <p class="px-service-n">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <p class="px-example"><span>Par exemple</span>{s.example}</p>
             </li>
           ))}
         </ol>
+
+        <div class="px-how">
+          <p class="px-how-title">Comment ça se passe&nbsp;?</p>
+          <ol class="px-how-steps">
+            {steps.map((s, i) => (
+              <li>
+                <span class="px-step-n" aria-hidden="true">{i + 1}</span>
+                <div><strong>{s.title}</strong><span>{s.desc}</span></div>
+              </li>
+            ))}
+          </ol>
+          <p class="px-how-sign">Pas de grands discours. Pas de projet à rallonge. On avance à votre rythme.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CAS CLIENTS ============ -->
-    <section class="nl-section nl-mist" id="cas">
-      <div class="nl-wrap">
-        <div class="st-head">
-          <p class="nl-kicker">Cas clients</p>
-          <h2 class="nl-h2">Des missions réelles. Des résultats concrets.</h2>
+    <!-- ============ 5. QUI ============ -->
+    <section class="nl-section px-ink" id="qui">
+      <div class="nl-wrap px-who">
+        <div class="px-who-photo px-hero-photo">
+          <img src="/images/team/hassan-hero.webp" alt="Hassan Houaiss, fondateur d’Alefia" width="800" height="800" loading="lazy" />
         </div>
-
-        <ul class="cs-cases">
-          {cases.map((c) => (
-            <li class="st-reveal">
-              <p class="cs-case-meta"><span>{c.sector}</span>{c.client}</p>
-              <h3>{c.title}</h3>
-              <ul class="cs-case-steps" aria-label="Étapes réalisées">
-                {c.steps.map((s) => <li>{s}</li>)}
-              </ul>
-              <dl class="cs-case-body">
-                <div><dt>Le point de départ</dt><dd>{c.before}</dd></div>
-                <div><dt>Ce qu’on a fait</dt><dd>{c.done}</dd></div>
-              </dl>
-              <p class="cs-case-result">{c.result}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="st-note">Le client industriel est cité de façon anonyme, à sa demande. Gain estimé lors du cadrage.</p>
+        <div class="px-who-text">
+          <h2 class="nl-h2">Derrière Alefia, il y a un humain. Et il vous rappelle.</h2>
+          <div class="px-who-bio">
+            <p>Je suis Hassan, fondateur d’Alefia.</p>
+            <p>J’ai passé 10 ans dans le digital, notamment pour de grandes banques comme BNP Paribas, Hello bank! et le Crédit Mutuel. Depuis, je forme et j’accompagne des équipes sur l’IA.</p>
+            <p>Aujourd’hui, je veux faire quelque chose de plus simple&nbsp;: aider les entrepreneurs et les petites entreprises à profiter concrètement de ces outils.</p>
+            <p>Pas besoin d’être une grande entreprise pour avoir les bons outils. Et pas besoin de comprendre comment tout fonctionne pour en profiter.</p>
+          </div>
+          <p class="px-who-sign">Hassan Houaiss · Fondateur d’Alefia</p>
+          <a href={PX_FORM_ANCHOR} class="nl-btn px-btn-amber" data-cta="qui">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ À PROPOS ============ -->
-    <section class="nl-section" id="apropos">
+    <!-- ============ AVIS (Malt, mot pour mot) ============ -->
+    <section class="nl-section px-cream" id="avis">
       <div class="nl-wrap">
-        <div class="cs-about">
-          <div class="cs-about-photo">
-            <img src="/images/team/hassan-hero.webp" alt="Hassan Houaiss, fondateur d’Alefia" width="800" height="800" loading="lazy" />
-          </div>
-          <div>
-            <p class="nl-kicker">Qui est derrière Alefia</p>
-            <h2 class="nl-h2">Hassan Houaiss</h2>
-            <p class="cs-about-role">Fondateur d’Alefia, consultant et formateur IA</p>
-            <div class="cs-about-bio">
-              <p>Dix ans de développement web, dont de longues missions pour de grands comptes bancaires, chez BNP Paribas et au Crédit Mutuel.</p>
-              <p>Aujourd’hui, j’aide les entreprises à faire entrer l’IA dans leurs process : je cadre, je forme, et je construis des agents IA qui tournent en production.</p>
-              <p>Vous parlez à la personne qui fait le travail, du premier appel à la livraison.</p>
-            </div>
-            <p class="cs-about-links">
-              <a href={MALT_URL} target="_blank" rel="noopener noreferrer">Profil Malt</a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-          </div>
+        <div class="px-head px-head-row">
+          <h2 class="nl-h2">Ce qu’en disent ceux qui ont travaillé avec Hassan.</h2>
+          <a href={MALT_URL} target="_blank" rel="noopener noreferrer" class="px-malt-link">Voir les avis sur Malt <span aria-hidden="true">↗</span></a>
         </div>
-
-        <ul class="nl-reviews cs-reviews" aria-label="Avis clients Malt">
+        <ul class="px-reviews" aria-label="Avis clients Malt">
           {reviews.map((r) => (
-            <li class="st-reveal">
-              <p>«&nbsp;{r.text}&nbsp;»</p>
-              <span><strong>{r.author}, {r.company}</strong>, avis client</span>
+            <li>
+              <span class="px-quote-mark" aria-hidden="true">“</span>
+              <p>{r.text}</p>
+              <span class="px-review-by"><strong>{r.author}</strong>, {r.company} · avis Malt</span>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
-    <SectionFaq items={conseilFaq} title="Vos questions, nos réponses." />
+    <!-- ============ 6. PRIX ============ -->
+    <section class="nl-section" id="prix">
+      <div class="nl-wrap">
+        <div class="px-head">
+          <h2 class="nl-h2">Pas besoin de demander un devis pour chaque petite question.</h2>
+        </div>
 
-    <ConseilForm />
+        <div class="px-price-grid">
+          <div class="px-price">
+            <p class="px-price-label">Un seul tarif, pour tout</p>
+            <p class="px-price-amount">{PRICE_HT}&nbsp;€ <span>HT / heure</span></p>
+            <p class="px-price-ttc">soit {PRICE_TTC}&nbsp;€ TTC</p>
+            <ul class="px-included">{included.map((i) => <li>{i}</li>)}</ul>
+            <p class="px-price-big">Besoin de 2 heures&nbsp;? Prenez 2 heures.<br />Besoin de 10 heures&nbsp;? Prenez 10 heures.</p>
+            <p class="px-price-no">Pas d’abonnement imposé. Pas d’engagement sur plusieurs mois.</p>
+            <ul class="px-conditions">{CONDITIONS.map((c) => <li>{c}</li>)}</ul>
+            <a href={PX_FORM_ANCHOR} class="nl-btn nl-btn-full" data-cta="prix">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="px-price-side">
+            <div class="px-example-card">
+              <p class="px-example-tag">Exemple, pour se faire une idée</p>
+              <p class="px-example-who">{example.who}&nbsp;:</p>
+              <p class="px-example-quote">« {example.quote} »</p>
+              <ul>
+                {example.rows.map((r) => (
+                  <li>
+                    <div><strong>{r.label}</strong><span>{r.desc}</span></div>
+                    <p>{r.price}</p>
+                  </li>
+                ))}
+              </ul>
+              <p class="px-example-foot">Pas de transformation digitale. Un problème concret, résolu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. ZONE + FORMULAIRE ============ -->
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">On est du coin. Et on peut venir vous voir.</h2>
+          <p class="nl-funnel-lead">Alefia accompagne les indépendants et les entreprises en Île-de-France. Basés en Seine-Saint-Denis, on préfère se rencontrer en personne&nbsp;: un problème se comprend mieux quand on le voit.</p>
+          <p class="nl-funnel-lead">Vous préférez rester derrière votre écran&nbsp;? Aucun souci, on travaille aussi à distance.</p>
+          <ul class="px-zone">
+            <li>Paris</li><li>Seine-Saint-Denis</li><li>Hauts-de-Seine</li><li>Val-de-Marne</li><li>Toute l’Île-de-France</li><li>À distance</li>
+          </ul>
+        </div>
+
+        <div class="nl-funnel">
+          <form id="px-form" novalidate>
+            <p class="nl-q px-form-title">Bon, qu’est-ce qui vous amène&nbsp;?</p>
+            <p class="px-form-sub">Une question, un problème ou une idée&nbsp;? Racontez-nous.</p>
+
+            <fieldset class="nl-step">
+              <legend class="nl-q st-form-q">De quoi avez-vous besoin&nbsp;? <span class="nl-opt">(plusieurs choix possibles)</span></legend>
+              <div class="nl-choices" aria-describedby="px-needs-err">
+                {NEED_CHOICES.map((n) => (
+                  <label class="nl-choice nl-choice-multi"><input type="checkbox" name="needs" value={n} />{n}</label>
+                ))}
+              </div>
+              <p id="px-needs-err" class="nl-error" data-error-for="needs" hidden></p>
+            </fieldset>
+
+            <div class="nl-fields st-form-fields">
+              <div class="nl-field nl-span-2">
+                <label for="px-message">Expliquez-nous un peu <span class="nl-opt">(facultatif)</span></label>
+                <textarea id="px-message" name="message" rows="3" placeholder="Ex. : je passe mes soirées à faire mes devis"></textarea>
+              </div>
+              <div class="nl-field nl-span-2">
+                <label for="px-fullName">Votre nom</label>
+                <input id="px-fullName" name="fullName" type="text" autocomplete="name" aria-describedby="px-fullName-err" />
+                <p id="px-fullName-err" class="nl-error" data-error-for="fullName" hidden></p>
+              </div>
+              <div class="nl-field">
+                <label for="px-phone">Votre téléphone</label>
+                <input id="px-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-describedby="px-phone-err" />
+                <p id="px-phone-err" class="nl-error" data-error-for="phone" hidden></p>
+              </div>
+              <div class="nl-field">
+                <label for="px-city">Votre ville <span class="nl-opt">(facultatif)</span></label>
+                <input id="px-city" name="city" type="text" autocomplete="address-level2" placeholder="Ex. : Montreuil" />
+              </div>
+              <div class="nl-span-2">
+                <label class="nl-check" for="px-consent">
+                  <input id="px-consent" name="consent" type="checkbox" aria-describedby="px-consent-err" />
+                  <span>J’accepte d’être rappelé au sujet de ma demande. <a href="/privacy" target="_blank" rel="noopener">Confidentialité</a></span>
+                </label>
+                <p id="px-consent-err" class="nl-error" data-error-for="consent" hidden></p>
+              </div>
+            </div>
+
+            <div class="nl-hp" aria-hidden="true">
+              <label for="px-fax">Ne pas remplir</label>
+              <input id="px-fax" name="fax_hp" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" id="px-submit" class="nl-btn nl-btn-full">Me faire rappeler <span aria-hidden="true">→</span></button>
+            <p id="px-global-error" class="nl-error" role="alert" hidden></p>
+            <p class="nl-hint nl-center">Sans engagement. On vous rappelle sous 24 h ouvrées.</p>
+            <p class="nl-rgpd">
+              Les informations saisies sont traitées par Alefia, sur la base de votre consentement, pour répondre à votre demande. Elles ne sont ni vendues ni cédées.
+              Vous pouvez y accéder, les rectifier, les supprimer ou retirer votre accord en écrivant à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              Vous pouvez aussi saisir la CNIL. <a href="/privacy" target="_blank" rel="noopener">Politique de confidentialité</a>
+            </p>
+          </form>
+
+          <div id="px-confirm" class="nl-confirm st-confirm" tabindex="-1" hidden>
+            <span class="st-confirm-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <p class="nl-q" role="status">C’est noté, merci&nbsp;!</p>
+            <p>On vous rappelle sous 24 h ouvrées pour en parler.</p>
+            <p class="nl-hint">Plus pressé&nbsp;? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </SiteLayout>
 
 <script>
+  import { PX_FIELD_ORDER, parseProximiteLead, validateProximiteLead } from '../lib/proximiteLead';
+  import type { ProximiteField } from '../lib/proximiteLead';
   import { track } from '../lib/track';
 
-  // ---------- Menu : ouverture mobile + section active ----------
-  const nav = document.getElementById('nl-nav');
-  const burger = document.getElementById('nl-burger');
-  const setMenu = (open: boolean) => {
-    nav?.classList.toggle('is-open', open);
-    burger?.setAttribute('aria-expanded', String(open));
-    const sr = burger?.querySelector('.nl-sr');
-    if (sr) sr.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const startedAt = Date.now();
+  const storage = {
+    get: (key: string) => { try { return sessionStorage.getItem(key); } catch { return null; } },
+    set: (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch { /* indisponible */ } },
   };
-  burger?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  const params = new URLSearchParams(window.location.search);
+  UTM_KEYS.forEach((key) => { const v = params.get(key); if (v) storage.set(key, v); });
 
-  const navAnchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
-  navAnchors.forEach((a) => a.addEventListener('click', () => {
-    setMenu(false);
-    track('nav_click', { target: a.getAttribute('href') });
-  }));
+  const form = document.getElementById('px-form') as HTMLFormElement | null;
+  const confirmEl = document.getElementById('px-confirm');
+  const submitBtn = document.getElementById('px-submit') as HTMLButtonElement | null;
+  const globalError = document.getElementById('px-global-error');
 
-  if ('IntersectionObserver' in window) {
-    const sections = navAnchors
-      .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') || ''))
-      .filter((el): el is HTMLElement => Boolean(el));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navAnchors.forEach((a) => {
-          const active = a.getAttribute('href') === `#${entry.target.id}`;
-          a.classList.toggle('is-active', active);
-          if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  if (form) {
+    const buildRaw = () => {
+      const fd = new FormData(form);
+      return {
+        needs: fd.getAll('needs'),
+        message: fd.get('message'),
+        fullName: fd.get('fullName'),
+        phone: fd.get('phone'),
+        city: fd.get('city'),
+        consent: fd.get('consent') === 'on',
+        fax_hp: fd.get('fax_hp'),
+      } as Record<string, unknown>;
+    };
+
+    const fieldsFor = (name: ProximiteField) =>
+      name === 'needs'
+        ? Array.from(form.querySelectorAll<HTMLElement>('input[name="needs"]'))
+        : [form.elements.namedItem(name) as HTMLElement | null].filter(Boolean) as HTMLElement[];
+
+    const setError = (name: ProximiteField, message?: string) => {
+      const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (errorEl) { errorEl.textContent = message ?? ''; errorEl.hidden = !message; }
+      fieldsFor(name).forEach((f) => (message ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid')));
+    };
+
+    const applyErrors = (errors: Partial<Record<ProximiteField, string>>) => {
+      PX_FIELD_ORDER.forEach((name) => setError(name, errors[name]));
+      const first = PX_FIELD_ORDER.find((name) => errors[name]);
+      if (first) fieldsFor(first)[0]?.focus?.();
+      return Boolean(first);
+    };
+
+    const revalidate = (event: Event) => {
+      const name = (event.target as HTMLInputElement).name as ProximiteField;
+      if (!fieldsFor(name).some((f) => f.getAttribute('aria-invalid') === 'true')) return;
+      setError(name, validateProximiteLead(parseProximiteLead(buildRaw()))[name]);
+    };
+    form.addEventListener('input', revalidate);
+    form.addEventListener('change', revalidate);
+
+    let started = false;
+    form.addEventListener('focusin', () => {
+      if (started) return;
+      started = true;
+      track('form_start', { event_category: 'funnel' });
+    });
+
+    const showConfirmation = () => {
+      form.hidden = true;
+      if (confirmEl) { confirmEl.hidden = false; confirmEl.focus(); }
+      document.getElementById('demande')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (globalError) globalError.hidden = true;
+      const raw = buildRaw();
+      if (raw.fax_hp) { showConfirmation(); return; }
+
+      const lead = parseProximiteLead(raw);
+      if (applyErrors(validateProximiteLead(lead))) {
+        track('form_validation_error', { event_category: 'funnel' });
+        return;
+      }
+
+      const payload: Record<string, unknown> = { ...lead, fax_hp: '', elapsedMs: Date.now() - startedAt, sourcePage: window.location.pathname };
+      UTM_KEYS.forEach((key) => { const v = storage.get(key); if (v) payload[key] = v; });
+
+      const defaultLabel = submitBtn?.innerHTML ?? '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi en cours…'; }
+
+      try {
+        const res = await fetch('/api/coup-de-main', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
         });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach((el) => spy.observe(el));
-
-    const heroEl = document.querySelector('.nl-hero');
-    if (heroEl) new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) navAnchors.forEach((l) => { l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
-    }, { rootMargin: '0px 0px -60% 0px' }).observe(heroEl);
-
-    // ---------- Apparition douce au défilement ----------
-    if (document.documentElement.classList.contains('st-anim')) {
-      const reveal = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
-          reveal.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.st-reveal').forEach((el) => reveal.observe(el));
-    }
+        if (res.status === 400) {
+          const body = await res.json().catch(() => ({}));
+          if (body.errors && applyErrors(body.errors)) {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = defaultLabel; }
+            return;
+          }
+        }
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        track('proximite_form_submitted', { event_category: 'lead', event_label: 'proximite' });
+        showConfirmation();
+      } catch (err) {
+        console.error('Proximite submit error:', err);
+        if (globalError) {
+          globalError.textContent = 'Une erreur est survenue. Réessayez ou écrivez-nous à hassan@alefia.co.';
+          globalError.hidden = false;
+        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = defaultLabel; }
+      }
+    });
   }
 </script>
