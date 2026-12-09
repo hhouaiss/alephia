@@ -1,0 +1,293 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Logo from '../../components/site/Logo.astro';
+import SectionFaq from '../../components/site/SectionFaq.astro';
+import ConseilForm from '../../components/site/ConseilForm.astro';
+import { LINKEDIN_URL, MALT_URL, faqSchema, reviews, SITE_URL } from '../../data/offer';
+import { FORM_ANCHOR, TOOLS, cases, conseilFaq, pains, pillars } from '../../data/conseil';
+import '../../styles/studio.css';
+import '../../styles/conseil.css';
+import LogoMarquee from '../../components/site/LogoMarquee.astro';
+
+// Archivée le 2026-12-09 (ex-home du 2026-12-04 au 2026-12-09) : agence de conseil IA (comprendre, cadrer, former, construire).
+// Contenu tiré du profil Malt de Hassan. Une seule conversion : le formulaire #demande (POST /api/conseil).
+// Ancienne home "studio web" archivée sur /archive/studio-web (noindex).
+
+const seoTitle = 'Agence de conseil IA pour les entreprises : cadrage, formation, agents IA | Alefia';
+const seoDescription = 'Alefia aide les entreprises à comprendre l’IA, cadrer leurs projets, former leurs équipes et construire des agents IA et des automatisations adaptés à leur métier. Formations éligibles OPCO.';
+
+const navLinks = [
+  { href: '#approche', label: 'Approche' },
+  { href: '#cas', label: 'Cas clients' },
+  { href: '#apropos', label: 'À propos' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+// Correspondance étape → besoin pré-coché dans le formulaire
+const needFor: Record<string, string> = {
+  comprendre: 'Comprendre ce que l’IA peut faire pour nous',
+  cadrer: 'Cadrer un projet IA',
+  former: 'Former mon équipe',
+  construire: 'Construire une solution IA',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Conseil, formation et développement IA',
+  provider: { '@id': `${SITE_URL}/#organization` },
+  areaServed: { '@type': 'Country', name: 'France' },
+  audience: { '@type': 'BusinessAudience', name: 'TPE, PME et ETI' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Accompagnement IA',
+    itemListElement: pillars.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })),
+  },
+};
+---
+
+<SiteLayout
+  title={seoTitle}
+  description={seoDescription}
+  variant="home-conseil"
+  ctaHref={FORM_ANCHOR}
+  stickyLabel="Parler de mon projet"
+  footer="conseil"
+  noindex
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(conseilFaq))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script slot="head" is:inline>
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('st-anim');
+  </script>
+
+  <!-- ============ BARRE DU HAUT ============ -->
+  <header class="nl-top" slot="header">
+    <div class="nl-wrap nl-top-inner">
+      <Logo href="#top" />
+      <nav class="nl-nav" id="nl-nav" aria-label="Sections de la page">
+        <ul>
+          {navLinks.map((l) => <li><a href={l.href} data-nav>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="nl-top-right">
+        <a href={FORM_ANCHOR} class="nl-top-cta" data-cta="header"><span class="st-cta-long">Parler de mon projet</span><span class="st-cta-short" aria-hidden="true">Contact</span></a>
+        <button type="button" class="nl-burger" id="nl-burger" aria-expanded="false" aria-controls="nl-nav">
+          <span class="nl-burger-icon" aria-hidden="true"></span>
+          <span class="nl-sr">Ouvrir le menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="nl-hero st-hero">
+      <div class="nl-wrap st-hero-grid">
+        <div class="st-hero-text">
+          <p class="nl-kicker st-reveal">Agence de conseil en intelligence artificielle</p>
+          <h1 class="nl-h1 cs-h1 st-reveal">Passez de «&nbsp;on teste ChatGPT&nbsp;» à <span class="nl-hl">l’IA dans vos process.</span></h1>
+          <p class="nl-lead st-lead st-reveal">
+            Alefia aide les entreprises à comprendre l’IA, à cadrer leurs projets, à former leurs équipes et à construire les solutions adaptées à leur métier. Un seul interlocuteur, du premier atelier à la mise en production.
+          </p>
+          <div class="st-hero-ctas st-reveal">
+            <a href={FORM_ANCHOR} class="nl-btn" data-cta="hero-projet">Parler de mon projet <span aria-hidden="true">→</span></a>
+            <a href="#approche" class="nl-btn st-btn-ghost" data-cta="hero-approche">Voir notre approche</a>
+          </div>
+          <ul class="st-hero-proof st-reveal">
+            <li><strong>Missions réelles</strong> en industrie, droit et e-commerce</li>
+            <li><strong>Formations éligibles</strong> OPCO</li>
+          </ul>
+          <a href="/adv" class="cs-adv-link st-reveal" data-cta="hero-adv"><strong>Distributeurs, grossistes :</strong> on automatise la saisie de vos commandes <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="cs-hero-visual">
+          <ol class="cs-path" aria-label="Notre accompagnement en quatre étapes">
+            {pillars.map((p, i) => (
+              <li>
+                <span class="cs-path-n" aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <strong>{p.name}</strong>
+                  <span>{p.out}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="st-hero-tag cs-hero-tag"><strong>Vous entrez</strong> là où vous en êtes.</p>
+        </div>
+      </div>
+
+      <div class="nl-wrap">
+        <LogoMarquee label="On travaille avec les outils que vous utilisez déjà" logos={TOOLS} />
+      </div>
+    </section>
+
+    <!-- ============ CONSTAT ============ -->
+    <section class="nl-section nl-mist" id="constat">
+      <div class="nl-wrap cs-pains-grid">
+        <div class="st-head">
+          <p class="nl-kicker">Le constat</p>
+          <h2 class="nl-h2">Tout le monde a testé. Peu ont changé leur façon de travailler.</h2>
+        </div>
+        <ul class="cs-pains">
+          {pains.map((p) => (
+            <li class="st-reveal">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ APPROCHE ============ -->
+    <section class="nl-section" id="approche">
+      <div class="nl-wrap">
+        <div class="st-head">
+          <p class="nl-kicker">Notre approche</p>
+          <h2 class="nl-h2">Comprendre, cadrer, former, construire.</h2>
+          <p class="st-head-lead">Quatre étapes, un même interlocuteur. Vous pouvez tout faire avec nous, ou seulement ce dont vous avez besoin.</p>
+        </div>
+
+        <ol class="cs-pillars">
+          {pillars.map((p, i) => (
+            <li class="st-reveal" id={`etape-${p.id}`}>
+              <p class="cs-pillar-top">
+                <span class="st-pillar-n" aria-hidden="true">0{i + 1}</span>
+                <span class="cs-pillar-name">{p.name}</span>
+              </p>
+              <h3>{p.title}</h3>
+              <p class="cs-pillar-desc">{p.desc}</p>
+              <p class="cs-pillar-out"><span>Ce que vous obtenez</span>{p.out}</p>
+              <a href={FORM_ANCHOR} class="cs-pillar-link" data-need={needFor[p.id]} data-cta={`etape-${p.id}`}>
+                En parler <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CAS CLIENTS ============ -->
+    <section class="nl-section nl-mist" id="cas">
+      <div class="nl-wrap">
+        <div class="st-head">
+          <p class="nl-kicker">Cas clients</p>
+          <h2 class="nl-h2">Des missions réelles. Des résultats concrets.</h2>
+        </div>
+
+        <ul class="cs-cases">
+          {cases.map((c) => (
+            <li class="st-reveal">
+              <p class="cs-case-meta"><span>{c.sector}</span>{c.client}</p>
+              <h3>{c.title}</h3>
+              <ul class="cs-case-steps" aria-label="Étapes réalisées">
+                {c.steps.map((s) => <li>{s}</li>)}
+              </ul>
+              <dl class="cs-case-body">
+                <div><dt>Le point de départ</dt><dd>{c.before}</dd></div>
+                <div><dt>Ce qu’on a fait</dt><dd>{c.done}</dd></div>
+              </dl>
+              <p class="cs-case-result">{c.result}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="st-note">Le client industriel est cité de façon anonyme, à sa demande. Gain estimé lors du cadrage.</p>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="nl-section" id="apropos">
+      <div class="nl-wrap">
+        <div class="cs-about">
+          <div class="cs-about-photo">
+            <img src="/images/team/hassan-hero.webp" alt="Hassan Houaiss, fondateur d’Alefia" width="800" height="800" loading="lazy" />
+          </div>
+          <div>
+            <p class="nl-kicker">Qui est derrière Alefia</p>
+            <h2 class="nl-h2">Hassan Houaiss</h2>
+            <p class="cs-about-role">Fondateur d’Alefia, consultant et formateur IA</p>
+            <div class="cs-about-bio">
+              <p>Dix ans de développement web, dont de longues missions pour de grands comptes bancaires, chez BNP Paribas et au Crédit Mutuel.</p>
+              <p>Aujourd’hui, j’aide les entreprises à faire entrer l’IA dans leurs process : je cadre, je forme, et je construis des agents IA qui tournent en production.</p>
+              <p>Vous parlez à la personne qui fait le travail, du premier appel à la livraison.</p>
+            </div>
+            <p class="cs-about-links">
+              <a href={MALT_URL} target="_blank" rel="noopener noreferrer">Profil Malt</a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+          </div>
+        </div>
+
+        <ul class="nl-reviews cs-reviews" aria-label="Avis clients Malt">
+          {reviews.map((r) => (
+            <li class="st-reveal">
+              <p>«&nbsp;{r.text}&nbsp;»</p>
+              <span><strong>{r.author}, {r.company}</strong>, avis client</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <SectionFaq items={conseilFaq} title="Vos questions, nos réponses." />
+
+    <ConseilForm />
+  </main>
+</SiteLayout>
+
+<script>
+  import { track } from '../../lib/track';
+
+  // ---------- Menu : ouverture mobile + section active ----------
+  const nav = document.getElementById('nl-nav');
+  const burger = document.getElementById('nl-burger');
+  const setMenu = (open: boolean) => {
+    nav?.classList.toggle('is-open', open);
+    burger?.setAttribute('aria-expanded', String(open));
+    const sr = burger?.querySelector('.nl-sr');
+    if (sr) sr.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
+  };
+  burger?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  const navAnchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
+  navAnchors.forEach((a) => a.addEventListener('click', () => {
+    setMenu(false);
+    track('nav_click', { target: a.getAttribute('href') });
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const sections = navAnchors
+      .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach((a) => {
+          const active = a.getAttribute('href') === `#${entry.target.id}`;
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((el) => spy.observe(el));
+
+    const heroEl = document.querySelector('.nl-hero');
+    if (heroEl) new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) navAnchors.forEach((l) => { l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
+    }, { rootMargin: '0px 0px -60% 0px' }).observe(heroEl);
+
+    // ---------- Apparition douce au défilement ----------
+    if (document.documentElement.classList.contains('st-anim')) {
+      const reveal = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          reveal.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.st-reveal').forEach((el) => reveal.observe(el));
+    }
+  }
+</script>

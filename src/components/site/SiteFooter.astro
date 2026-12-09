@@ -1,17 +1,18 @@
 ---
 // Pied de page volontairement court : logo, slogan, liens, email.
-// "conseil" : home (conseil IA). "studio" : archive sites web. "formation" : pages /formation-ia et archive.
+// "proximite" : home (partenaire IA de proximité). "conseil" : /adv et archive conseil IA. "studio" : archive sites web. "formation" : pages /formation-ia et archive.
 import { CONTACT_EMAIL, SLOGAN } from '../../data/offer';
 import { STUDIO_SLOGAN } from '../../data/studio';
 import { CONSEIL_SLOGAN } from '../../data/conseil';
 import Logo from './Logo.astro';
 
 interface Props {
-  variant?: 'conseil' | 'studio' | 'formation';
+  variant?: 'proximite' | 'conseil' | 'studio' | 'formation';
 }
 const { variant = 'formation' } = Astro.props;
 const studio = variant === 'studio';
 const conseil = variant === 'conseil';
+const proximite = variant === 'proximite';
 const year = new Date().getFullYear();
 ---
 
@@ -20,10 +21,17 @@ const year = new Date().getFullYear();
     <div class="nl-footer-inner">
       <div class="nl-footer-brand">
         <Logo variant="white" />
-        <p>{conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
+        <p>{proximite ? 'Votre partenaire IA de proximité, en Île-de-France.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
       </div>
       <nav class="nl-footer-links" aria-label="Liens du pied de page">
-        {conseil ? (
+        {proximite ? (
+          <>
+            <a href="/#services">Ce qu’on fait</a>
+            <a href="/#prix">Tarif</a>
+            <a href="/#avis">Avis clients</a>
+            <a href="/formation-ia">Formations par métier</a>
+          </>
+        ) : conseil ? (
           <>
             <a href="/#approche">Notre approche</a>
             <a href="/adv">Saisie des commandes</a>
