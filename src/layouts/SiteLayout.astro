@@ -22,7 +22,7 @@ interface Props {
   // Libellé du CTA collant mobile
   stickyLabel?: string;
   // Pied de page : offre studio web (home) ou formation (pages /formation-ia, archive)
-  footer?: 'conseil' | 'studio' | 'formation';
+  footer?: 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
   // Image de partage (réseaux sociaux)
   image?: string;
 }
@@ -43,7 +43,7 @@ const { title, description, noindex = false, breadcrumbs = [], variant, stickyCt
       <header class="nl-top">
         <div class="nl-wrap nl-top-inner">
           <Logo />
-          <a href={ctaHref} class="nl-top-cta" data-cta="header">{footer === 'studio' ? 'Démarrer mon projet' : footer === 'conseil' ? 'Parler de mon projet' : 'Être rappelé'}</a>
+          <a href={ctaHref} class="nl-top-cta" data-cta="header">{footer === 'studio' ? 'Démarrer mon projet' : footer === 'conseil' ? 'Parler de mon projet' : footer === 'adv' ? 'Diagnostic gratuit' : 'Être rappelé'}</a>
         </div>
       </header>
     </slot>

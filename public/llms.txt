@@ -1,23 +1,46 @@
 # Alefia
 
-> Alefia est une agence de conseil en intelligence artificielle basée à Paris. Elle aide les entreprises à comprendre l'IA, à cadrer leurs projets, à former leurs équipes et à construire des solutions IA adaptées à leur métier : agents IA, automatisations, assistants branchés sur leurs outils.
+> Alefia aide les indépendants, les TPE et les PME à se servir de l'intelligence artificielle. Deux activités : un accompagnement IA de proximité en Île-de-France, facturé à l'heure, et l'automatisation de la saisie des commandes par IA pour le négoce B2B, réalisée à distance en France, en Belgique, en Suisse et au Luxembourg.
 
 ## Identité
 
 - Nom : Alefia
 - Site : https://alefia.co
 - Contact : hassan@alefia.co
-- Fondateur : Hassan Houaiss, consultant et formateur IA. Dix ans de développement web, dont des missions pour BNP Paribas et le Crédit Mutuel.
-- Localisation : Paris. Sur site en Île-de-France, à distance partout en France.
+- Fondateur : Hassan Houaiss, consultant et formateur IA. Dix ans dans le digital, notamment pour BNP Paribas, Hello bank! et le Crédit Mutuel.
+- Basé en Île-de-France (Seine-Saint-Denis). Sur place en Île-de-France, à distance ailleurs.
+- Avis clients vérifiables : https://www.malt.fr/profile/hassanhouaiss
 
-## L'accompagnement en quatre étapes
+## 1. Automatisation de la saisie des commandes (négoce B2B)
 
-Le client entre là où il en est. Il peut suivre les quatre étapes ou une seule.
+Pour les distributeurs, grossistes et industriels qui reçoivent des commandes par email, PDF, Excel, WhatsApp, photo ou note vocale, et les ressaisissent à la main dans leur ERP.
 
-1. Comprendre : atelier pour la direction et les équipes. Ce que l'IA sait faire, ce qu'elle ne sait pas faire, ce que ça change pour le métier.
-2. Cadrer : analyse des process, repérage des tâches les plus coûteuses en temps, estimation du gain et de l'effort. Livrable : une feuille de route priorisée et chiffrée.
-3. Former : formations sur mesure construites sur les cas réels de l'entreprise. Support personnalisé et bibliothèque de prompts par métier. Éligibles au financement OPCO. À partir de 1 200 € la journée.
-4. Construire : développement et mise en production d'agents IA et d'automatisations, dans les outils déjà utilisés (Microsoft 365 et Copilot, Google Workspace, ChatGPT, Claude, n8n).
+- Fonctionnement : l'IA lit la commande, en extrait client, références, quantités, prix, date et adresse de livraison, la vérifie contre le catalogue, les tarifs et les commandes récentes, puis la prépare en brouillon dans l'ERP. Une personne de l'ADV valide en un clic. Rien n'est enregistré sans validation humaine.
+- ERP : l'ERP en place est conservé. Connexion par API quand elle existe (Odoo, Business Central, SAP Business One, Exact Online, Abacus, bexio...), sinon par fichier d'import (Sage, Cegid, EBP, Divalto...).
+- Langues des commandes : français, anglais, néerlandais, allemand, italien.
+- Données : traitées sur des serveurs dans l'Union européenne, non utilisées pour entraîner des modèles, accord de traitement des données signé.
+- Rentable en général à partir d'une dizaine de commandes par jour.
+- Tarifs (en euros, hors taxes) : diagnostic gratuit de 45 minutes en visio ; pilote à prix fixe à partir de 1 200 €, en service en 48 h ; suivi à partir de 490 € par mois, sans engagement après 3 mois.
+- Pages :
+  - France : https://alefia.co/adv
+  - Belgique : https://alefia.co/fr-be/adv
+  - Suisse romande : https://alefia.co/fr-ch/adv
+  - Luxembourg : https://alefia.co/fr-lu/adv
+
+## 2. Accompagnement IA de proximité (Île-de-France)
+
+Pour les indépendants, commerçants et dirigeants de petites entreprises qui veulent utiliser l'IA sans projet lourd.
+
+- Prise en main des outils (ChatGPT, Claude, Gemini, Microsoft Copilot, Mistral), automatisation des tâches répétitives, assistants IA, petits outils internes.
+- Sur place à Paris et en Île-de-France, ou à distance.
+- Tarif unique : 60 € HT de l'heure (72 € TTC), sans abonnement. Sur place : 2 h minimum. À distance : dès 1 h.
+- Page : https://alefia.co/
+
+## 3. Formations IA par métier
+
+Formations sur mesure construites sur les cas réels de l'entreprise, à partir de 1 200 € la journée, éligibles au financement OPCO.
+
+- Page : https://alefia.co/formation-ia
 
 ## Exemples de missions
 
@@ -25,6 +48,8 @@ Le client entre là où il en est. Il peut suivre les quatre étapes ou une seul
 - Droit (cabinet d'avocats, Paris) : génération assistée par IA des conventions d'honoraires et des mises en demeure, bibliothèque de prompts, formation de l'équipe.
 - E-commerce (Kosilum) : formation IA sur mesure de 4 heures pour une équipe de 10 personnes.
 
-## Comment travailler avec Alefia
+## Contact
 
-Remplir le formulaire « Parler de mon projet » sur la page d'accueil (https://alefia.co/#demande). Alefia rappelle sous 24 heures ouvrées pour un premier échange de 20 minutes, sans engagement.
+- Saisie des commandes : formulaire « Diagnostic gratuit » sur https://alefia.co/adv#diagnostic (ou la version du pays).
+- Accompagnement de proximité : formulaire sur https://alefia.co/#demande. Rappel sous 24 heures ouvrées.
+- Email : hassan@alefia.co

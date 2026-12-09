@@ -36,6 +36,9 @@
     { "source": "/careers", "destination": "/", "permanent": true },
     { "source": "/new-landing", "destination": "/", "permanent": true },
     { "source": "/new-landing-1", "destination": "/", "permanent": true },
+    { "source": "/fr-be", "destination": "/fr-be/adv", "permanent": false },
+    { "source": "/fr-ch", "destination": "/fr-ch/adv", "permanent": false },
+    { "source": "/fr-lu", "destination": "/fr-lu/adv", "permanent": false },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": false }
   ],
   "headers": [

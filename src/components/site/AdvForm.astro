@@ -4,6 +4,14 @@
 import { FORMAT_CHOICES, VOLUME_CHOICES } from '../../lib/advLead';
 import { ERPS } from '../../data/adv';
 import { CONTACT_EMAIL } from '../../data/offer';
+
+interface Props {
+  phonePlaceholder?: string;
+  erpSuggestions?: string[];
+  /** Autorité de protection des données citée dans la mention RGPD */
+  dpa?: string;
+}
+const { phonePlaceholder = '06 12 34 56 78', erpSuggestions = ERPS.map((e) => e.name), dpa = 'la CNIL' } = Astro.props;
 ---
 
 <section id="diagnostic" class="nl-section nl-blue nl-anchor">
@@ -44,9 +52,9 @@ import { CONTACT_EMAIL } from '../../data/offer';
         <div class="nl-fields st-form-fields">
           <div class="nl-field nl-span-2">
             <label for="adv-erp">Votre ERP ou logiciel de gestion <span class="nl-opt">(facultatif)</span></label>
-            <input id="adv-erp" name="erp" type="text" list="adv-erp-list" placeholder="Ex. : Sage 100, Divalto, Odoo…" autocomplete="off" />
+            <input id="adv-erp" name="erp" type="text" list="adv-erp-list" placeholder={`Ex. : ${erpSuggestions.slice(0, 3).join(', ')}…`} autocomplete="off" />
             <datalist id="adv-erp-list">
-              {ERPS.map((e) => <option value={e.name} />)}
+              {erpSuggestions.map((name) => <option value={name} />)}
             </datalist>
           </div>
           <div class="nl-field">
@@ -66,7 +74,7 @@ import { CONTACT_EMAIL } from '../../data/offer';
           </div>
           <div class="nl-field">
             <label for="adv-phone">Téléphone</label>
-            <input id="adv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-describedby="adv-phone-err" />
+            <input id="adv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={phonePlaceholder} aria-describedby="adv-phone-err" />
             <p id="adv-phone-err" class="nl-error" data-error-for="phone" hidden></p>
           </div>
           <div class="nl-field nl-span-2">
@@ -94,7 +102,7 @@ import { CONTACT_EMAIL } from '../../data/offer';
         <p class="nl-rgpd">
           Les informations saisies sont traitées par Alefia, sur la base de votre consentement, pour répondre à votre demande. Elles ne sont ni vendues ni cédées.
           Vous pouvez y accéder, les rectifier, les supprimer ou retirer votre accord en écrivant à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-          Vous pouvez aussi saisir la CNIL. <a href="/privacy" target="_blank" rel="noopener">Politique de confidentialité</a>
+          Vous pouvez aussi saisir {dpa}. <a href="/privacy" target="_blank" rel="noopener">Politique de confidentialité</a>
         </p>
       </form>
 

@@ -45,4 +45,13 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: https://alefia.co/sitemap-index.xml
