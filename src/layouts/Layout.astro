@@ -1,4 +1,5 @@
 ---
+import { MARKETS, alternatesFor, splitPath } from '../i18n/markets';
 
 interface Props {
   title: string;
@@ -11,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = "Alefia est une agence de conseil IA. Elle aide les entreprises à comprendre l’IA, cadrer leurs projets, former leurs équipes et construire des solutions IA adaptées à leur métier.",
+  description = "Alefia aide les indépendants, les TPE et les PME à se servir de l’IA : accompagnement de proximité en Île-de-France et automatisation de la saisie des commandes pour le négoce B2B.",
   image = '/og-image.jpg',
   noindex = false,
   ogType = 'website',
@@ -29,41 +30,63 @@ const canonical =
     : new URL(Astro.url.pathname, SITE).href.replace(/\/$/, '');
 const ogImage = new URL(image, SITE).href;
 
+// Marché de la page (déduit de l'URL : /fr-be/..., /fr-ch/...) et versions dans les autres marchés
+const market = MARKETS[splitPath(Astro.url.pathname).market];
+const alternates = alternatesFor(Astro.url.pathname, SITE);
+const otherLocales = alternates
+  .filter((a) => a.hreflang !== 'x-default' && a.hreflang !== market.hreflang)
+  .map((a) => Object.values(MARKETS).find((m) => m.hreflang === a.hreflang)?.ogLocale)
+  .filter(Boolean);
+
+const founder = {
+  '@type': 'Person',
+  '@id': `${SITE}/#hassan`,
+  name: 'Hassan Houaiss',
+  jobTitle: 'Fondateur',
+  worksFor: { '@id': `${SITE}/#organization` },
+  knowsAbout: ['Intelligence artificielle', 'Automatisation', 'Agents IA', 'Formation IA'],
+  sameAs: ['https://www.linkedin.com/in/hassanhouaiss', 'https://www.malt.fr/profile/hassanhouaiss'],
+};
+
 // Organisation globale : socle d'entités pour Google et les moteurs de réponse IA
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: 'Alefia',
-  alternateName: 'Alefia, agence de conseil IA',
   url: SITE,
   logo: `${SITE}/images/brand/alefia-logo.svg`,
   image: ogImage,
   email: 'hassan@alefia.co',
   description:
-    "Alefia est une agence de conseil en intelligence artificielle basée à Paris. Elle aide les entreprises à comprendre l’IA, à cadrer leurs projets, à former leurs équipes (formations éligibles OPCO) et à construire des agents IA et des automatisations adaptés à leurs process.",
-  founder: {
-    '@type': 'Person',
-    name: 'Hassan Houaiss',
-    jobTitle: 'Fondateur',
-    sameAs: ['https://www.linkedin.com/in/hassanhouaiss', 'https://www.malt.fr/profile/hassanhouaiss'],
-  },
+    "Alefia aide les indépendants, les TPE et les PME à se servir de l’intelligence artificielle. Deux activités : un accompagnement IA de proximité en Île-de-France (prise en main, automatisations, assistants, 60 € HT de l’heure) et l’automatisation de la saisie des commandes par IA pour le négoce B2B, à distance, en France, en Belgique, en Suisse et au Luxembourg.",
+  founder,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Paris',
-    postalCode: '75000',
+    addressRegion: 'Île-de-France',
     addressCountry: 'FR',
   },
-  areaServed: {
-    '@type': 'Country',
-    name: 'France',
+  areaServed: [
+    { '@type': 'Country', name: 'France' },
+    { '@type': 'Country', name: 'Belgique' },
+    { '@type': 'Country', name: 'Suisse' },
+    { '@type': 'Country', name: 'Luxembourg' },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: 'hassan@alefia.co',
+    availableLanguage: ['French'],
+    areaServed: ['FR', 'BE', 'CH', 'LU'],
   },
+  sameAs: ['https://www.malt.fr/profile/hassanhouaiss', 'https://www.linkedin.com/in/hassanhouaiss'],
   knowsAbout: [
-    'Conseil en intelligence artificielle',
-    'Cadrage de projets IA',
-    'Formation IA en entreprise',
+    'Automatisation par IA',
+    'Automatisation de la saisie des commandes',
+    'Administration des ventes (ADV)',
     'Agents IA',
-    'Automatisation des process',
+    'Formation IA en entreprise',
+    'ChatGPT, Claude, Gemini, Microsoft Copilot',
   ],
 };
 
@@ -73,7 +96,7 @@ const websiteSchema = {
   '@id': `${SITE}/#website`,
   url: SITE,
   name: 'Alefia',
-  inLanguage: 'fr-FR',
+  inLanguage: 'fr',
   publisher: { '@id': `${SITE}/#organization` },
 };
 
@@ -93,7 +116,7 @@ const breadcrumbSchema =
 ---
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang={market.hreflang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -101,12 +124,14 @@ const breadcrumbSchema =
     <meta name="description" content={description} />
     <!-- SEO Meta Tags -->
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <meta
       name="robots"
       content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
     />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={market.ogLocale} />
+    {otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -118,8 +143,8 @@ const breadcrumbSchema =
     <meta name="twitter:image" content={ogImage} />
 
     <meta name="author" content="Alefia" />
-    <meta name="geo.region" content="FR-75" />
-    <meta name="geo.placename" content="Paris" />
+    {market.country === 'FR' && <meta name="geo.region" content="FR-IDF" />}
+    {market.country === 'FR' && <meta name="geo.placename" content="Île-de-France" />}
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
     <!-- Favicon -->

@@ -63,6 +63,14 @@ Classes préfixées adv-. Même charte : blanc, bleu Alefia en aplats, ambre en 
 .adv-pains h3 { font-size: 21px; font-weight: 800; font-stretch: 110%; }
 .adv-pains p { margin-top: 6px; color: var(--ink-2); max-width: 50ch; }
 
+/* ---------- Spécificités du pays (versions /fr-be, /fr-ch, /fr-lu) ---------- */
+.adv-local { border-top: 1px solid var(--line); }
+.adv-local-grid { display: grid; gap: 28px; }
+@media (min-width: 1024px) { .adv-local-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; } }
+.adv-local-list { display: grid; gap: 12px; }
+.adv-local-list li { position: relative; padding: 18px 20px 18px 50px; border-radius: 16px; background: var(--mist); font-size: 16px; color: var(--ink-2); }
+.adv-local-list li::before { content: '✓'; position: absolute; left: 20px; top: 18px; font-weight: 800; color: var(--blue); }
+
 /* ---------- Fonctionnement ---------- */
 .adv-steps { margin-top: 44px; display: grid; gap: 16px; counter-reset: none; }
 @media (min-width: 760px) { .adv-steps { grid-template-columns: 1fr 1fr; } }

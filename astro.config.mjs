@@ -3,6 +3,12 @@ import tailwind from '@astrojs/tailwind';
 import react from '@astrojs/react';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { DEFAULT_MARKET, MARKETS, isIndexable } from './src/i18n/markets.ts';
+
+// Locales du sitemap : sous-dossier -> code hreflang (balises xhtml:link entre versions d'une page)
+const sitemapLocales = Object.fromEntries(
+  Object.values(MARKETS).map((m) => [m.prefix ? m.prefix.slice(1) : m.id, m.hreflang]),
+);
 
 export default defineConfig({
   site: 'https://alefia.co',
@@ -19,12 +25,10 @@ export default defineConfig({
     tailwind(),
     react(),
     sitemap({
-      // Seules la home et les pages /formation-ia sont indexées.
-      // Pages légales, 404 et ancienne home (/old) : noindex, exclues du sitemap.
-      filter: (page) => {
-        const path = new URL(page).pathname.replace(/\/$/, '') || '/';
-        return path === '/' || path === '/formation-ia' || path.startsWith('/formation-ia/');
-      },
+      // Seules les pages déclarées dans src/i18n/markets.ts (INDEXABLE_PATHS) et leurs versions par pays.
+      // Pages légales, 404, archives : noindex, exclues du sitemap.
+      filter: (page) => isIndexable(new URL(page).pathname),
+      i18n: { defaultLocale: DEFAULT_MARKET, locales: sitemapLocales },
       changefreq: 'weekly',
       lastmod: new Date(),
     }),

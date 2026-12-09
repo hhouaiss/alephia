@@ -1,18 +1,19 @@
 ---
 // Pied de page volontairement court : logo, slogan, liens, email.
-// "proximite" : home (partenaire IA de proximité). "conseil" : /adv et archive conseil IA. "studio" : archive sites web. "formation" : pages /formation-ia et archive.
+// "proximite" : home (partenaire IA de proximité). "adv" : landings saisie des commandes (toutes versions pays). "conseil" : archive conseil IA. "studio" : archive sites web. "formation" : pages /formation-ia et archive.
 import { CONTACT_EMAIL, SLOGAN } from '../../data/offer';
 import { STUDIO_SLOGAN } from '../../data/studio';
 import { CONSEIL_SLOGAN } from '../../data/conseil';
 import Logo from './Logo.astro';
 
 interface Props {
-  variant?: 'proximite' | 'conseil' | 'studio' | 'formation';
+  variant?: 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
 }
 const { variant = 'formation' } = Astro.props;
 const studio = variant === 'studio';
 const conseil = variant === 'conseil';
 const proximite = variant === 'proximite';
+const adv = variant === 'adv';
 const year = new Date().getFullYear();
 ---
 
@@ -21,7 +22,7 @@ const year = new Date().getFullYear();
     <div class="nl-footer-inner">
       <div class="nl-footer-brand">
         <Logo variant="white" />
-        <p>{proximite ? 'Votre partenaire IA de proximité, en Île-de-France.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
+        <p>{proximite ? 'Votre partenaire IA de proximité, en Île-de-France.' : adv ? 'Nous automatisons la saisie des commandes du négoce B2B, directement dans votre ERP.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
       </div>
       <nav class="nl-footer-links" aria-label="Liens du pied de page">
         {proximite ? (
@@ -29,7 +30,15 @@ const year = new Date().getFullYear();
             <a href="/#services">Ce qu’on fait</a>
             <a href="/#prix">Tarif</a>
             <a href="/#avis">Avis clients</a>
+            <a href="/adv">Saisie des commandes (négoce B2B)</a>
             <a href="/formation-ia">Formations par métier</a>
+          </>
+        ) : adv ? (
+          <>
+            <a href="#fonctionnement">Fonctionnement</a>
+            <a href="#offre">Offre et tarifs</a>
+            <a href="#faq">Questions fréquentes</a>
+            <a href="/">Accompagnement IA en Île-de-France</a>
           </>
         ) : conseil ? (
           <>
