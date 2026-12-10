@@ -1,0 +1,74 @@
+---
+// Lecteur de la vidéo de présentation (30 s, vertical 9:16) : affiche + bouton « Regarder ».
+// Rien n'est chargé avant le clic ; au clic, lecture avec le son et commandes natives.
+// Utilisé par VideoPitch (sections /adv et /expert-ia) et par le premier écran de la home.
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className, label = 'Regarder · 30 s' } = Astro.props;
+---
+
+<div class:list={['vplayer', className]} data-vp>
+  <video
+    class="vplayer-video"
+    src="/videos/alefia-expert-ia.mp4"
+    poster="/videos/alefia-expert-ia-poster.jpg"
+    preload="none"
+    playsinline
+    width="720"
+    height="1280"
+    aria-label="Vidéo de présentation d’Alefia par Hassan, 30 secondes"
+  ></video>
+  <button type="button" class="vplayer-play" aria-label="Lire la vidéo de présentation (30 secondes, avec le son)">
+    <span class="vplayer-btn" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+    </span>
+    <span class="vplayer-label">{label}</span>
+  </button>
+</div>
+
+<style>
+  .vplayer {
+    position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden;
+    background: var(--ink); box-shadow: 0 30px 60px -28px rgba(20, 21, 58, 0.55);
+  }
+  .vplayer-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vplayer-play {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    gap: 12px; padding: 0 0 28px; border: 0; cursor: pointer; color: var(--ink);
+    background: linear-gradient(180deg, rgba(20, 21, 58, 0) 55%, rgba(20, 21, 58, 0.55) 100%);
+  }
+  .vplayer-btn {
+    display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+    background: var(--amber); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease;
+  }
+  .vplayer-btn svg { margin-left: 4px; }
+  .vplayer-play:hover .vplayer-btn, .vplayer-play:focus-visible .vplayer-btn { transform: scale(1.08); }
+  .vplayer-play:focus-visible { outline: 3px solid var(--amber); outline-offset: -6px; }
+  .vplayer-label { color: #fff; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+  .vplayer.is-playing .vplayer-play { display: none; }
+</style>
+
+<script>
+  import { track } from '../../lib/track';
+
+  document.querySelectorAll<HTMLElement>('[data-vp]').forEach((frame) => {
+    const video = frame.querySelector<HTMLVideoElement>('video');
+    const play = frame.querySelector<HTMLButtonElement>('.vplayer-play');
+    if (!video || !play) return;
+    let started = false;
+    let done = false;
+
+    play.addEventListener('click', () => {
+      frame.classList.add('is-playing');
+      video.controls = true;
+      video.play().catch(() => {});
+      if (!started) { started = true; track('video_play', { video: 'expert-ia-30s' }); }
+    });
+    video.addEventListener('ended', () => {
+      if (!done) { done = true; track('video_complete', { video: 'expert-ia-30s' }); }
+    });
+  });
+</script>

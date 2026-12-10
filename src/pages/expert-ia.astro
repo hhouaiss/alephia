@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Logo from '../components/site/Logo.astro';
 import RappelForm from '../components/site/RappelForm.astro';
+import VideoPitch from '../components/site/VideoPitch.astro';
 import { reviews } from '../data/offer';
 import { CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR, services, steps } from '../data/proximite';
 import '../styles/studio.css';
@@ -56,6 +57,14 @@ const description = 'Emails, devis, factures, saisie : on automatise ce qui vous
         </div>
       </div>
     </section>
+
+    <!-- ============ VIDÉO DE PRÉSENTATION ============ -->
+    <VideoPitch
+      title="Écoutez Hassan vous l’expliquer."
+      sub="Ce qu’on automatise, comment on travaille et pourquoi c’est 60 € HT de l’heure, rien de plus."
+      ctaHref={PX_FORM_ANCHOR}
+      tone="cream"
+    />
 
     <!-- ============ 2. CONCRÈTEMENT ============ -->
     <section class="nl-section" id="services">

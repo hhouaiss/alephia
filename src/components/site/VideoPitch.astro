@@ -1,0 +1,60 @@
+---
+// Vidéo de présentation (30 s, format vertical) : Hassan présente l'offre expert IA à 60 € HT/h.
+// Section titre + vidéo, utilisée sur /adv (France) et /expert-ia. Le lecteur est dans VideoPlayer.
+import VideoPlayer from './VideoPlayer.astro';
+interface Props {
+  kicker?: string;
+  title: string;
+  sub?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  id?: string;
+  tone?: 'light' | 'cream' | 'mist';
+}
+
+const {
+  kicker = 'En 30 secondes',
+  title,
+  sub,
+  ctaHref,
+  ctaLabel = 'Être rappelé sous 24 h',
+  id = 'video',
+  tone = 'light',
+} = Astro.props;
+---
+
+<section class:list={['nl-section', 'vp', `vp-${tone}`]} id={id}>
+  <div class="nl-wrap vp-grid">
+    <div class="vp-text">
+      <p class="vp-kicker">{kicker}</p>
+      <h2 class="nl-h2">{title}</h2>
+      {sub && <p class="vp-sub">{sub}</p>}
+      {ctaHref && (
+        <a href={ctaHref} class="nl-btn" data-cta="video">{ctaLabel} <span aria-hidden="true">→</span></a>
+      )}
+    </div>
+
+    <VideoPlayer class="vp-frame" />
+  </div>
+</section>
+
+<style>
+  .vp-light { background: var(--white); }
+  .vp-cream { background: var(--cream); }
+  .vp-mist { background: var(--mist); }
+  .vp-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) {
+    .vp-grid { grid-template-columns: 1fr 360px; gap: 72px; }
+  }
+  .vp-kicker {
+    margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  .vp-text .nl-h2 { max-width: 20ch; }
+  .vp-sub { margin: 16px 0 24px; max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+  .vp-text .nl-btn { margin-top: 8px; }
+
+  .vp-grid :global(.vp-frame) { max-width: 360px; margin: 0 auto; }
+  @media (max-width: 899px) { .vp-grid :global(.vp-frame) { max-width: 320px; } }
+</style>
+
