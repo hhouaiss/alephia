@@ -40,10 +40,11 @@ export const parseProximiteLead = (raw: Record<string, unknown>): ProximiteLead 
   consent: bool(raw.consent),
 });
 
-export const validateProximiteLead = (lead: ProximiteLead) => {
+// Formulaire court (page pubs /expert-ia) : nom, téléphone et consentement ; le besoin devient facultatif.
+export const validateProximiteLead = (lead: ProximiteLead, { needsRequired = true }: { needsRequired?: boolean } = {}) => {
   const errors: Partial<Record<ProximiteField, string>> = {};
 
-  if (lead.needs.length === 0) errors.needs = 'Cochez au moins une case, même « Je ne sais pas encore ».';
+  if (lead.needs.length === 0) { if (needsRequired) errors.needs = 'Cochez au moins une case, même « Je ne sais pas encore ».'; }
   else if (lead.needs.some((n) => !(NEED_CHOICES as readonly string[]).includes(n))) errors.needs = 'Choisissez dans la liste.';
 
   if (!lead.fullName) errors.fullName = 'Indiquez votre nom, qu’on sache qui appeler.';
