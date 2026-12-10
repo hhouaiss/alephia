@@ -1,0 +1,56 @@
+/*
+Page pubs /expert-ia (2026-12-10) : promesse et prix en gros, formulaire dès le premier écran.
+S'appuie sur alefia.css (nl-), studio.css (st-) et proximite.css (px-) ; classes ei-.
+*/
+
+/* ---------- Premier écran ---------- */
+.ei-hero { background: var(--cream); padding: 28px 0 48px; }
+@media (min-width: 1024px) { .ei-hero { padding: 48px 0 72px; } }
+
+/* Mobile : texte, formulaire, puis Hassan. Desktop : texte + Hassan à gauche, formulaire à droite. */
+.ei-hero-grid { display: grid; gap: 24px; grid-template-areas: 'text' 'form' 'who'; }
+@media (min-width: 1024px) {
+  .ei-hero-grid { grid-template-columns: 1fr 0.95fr; grid-template-areas: 'text form' 'who form'; gap: 28px 56px; align-items: start; }
+}
+.ei-hero-text { grid-area: text; }
+.ei-form { grid-area: form; }
+.ei-who-mini { grid-area: who; }
+
+.ei-h1 { margin-top: 14px; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.4rem); max-width: 15ch; }
+.ei-price {
+  display: inline; color: var(--blue);
+  background: linear-gradient(transparent 62%, var(--amber) 62%, var(--amber) 92%, transparent 92%);
+  font-stretch: 118%;
+}
+.ei-lead { margin-top: 18px; font-size: clamp(18px, 1rem + 0.4vw, 21px); line-height: 1.45; font-weight: 500; max-width: 36ch; }
+
+.ei-checks { margin-top: 18px; display: grid; gap: 8px; }
+.ei-checks li { position: relative; padding-left: 28px; font-weight: 600; color: var(--ink-2); }
+.ei-checks li::before {
+  content: ''; position: absolute; left: 2px; top: 6px; width: 15px; height: 9px;
+  border-left: 3px solid var(--blue); border-bottom: 3px solid var(--blue); transform: rotate(-45deg);
+}
+
+.ei-form .nl-funnel { box-shadow: 0 24px 48px -28px rgba(20, 21, 58, 0.45); }
+@media (min-width: 1024px) { .ei-form { position: sticky; top: 84px; } }
+.ei-form .px-form-title { font-size: clamp(22px, 1.1rem + 0.6vw, 26px); }
+
+.ei-who-mini { display: flex; align-items: center; gap: 14px; }
+.ei-who-mini img { width: 64px; height: 64px; border-radius: 50%; background: var(--amber); object-fit: cover; object-position: top; flex-shrink: 0; }
+.ei-who-mini p { font-size: 15px; line-height: 1.4; color: var(--ink-2); max-width: 34ch; }
+.ei-who-mini strong { color: var(--ink); }
+
+/* ---------- Concrètement ---------- */
+.ei-services li { background: var(--cream); }
+.ei-how { background: var(--cream); }
+
+/* ---------- Hassan + avis ---------- */
+.ei-who { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .ei-who { grid-template-columns: 260px 1fr; gap: 48px; } }
+.ei-who-photo { max-width: 240px; width: 100%; }
+.ei-who .nl-h2 { color: var(--white); }
+.ei .px-ink .px-reviews { margin-top: 48px; }
+.ei .px-ink .px-reviews li { color: var(--ink); }
+
+/* ---------- Prix ---------- */
+.ei-price-card { max-width: 620px; margin: 0 auto; }
