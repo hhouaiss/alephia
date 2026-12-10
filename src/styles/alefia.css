@@ -468,7 +468,11 @@ html { scroll-behavior: smooth; }
   opacity: 0; transform: translateY(12px); pointer-events: none;
   transition: opacity 0.2s, transform 0.2s, background-color 0.15s;
 }
-/* Masqué sur mobile : il masquait du contenu, et le CTA collant occupe déjà le bas de l'écran */
+/* Mobile : plus petit, posé au-dessus du CTA collant pour ne pas le chevaucher */
+@media (max-width: 767px) {
+  .nl-totop { display: grid; right: 14px; bottom: calc(88px + env(safe-area-inset-bottom)); width: 42px; height: 42px; }
+  .nl-totop svg { width: 19px; height: 19px; }
+}
 @media (min-width: 768px) { .nl-totop { display: grid; } }
 .nl-totop.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .nl-totop:hover { background: var(--blue-hover); }
