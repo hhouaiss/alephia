@@ -43,7 +43,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const lead = parseProximiteLead(raw);
-  const errors = validateProximiteLead(lead);
+  const shortForm = raw.form === 'court';
+  const errors = validateProximiteLead(lead, { needsRequired: !shortForm });
   if (Object.keys(errors).length > 0) return json({ success: false, errors }, 400);
 
   const utm = Object.fromEntries(
@@ -90,7 +91,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     </table>
     ${sectionTitle('Sa demande')}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tableRows([
-      ['Besoins', lead.needs.join(', ')],
+      ['Besoins', lead.needs.join(', ') || 'Non précisés (formulaire court)'],
       ['Message', lead.message || 'Aucun'],
       ['Ville', cityText],
       ['Consentement RGPD', lead.consent ? 'Oui' : 'Non'],

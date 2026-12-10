@@ -8,19 +8,23 @@ import { NEED_CHOICES } from '../../lib/proximiteLead';
 interface Props {
   title?: string;
   sub?: string;
+  /** Formulaire court (page pubs) : nom, téléphone et consentement seulement. */
+  short?: boolean;
 }
 
 const {
   title = 'Bon, qu’est-ce qui vous amène\u00a0?',
   sub = 'Une question, un problème ou une idée\u00a0? Racontez-nous.',
+  short = false,
 } = Astro.props;
 ---
 
 <div class="nl-funnel">
-  <form id="px-form" novalidate>
+  <form id="px-form" novalidate data-short={short ? 'true' : undefined}>
     <p class="nl-q px-form-title">{title}</p>
     <p class="px-form-sub">{sub}</p>
 
+    {!short && (
     <fieldset class="nl-step">
       <legend class="nl-q st-form-q">De quoi avez-vous besoin&nbsp;? <span class="nl-opt">(plusieurs choix possibles)</span></legend>
       <div class="nl-choices" aria-describedby="px-needs-err">
@@ -30,26 +34,31 @@ const {
       </div>
       <p id="px-needs-err" class="nl-error" data-error-for="needs" hidden></p>
     </fieldset>
+    )}
 
     <div class="nl-fields st-form-fields">
+      {!short && (
       <div class="nl-field nl-span-2">
         <label for="px-message">Expliquez-nous un peu <span class="nl-opt">(facultatif)</span></label>
         <textarea id="px-message" name="message" rows="3" placeholder="Ex. : je passe mes soirées à faire mes devis"></textarea>
       </div>
+      )}
       <div class="nl-field nl-span-2">
         <label for="px-fullName">Votre nom</label>
         <input id="px-fullName" name="fullName" type="text" autocomplete="name" aria-describedby="px-fullName-err" />
         <p id="px-fullName-err" class="nl-error" data-error-for="fullName" hidden></p>
       </div>
-      <div class="nl-field">
+      <div class={short ? 'nl-field nl-span-2' : 'nl-field'}>
         <label for="px-phone">Votre téléphone</label>
         <input id="px-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-describedby="px-phone-err" />
         <p id="px-phone-err" class="nl-error" data-error-for="phone" hidden></p>
       </div>
+      {!short && (
       <div class="nl-field">
         <label for="px-city">Votre ville <span class="nl-opt">(facultatif)</span></label>
         <input id="px-city" name="city" type="text" autocomplete="address-level2" placeholder="Ex. : Montreuil" />
       </div>
+      )}
       <div class="nl-span-2">
         <label class="nl-check" for="px-consent">
           <input id="px-consent" name="consent" type="checkbox" aria-describedby="px-consent-err" />
@@ -99,6 +108,7 @@ const {
   UTM_KEYS.forEach((key) => { const v = params.get(key); if (v) storage.set(key, v); });
 
   const form = document.getElementById('px-form') as HTMLFormElement | null;
+  const isShort = form?.dataset.short === 'true';
   const confirmEl = document.getElementById('px-confirm');
   const submitBtn = document.getElementById('px-submit') as HTMLButtonElement | null;
   const globalError = document.getElementById('px-global-error');
@@ -138,7 +148,7 @@ const {
     const revalidate = (event: Event) => {
       const name = (event.target as HTMLInputElement).name as ProximiteField;
       if (!fieldsFor(name).some((f) => f.getAttribute('aria-invalid') === 'true')) return;
-      setError(name, validateProximiteLead(parseProximiteLead(buildRaw()))[name]);
+      setError(name, validateProximiteLead(parseProximiteLead(buildRaw()), { needsRequired: !isShort })[name]);
     };
     form.addEventListener('input', revalidate);
     form.addEventListener('change', revalidate);
@@ -163,12 +173,13 @@ const {
       if (raw.fax_hp) { showConfirmation(); return; }
 
       const lead = parseProximiteLead(raw);
-      if (applyErrors(validateProximiteLead(lead))) {
+      if (applyErrors(validateProximiteLead(lead, { needsRequired: !isShort }))) {
         track('form_validation_error', { event_category: 'funnel' });
         return;
       }
 
       const payload: Record<string, unknown> = { ...lead, fax_hp: '', elapsedMs: Date.now() - startedAt, sourcePage: window.location.pathname };
+      if (isShort) payload.form = 'court';
       UTM_KEYS.forEach((key) => { const v = storage.get(key); if (v) payload[key] = v; });
 
       const defaultLabel = submitBtn?.innerHTML ?? '';
