@@ -27,7 +27,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description, noindex = false, breadcrumbs = [], variant, stickyCta = true, ctaHref = '/#demande', stickyLabel = 'Être rappelé sous 24 h', footer = 'formation', image } = Astro.props;
+const { title, description, noindex = false, breadcrumbs = [], variant, stickyCta = true, ctaHref = '/#demande', stickyLabel = 'Être rappelé sous 24 h', footer = 'formation', image } = Astro.props;
 ---
 
 <Layout title={title} description={description} noindex={noindex} breadcrumbs={breadcrumbs} image={image ?? (footer === 'studio' ? undefined : '/og-image.jpg')}>

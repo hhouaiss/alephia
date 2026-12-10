@@ -7,8 +7,17 @@ S'appuie sur alefia.css (nl-), studio.css (st-) et proximite.css (px-) ; classes
 .ei-hero { background: var(--cream); padding: 28px 0 48px; }
 @media (min-width: 1024px) { .ei-hero { padding: 48px 0 72px; } }
 
-/* Mobile : texte, formulaire, puis Hassan. Desktop : texte + Hassan à gauche, formulaire à droite. */
-.ei-hero-grid { display: grid; gap: 24px; grid-template-areas: 'text' 'form' 'who'; }
+/* Mobile : texte, Hassan (le visage vu dans la pub), puis formulaire. Desktop : texte + Hassan à gauche, formulaire à droite. */
+.ei-hero-grid { display: grid; gap: 20px; grid-template-areas: 'text' 'who' 'form'; }
+@media (max-width: 1023px) {
+  .ei-hero { padding-top: 20px; }
+  .ei-h1 { margin-top: 10px; font-size: clamp(2.15rem, 1.4rem + 4vw, 2.8rem); }
+  .ei-lead { margin-top: 12px; font-size: 17px; }
+  .ei-checks { margin-top: 12px; gap: 4px; }
+  .ei-checks li { font-size: 15px; }
+  .ei-who-mini img { width: 52px; height: 52px; }
+  .ei-who-mini p { font-size: 14px; }
+}
 @media (min-width: 1024px) {
   .ei-hero-grid { grid-template-columns: 1fr 0.95fr; grid-template-areas: 'text form' 'who form'; gap: 28px 56px; align-items: start; }
 }
@@ -32,6 +41,25 @@ S'appuie sur alefia.css (nl-), studio.css (st-) et proximite.css (px-) ; classes
 }
 
 .ei-form .nl-funnel { box-shadow: 0 24px 48px -28px rgba(20, 21, 58, 0.45); }
+
+/* Formulaire sur fond bleu pour qu'il ressorte : textes en blanc, champs blancs, bouton ambre. */
+.ei-form .nl-funnel { background: var(--blue); color: var(--white); }
+.ei-form .nl-q, .ei-form .nl-field label { color: var(--white); }
+.ei-form .px-form-sub, .ei-form .nl-opt, .ei-form .nl-hint, .ei-form .nl-check { color: rgba(255, 255, 255, 0.82); }
+.ei-form .nl-rgpd { color: rgba(255, 255, 255, 0.66); border-top-color: rgba(255, 255, 255, 0.2); }
+.ei-form .nl-rgpd a, .ei-form .nl-check a, .ei-form .nl-confirm a { color: var(--white); }
+.ei-form .nl-choice { border-color: transparent; }
+.ei-form .nl-choice:hover { border-color: var(--amber); }
+.ei-form .nl-choice:has(input:checked) { border-color: var(--amber); background: #fff4dc; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--amber); }
+.ei-form .nl-field input, .ei-form .nl-field textarea { border-color: transparent; }
+.ei-form .nl-field input:focus, .ei-form .nl-field textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.45); }
+.ei-form .nl-check input { accent-color: var(--amber); }
+.ei-form .nl-check input[aria-invalid="true"] { outline-color: #ff8a8a; }
+.ei-form .nl-error { color: #ffd2d2; font-weight: 600; }
+.ei-form .nl-field [aria-invalid="true"] { border-color: #ff8a8a; box-shadow: 0 0 0 2px #ff8a8a; }
+.ei-form .nl-btn { background: var(--amber); color: var(--ink); }
+.ei-form .nl-btn:hover { background: #ffb733; }
+.ei-form .nl-confirm p:not(.nl-q):not(.nl-hint) { color: rgba(255, 255, 255, 0.85); }
 @media (min-width: 1024px) { .ei-form { position: sticky; top: 84px; } }
 .ei-form .px-form-title { font-size: clamp(22px, 1.1rem + 0.6vw, 26px); }
 

@@ -19,9 +19,9 @@ const { title = 'Parlons de votre formation.', presetTopics = [] } = Astro.props
     <div class="nl-funnel-intro">
       <p class="nl-kicker">Votre demande</p>
       <h2 class="nl-h2">{title}</h2>
-      <p class="nl-funnel-lead">4 questions, 1 minute. Je vous rappelle sous 24 h ouvrées.</p>
+      <p class="nl-funnel-lead">4 questions, 1 minute. Je vous rappelle sous 24 h ouvrées.</p>
       <ol class="nl-next">
-        <li><strong>Je vous rappelle sous 24 h.</strong> Un appel de 20 minutes.</li>
+        <li><strong>Je vous rappelle sous 24 h.</strong> Un appel de 20 minutes.</li>
         <li><strong>On cadre la formation.</strong> Les sujets, la durée, le format.</li>
         <li><strong>Vous recevez le programme et le devis.</strong> Avec le dossier OPCO si vous êtes éligible.</li>
       </ol>
@@ -115,7 +115,7 @@ const { title = 'Parlons de votre formation.', presetTopics = [] } = Astro.props
             <input id="fn-fax" name="fax_hp" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
-          <button type="submit" id="fn-submit" class="nl-btn nl-btn-full">Être rappelé sous 24 h <span aria-hidden="true">→</span></button>
+          <button type="submit" id="fn-submit" class="nl-btn nl-btn-full">Être rappelé sous 24 h <span aria-hidden="true">→</span></button>
           <p id="fn-global-error" class="nl-error" role="alert" hidden></p>
           <p class="nl-hint nl-center">Sans engagement. Vos données ne servent qu’à vous recontacter.</p>
           <p class="nl-rgpd">
@@ -128,7 +128,7 @@ const { title = 'Parlons de votre formation.', presetTopics = [] } = Astro.props
 
       <div id="fn-confirm" class="nl-confirm" tabindex="-1" hidden>
         <p class="nl-q" role="status">Merci, votre demande est bien reçue.</p>
-        <p>Je vous rappelle sous 24 h ouvrées pour un appel de 20 minutes. Pensez à noter les tâches qui prennent le plus de temps à votre équipe : on partira de là.</p>
+        <p>Je vous rappelle sous 24 h ouvrées pour un appel de 20 minutes. Pensez à noter les tâches qui prennent le plus de temps à votre équipe : on partira de là.</p>
         <p class="nl-hint">Hassan Houaiss · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       </div>
     </div>
