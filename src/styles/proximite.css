@@ -3,7 +3,8 @@ Page /proximite (proposition du 2026-12-09) : Alefia, partenaire IA de proximit�
 Plus chaleureux que la home : fond crème, gros chiffres, une étiquette prix façon autocollant,
 un bandeau de phrases qui défile. S'appuie sur alefia.css (nl-) et studio.css (st-) ; classes px-.
 */
-.nl[data-variant='proximite'] {
+.nl[data-variant='proximite'],
+.nl[data-variant='expert-ia'] {
   --cream: #fbf6ec;
   --cream-2: #f4ead6;
 }

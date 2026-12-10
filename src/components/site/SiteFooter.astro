@@ -1,19 +1,20 @@
 ---
 // Pied de page volontairement court : logo, slogan, liens, email.
-// "proximite" : home (partenaire IA de proximité). "adv" : landings saisie des commandes (toutes versions pays). "conseil" : archive conseil IA. "studio" : archive sites web. "formation" : pages /formation-ia et archive.
+// "minimal" : pages pubs sans menu (logo, email, mentions légales, aucun lien de navigation). "proximite" : home (partenaire IA de proximité). "adv" : landings saisie des commandes (toutes versions pays). "conseil" : archive conseil IA. "studio" : archive sites web. "formation" : pages /formation-ia et archive.
 import { CONTACT_EMAIL, SLOGAN } from '../../data/offer';
 import { STUDIO_SLOGAN } from '../../data/studio';
 import { CONSEIL_SLOGAN } from '../../data/conseil';
 import Logo from './Logo.astro';
 
 interface Props {
-  variant?: 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
+  variant?: 'minimal' | 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
 }
 const { variant = 'formation' } = Astro.props;
 const studio = variant === 'studio';
 const conseil = variant === 'conseil';
 const proximite = variant === 'proximite';
 const adv = variant === 'adv';
+const minimal = variant === 'minimal';
 const year = new Date().getFullYear();
 ---
 
@@ -21,10 +22,10 @@ const year = new Date().getFullYear();
   <div class="nl-wrap">
     <div class="nl-footer-inner">
       <div class="nl-footer-brand">
-        <Logo variant="white" />
-        <p>{proximite ? 'Votre partenaire IA de proximité, en Île-de-France.' : adv ? 'Nous automatisons la saisie des commandes du négoce B2B, directement dans votre ERP.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
+        <Logo variant="white" href={minimal ? "#top" : "/"} />
+        <p>{proximite || minimal ? 'Votre partenaire IA de proximité, en Île-de-France.' : adv ? 'Nous automatisons la saisie des commandes du négoce B2B, directement dans votre ERP.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
       </div>
-      <nav class="nl-footer-links" aria-label="Liens du pied de page">
+      {!minimal && <nav class="nl-footer-links" aria-label="Liens du pied de page">
         {proximite ? (
           <>
             <a href="/#services">Ce qu’on fait</a>
@@ -55,7 +56,7 @@ const year = new Date().getFullYear();
         ) : (
           <a href="/formation-ia">Formations par métier</a>
         )}
-      </nav>
+      </nav>}
       <a href={`mailto:${CONTACT_EMAIL}`} class="nl-footer-mail">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         {CONTACT_EMAIL}

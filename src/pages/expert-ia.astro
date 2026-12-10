@@ -1,0 +1,133 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Logo from '../components/site/Logo.astro';
+import RappelForm from '../components/site/RappelForm.astro';
+import { reviews } from '../data/offer';
+import { CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR, services, steps } from '../data/proximite';
+import '../styles/studio.css';
+import '../styles/proximite.css';
+import '../styles/expert-ia.css';
+
+// Page d'atterrissage des pubs Instagram, TikTok et Facebook (2026-12-10).
+// Tunnel sans menu : promesse et prix dans le H1, formulaire de rappel dès le premier écran,
+// puis de quoi rassurer (exemples, méthode, Hassan, avis Malt, conditions). Noindex : réservée aux pubs.
+const title = 'Un expert IA chez vous pour 60 € HT de l’heure | Alefia';
+const description = 'Emails, devis, factures, saisie : on automatise ce qui vous fait perdre du temps. Partout en Île-de-France, sans abonnement. Laissez votre numéro, Hassan vous rappelle.';
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  noindex
+  variant="expert-ia"
+  ctaHref={PX_FORM_ANCHOR}
+  stickyLabel="Être rappelé sous 24 h"
+  footer="minimal"
+>
+  <header class="nl-top px-top" slot="header">
+    <div class="nl-wrap nl-top-inner">
+      <Logo href="#top" />
+      <a href={PX_FORM_ANCHOR} class="nl-top-cta px-top-cta" data-cta="header">Être rappelé</a>
+    </div>
+  </header>
+
+  <main id="top" class="px ei">
+    <!-- ============ 1. PROMESSE + PRIX + FORMULAIRE ============ -->
+    <section class="nl-hero ei-hero">
+      <div class="nl-wrap ei-hero-grid">
+        <div class="ei-hero-text">
+          <p class="px-kicker">Expert IA local · Toute l’Île-de-France</p>
+          <h1 class="nl-h1 ei-h1">Un expert IA chez vous pour <span class="ei-price">{PRICE_HT}&nbsp;€&nbsp;HT de&nbsp;l’heure.</span></h1>
+          <p class="ei-lead">Emails, devis, factures, saisie&nbsp;: on automatise ce qui vous fait perdre du temps. Sans abonnement, sans engagement.</p>
+          <ul class="ei-checks">
+            <li>Sur place partout en Île-de-France, ou à distance</li>
+            <li>Facturé au temps réel, rien d’autre</li>
+            <li>Rappel sous 24&nbsp;h ouvrées</li>
+          </ul>
+        </div>
+
+        <div class="nl-anchor ei-form" id="demande">
+          <RappelForm title="Je vous rappelle sous 24 h" sub="Dites-moi en deux clics ce qui vous prend du temps. On en parle au téléphone, sans engagement." />
+        </div>
+
+        <div class="ei-who-mini">
+          <img src="/images/team/hassan-hero.webp" alt="" width="64" height="64" />
+          <p><strong>Hassan, fondateur d’Alefia.</strong> C’est lui qui vous rappelle, et lui qui vient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. CONCRÈTEMENT ============ -->
+    <section class="nl-section" id="services">
+      <div class="nl-wrap">
+        <div class="px-head">
+          <h2 class="nl-h2">Concrètement, on fait quoi&nbsp;?</h2>
+        </div>
+        <ol class="px-services ei-services">
+          {services.map((s, i) => (
+            <li>
+              <p class="px-service-n">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <p class="px-example"><span>Par exemple</span>{s.example}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="px-how ei-how">
+          <p class="px-how-title">Comment ça se passe&nbsp;?</p>
+          <ol class="px-how-steps">
+            {steps.map((s, i) => (
+              <li>
+                <span class="px-step-n" aria-hidden="true">{i + 1}</span>
+                <div><strong>{s.title}</strong><span>{s.desc}</span></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. HASSAN + AVIS MALT (mot pour mot) ============ -->
+    <section class="nl-section px-ink">
+      <div class="nl-wrap">
+        <div class="ei-who">
+          <div class="px-hero-photo ei-who-photo">
+            <img src="/images/team/hassan-hero.webp" alt="Hassan Houaiss, fondateur d’Alefia" width="800" height="800" loading="lazy" />
+          </div>
+          <div>
+            <h2 class="nl-h2">Derrière Alefia, il y a un humain.</h2>
+            <div class="px-who-bio">
+              <p>Je suis Hassan, fondateur d’Alefia.</p>
+              <p>J’ai passé 10 ans dans le digital, notamment pour de grandes banques comme BNP Paribas, Hello bank! et le Crédit Mutuel. Depuis, je forme et j’accompagne des équipes sur l’IA.</p>
+              <p>Aujourd’hui, j’aide les indépendants et les petites entreprises d’Île-de-France à profiter concrètement de ces outils.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="px-reviews" aria-label="Avis clients Malt">
+          {reviews.map((r) => (
+            <li>
+              <span class="px-quote-mark" aria-hidden="true">“</span>
+              <p>{r.text}</p>
+              <span class="px-review-by"><strong>{r.author}</strong>, {r.company} · avis Malt</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PRIX + DERNIER APPEL ============ -->
+    <section class="nl-section px-cream">
+      <div class="nl-wrap">
+        <div class="px-price ei-price-card">
+          <p class="px-price-label">Un seul tarif, pour tout</p>
+          <p class="px-price-amount">{PRICE_HT}&nbsp;€ <span>HT / heure</span></p>
+          <p class="px-price-ttc">soit {PRICE_TTC}&nbsp;€ TTC</p>
+          <p class="px-price-big">Besoin de 2 heures&nbsp;? Prenez 2 heures.<br />Besoin de 10 heures&nbsp;? Prenez 10 heures.</p>
+          <ul class="px-conditions">{CONDITIONS.map((c) => <li>{c}</li>)}</ul>
+          <a href={PX_FORM_ANCHOR} class="nl-btn nl-btn-full" data-cta="prix">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
