@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Logo from '../components/site/Logo.astro';
 import RappelForm from '../components/site/RappelForm.astro';
+import VideoPlayer from '../components/site/VideoPlayer.astro';
 import { MALT_URL, SITE_URL, reviews } from '../data/offer';
 import {
   CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR,
@@ -77,16 +78,17 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
           </div>
         </div>
 
-        <div class="px-hero-visual">
-          <div class="px-hero-photo">
-            <img src="/images/team/hassan-hero.webp" alt="Hassan, fondateur d’Alefia" width="800" height="800" fetchpriority="high" />
-          </div>
+        <div class="px-hero-visual px-hero-visual-video">
+          <VideoPlayer class="px-hero-video" />
           <a href="#prix" class="px-sticker" data-cta="hero-prix">
             <span class="px-sticker-amount">{PRICE_HT}&nbsp;€</span>
             <span class="px-sticker-unit">HT / heure</span>
             <span class="px-sticker-sub">Sans abonnement</span>
           </a>
-          <p class="px-hero-cap"><strong>Hassan</strong>, fondateur.<br />C’est lui qui vient.</p>
+          <p class="px-hero-cap px-hv-cap">
+            <img src="/images/team/hassan-hero.webp" alt="" width="40" height="40" loading="lazy" />
+            <span><strong>Hassan</strong>, fondateur.<br />Votre expert IA local.</span>
+          </p>
         </div>
       </div>
     </section>

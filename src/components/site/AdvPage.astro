@@ -11,6 +11,7 @@ import type { MarketId } from '../../i18n/markets';
 import '../../styles/studio.css';
 import '../../styles/adv.css';
 import LogoMarquee from './LogoMarquee.astro';
+import VideoPitch from './VideoPitch.astro';
 
 // Landing ADV (depuis le 2026-12-07) : automatisation de la saisie des commandes pour le négoce B2B.
 // Cible de la prospection. Une seule conversion : le diagnostic gratuit (#diagnostic, POST /api/adv).
@@ -149,6 +150,18 @@ const demoLines = [
         <LogoMarquee label="Fonctionne avec votre logiciel actuel" note={m.erpNote} logos={m.erpLogos} />
       </div>
     </section>
+
+    {market === 'fr' && (
+      <!-- Vidéo réservée à la France : elle parle de l'Île-de-France et du tarif horaire. -->
+      <VideoPitch
+        kicker="Qui est derrière Alefia"
+        title="Hassan, fondateur d’Alefia, se présente en 30 secondes."
+        sub="Avant de nous confier vos commandes, voici qui s’en occupe."
+        ctaHref={ADV_FORM_ANCHOR}
+        ctaLabel="Demander mon diagnostic gratuit"
+        tone="mist"
+      />
+    )}
 
     {m.local && (
       <!-- ============ SPÉCIFICITÉS DU PAYS ============ -->

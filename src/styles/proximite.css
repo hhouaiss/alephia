@@ -38,7 +38,7 @@ un bandeau de phrases qui défile. S'appuie sur alefia.css (nl-) et studio.css (
 .px-hero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 960px) { .px-hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; } }
 
-.px-kicker { font-size: clamp(16px, 0.9rem + 0.4vw, 19px); font-weight: 800; font-stretch: 118%; letter-spacing: -0.01em; color: var(--blue); }
+.px-kicker { font-size: clamp(14px, 0.8rem + 0.3vw, 17px); font-weight: 800; font-stretch: 118%; letter-spacing: -0.01em; color: var(--blue); }
 .px-h1 { margin-top: 22px; font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4.6rem); max-width: 14ch; }
 .px-lead { margin-top: 24px; font-size: clamp(19px, 1rem + 0.5vw, 22px); line-height: 1.45; color: var(--ink); font-weight: 500; max-width: 34ch; }
 .px-lead-2 { margin-top: 12px; font-size: 17px; color: var(--ink-2); max-width: 44ch; }
@@ -65,6 +65,50 @@ un bandeau de phrases qui défile. S'appuie sur alefia.css (nl-) et studio.css (
   background: var(--white); border-radius: 12px; padding: 12px 16px;
   font-size: 15px; line-height: 1.35; transform: rotate(3deg);
   box-shadow: 0 12px 28px -14px rgba(20, 21, 58, 0.45);
+}
+
+/* Premier écran de la home : la vidéo remplace la photo.
+   Cadre blanc façon carte, trame de points en décor, deux pastilles autour (prix, Hassan). */
+.px-hero-visual-video { max-width: 380px; padding: 18px 0 46px; }
+.px-hero-visual-video::before {
+  content: ""; position: absolute; z-index: 0; top: 70px; right: -26px; width: 70%; height: 72%;
+  border-radius: 32px; opacity: 0.22;
+  background-image: radial-gradient(var(--blue) 1.6px, transparent 1.7px); background-size: 16px 16px;
+}
+.px-hero-visual-video .px-hero-video {
+  position: relative; z-index: 1; max-width: 316px; margin: 0 auto;
+  border: 8px solid var(--white); border-radius: 34px;
+  box-shadow: 0 2px 0 1px rgba(20, 21, 58, 0.06), 0 40px 70px -34px rgba(20, 21, 58, 0.6);
+}
+.px-hero-visual-video .px-sticker { z-index: 2; top: 0; left: -28px; }
+.px-hero-visual-video .px-hv-cap {
+  z-index: 2; left: -30px; right: auto; bottom: 8px; transform: rotate(-3deg);
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px;
+}
+.px-hv-cap img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--amber); flex-shrink: 0; }
+
+/* Mobile : la vidéo remonte juste sous le titre, avant le texte et le bouton. */
+@media (max-width: 959px) {
+  .px-hero-grid { gap: 0; }
+  .px-hero-text { display: contents; }
+  .px-hero-text > .px-kicker { order: 1; }
+  .px-hero-text > .px-h1 { order: 2; }
+  .px-hero-visual-video { order: 3; margin: 30px auto 6px; }
+  .px-hero-text > .px-lead { order: 4; }
+  .px-hero-text > .px-lead-2 { order: 5; }
+  .px-hero-text > .px-hero-ctas { order: 6; }
+  .px-hero-text > .px-models { order: 7; margin-top: 28px; }
+}
+@media (max-width: 639px) {
+  .px-hero-visual-video { max-width: 300px; padding: 14px 0 40px; }
+  .px-hero-visual-video .px-hero-video { max-width: 236px; border-width: 6px; border-radius: 28px; }
+  .px-hero-visual-video .px-sticker { width: 108px; height: 108px; left: -4px; top: 0; }
+  .px-hero-visual-video .px-sticker-amount { font-size: 32px; }
+  .px-hero-visual-video .px-sticker-unit { font-size: 11px; }
+  .px-hero-visual-video .px-sticker-sub { font-size: 9.5px; }
+  .px-hero-visual-video .px-hv-cap { left: -6px; bottom: 4px; font-size: 13.5px; }
+  .px-hv-cap img { width: 34px; height: 34px; }
+  .px-hero-visual-video::before { right: -10px; }
 }
 
 /* ---------- Bandeau de phrases ---------- */
