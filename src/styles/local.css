@@ -55,3 +55,16 @@ td .lc-status { margin-top: 0; white-space: nowrap; font-size: 13px; }
 .lc-cards a:hover { border-color: var(--blue); transform: translateY(-2px); }
 .lc-cards strong { font-size: 17px; font-weight: 800; }
 .lc-cards span { font-size: 14px; color: var(--ink-2); }
+
+/* Guides /agent-ia/<agent>/<guide> */
+.lc-guide-head { max-width: 860px; }
+.lc-verified { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.lc-answer { margin-top: 24px; padding: 20px 22px; border: 2px solid var(--ink); border-radius: 16px; background: var(--white); }
+.lc-answer-title { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+.lc-answer p:last-child { margin-top: 8px; font-size: 17px; line-height: 1.6; }
+.lc-guide { max-width: 860px; }
+.lc-guide > * + * { margin-top: 20px; }
+.lc-guide-p { font-size: 17px; line-height: 1.65; }
+.lc-guide-note { padding: 14px 16px; border-left: 4px solid var(--blue); background: var(--white); border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.55; }
+.lc-guide .lc-table { min-width: 620px; }
+.lc-guide .lc-table-wrap .lc-guide-note { margin: 0; border-left: 0; border-top: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0; }

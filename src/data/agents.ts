@@ -56,7 +56,7 @@ export const agents: AgentPage[] = [
     verifiedAt: '2026-12-11',
     france: 'disponible',
     franceNote: 'Disponible en France depuis le 7 décembre 2026, sur iOS, Android, le site muse.ai et WhatsApp, pour les plus de 18 ans.',
-    pricing: 'Version gratuite avec un quota hebdomadaire. Forfait Power à 21 € par mois, forfait Maximum à 100 € par mois, et des packs de tokens de 11 à 100 €.',
+    pricing: 'Version gratuite avec un quota hebdomadaire. Abonnements Power (20 $ par mois, environ 21 € selon la presse française) et Max (100 $ par mois). Le prix exact en euros s’affiche avant le paiement.',
     metaTitle: 'Muse de Meta : le configurer pour votre entreprise | Alefia',
     metaDescription: 'Muse, l’agent IA de Meta, est arrivé en France (gratuit avec quota, ou dès 21 €/mois). Ce qu’il fait, et comment le configurer pour un indépendant ou une TPE. Aide sur place en Île-de-France, 60 € HT/h.',
     definition: 'Muse est l’agent IA personnel de Meta. Contrairement à un chatbot qui répond à une question, il mène des tâches longues à votre place et vous demande votre accord avant les actions sensibles, comme envoyer un email.',
@@ -65,7 +65,7 @@ export const agents: AgentPage[] = [
       { label: 'Lancement', value: '8 septembre 2026 aux États-Unis, 7 décembre 2026 en France' },
       { label: 'Où l’utiliser', value: 'Application iOS et Android, site muse.ai et WhatsApp' },
       { label: 'Modèle', value: 'Muse Spark, le modèle de Meta' },
-      { label: 'Prix en France', value: 'Gratuit avec quota, Power 21 € par mois, Maximum 100 € par mois' },
+      { label: 'Prix en France', value: 'Gratuit avec quota, Power environ 21 € par mois, Max environ 100 € par mois' },
       { label: 'Sécurité', value: 'Chaque agent tourne dans sa propre machine virtuelle. Les actions sensibles attendent votre validation.' },
     ],
     uses: [
@@ -87,7 +87,7 @@ export const agents: AgentPage[] = [
     ],
     faq: [
       { q: 'Muse est-il disponible en France ?', a: 'Oui, depuis le 7 décembre 2026, sur iOS, Android, le site muse.ai et WhatsApp, pour les plus de 18 ans.' },
-      { q: 'Combien coûte Muse ?', a: 'Une version gratuite existe, avec un quota hebdomadaire. En France, le forfait Power est à 21 € par mois et le forfait Maximum à 100 € par mois. Meta vend aussi des packs de tokens, de 11 à 100 €.' },
+      { q: 'Combien coûte Muse ?', a: 'Une version gratuite existe, avec un quota hebdomadaire. Meta affiche deux abonnements : Power à 20 $ par mois (environ 21 € selon la presse française) et Max à 100 $ par mois. Le prix exact en euros s’affiche avant le paiement.' },
       { q: 'Quelle différence entre Muse et Meta AI ?', a: 'Meta AI est un assistant qui répond à vos questions. Muse est un agent : il mène des tâches sur la durée, avec ses propres outils, et vous demande votre accord avant les actions sensibles.' },
       { q: 'Muse est-il utile pour une petite entreprise ?', a: 'Pour les tâches répétitives de communication et d’organisation, oui. Pour des automatisations entre vos logiciels de gestion, d’autres outils sont souvent plus adaptés. On vous aide à choisir.' },
     ],
