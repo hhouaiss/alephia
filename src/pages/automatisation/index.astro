@@ -1,0 +1,105 @@
+---
+// Sommaire des automatisations (façon Zapier) : toutes les tâches, regroupées par catégorie.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import RappelForm from '../../components/site/RappelForm.astro';
+import { SITE_URL } from '../../data/offer';
+import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { AUTOMATISATION_CATEGORIES, automatisations } from '../../data/automatisations';
+import { agents } from '../../data/agents';
+import '../../styles/studio.css';
+import '../../styles/proximite.css';
+import '../../styles/local.css';
+
+const title = 'Automatiser son entreprise avec l’IA : les tâches à confier | Alefia';
+const description = `Devis, relances, emails, avis Google, factures, réseaux sociaux : ${automatisations.length} tâches que l’IA peut faire pour vous, et comment les mettre en place. Pour artisans, commerçants et TPE. ${PRICE_HT} € HT/h.`;
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tâches à automatiser avec l’IA pour une petite entreprise',
+  itemListElement: automatisations.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.label, url: `${SITE_URL}/automatisation/${a.slug}` })),
+};
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Automatisations', href: '/automatisation' },
+];
+---
+
+<SiteLayout title={title} description={description} breadcrumbs={breadcrumbs} variant="automatisation" ctaHref={PX_FORM_ANCHOR} footer="proximite">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
+
+  <main id="top" class="px lc">
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Automatisations</span>
+        </nav>
+        <div class="nl-page-hero-grid">
+          <div>
+            <p class="nl-kicker">Automatiser avec l’IA</p>
+            <h1 class="nl-h1">Les tâches que l’IA peut faire <span class="nl-hl">à votre place.</span></h1>
+            <p class="nl-lead">Pas besoin de « transformation digitale ». Choisissez une tâche qui vous prend du temps, on la met en place avec vous sur vos outils, et vous repartez avec quelque chose qui tourne.</p>
+            <div class="nl-actions nl-actions-hero">
+              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="nl-brief" aria-label="En bref">
+            <p class="nl-brief-title">En bref</p>
+            <ul>
+              <li><strong>{automatisations.length} tâches</strong> détaillées</li>
+              <li><strong>Vos outils</strong> actuels, sans tout changer</li>
+              <li><strong>{PRICE_HT}&nbsp;€ HT de l’heure</strong>, sans abonnement</li>
+              <li><strong>Sur place</strong> en Île-de-France ou à distance</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    {AUTOMATISATION_CATEGORIES.map((cat, i) => {
+      const items = automatisations.filter((a) => a.category === cat);
+      return items.length > 0 && (
+        <section class:list={['nl-section', { 'nl-mist': i % 2 === 1 }]}>
+          <div class="nl-wrap">
+            <p class="nl-kicker">Catégorie</p>
+            <h2 class="nl-h2">{cat}</h2>
+            <ul class="lc-cards">
+              {items.map((a) => (
+                <li>
+                  <a href={`/automatisation/${a.slug}`}>
+                    <strong>{a.label}</strong>
+                    <span>{a.tools.map((t) => t.name.split(' (')[0]).slice(0, 2).join(' · ')}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="nl-section" id="agents">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Aller plus loin</p>
+        <h2 class="nl-h2">Les agents IA, qui enchaînent les tâches tout seuls.</h2>
+        <ul class="nl-related">
+          {agents.map((a) => (
+            <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+          <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">Une tâche vous prend trop de temps&nbsp;?</h2>
+          <p class="nl-funnel-lead">Racontez-nous. Hassan vous rappelle sous 24&nbsp;heures ouvrées et vous dit franchement si l’IA peut vous aider, et en combien d’heures.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>

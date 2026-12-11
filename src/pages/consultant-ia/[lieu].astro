@@ -11,6 +11,7 @@ import { CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR, services, steps } from
 import { lieux, lieuBySlug } from '../../data/lieux';
 import type { Lieu } from '../../data/lieux';
 import { agents } from '../../data/agents';
+import { automatisations } from '../../data/automatisations';
 import '../../styles/studio.css';
 import '../../styles/proximite.css';
 import '../../styles/local.css';
@@ -167,6 +168,19 @@ const serviceSchema = {
             ))}
           </ol>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ AUTOMATISATIONS ============ -->
+    <section class="nl-section" id="automatisations">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Exemples de tâches</p>
+        <h2 class="nl-h2">Ce qu’on met en place le plus souvent.</h2>
+        <ul class="nl-related">
+          {automatisations.map((a) => (
+            <li><a href={`/automatisation/${a.slug}`}>{a.label}<span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
       </div>
     </section>
 

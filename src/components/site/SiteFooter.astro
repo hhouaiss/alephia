@@ -7,6 +7,7 @@ import { CONSEIL_SLOGAN } from '../../data/conseil';
 import Logo from './Logo.astro';
 import { departements, villes } from '../../data/lieux';
 import { agents } from '../../data/agents';
+import { automatisations } from '../../data/automatisations';
 
 interface Props {
   variant?: 'minimal' | 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
@@ -34,6 +35,7 @@ const year = new Date().getFullYear();
             <a href="/#prix">Tarif</a>
             <a href="/#avis">Avis clients</a>
             <a href="/adv">Saisie des commandes (négoce B2B)</a>
+            <a href="/automatisation">Automatisations</a>
             <a href="/agent-ia">Agents IA</a>
             <a href="/formation-ia">Formations par métier</a>
           </>
@@ -74,6 +76,12 @@ const year = new Date().getFullYear();
         <nav aria-label="Consultant IA par ville">
           <p class="nl-footer-seo-title">Près de chez vous</p>
           <ul>{villes.map((l) => <li><a href={`/consultant-ia/${l.slug}`}>Consultant IA {l.in}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Automatiser avec l’IA">
+          <p class="nl-footer-seo-title">Automatiser avec l’IA</p>
+          <ul>
+            {automatisations.map((a) => <li><a href={`/automatisation/${a.slug}`}>{a.label}</a></li>)}
+          </ul>
         </nav>
         <nav aria-label="Agents IA">
           <p class="nl-footer-seo-title">Configurer un agent IA</p>

@@ -40,6 +40,22 @@ Pour les indépendants, commerçants et dirigeants de petites entreprises qui ve
   - Villes : https://alefia.co/consultant-ia/saint-denis, https://alefia.co/consultant-ia/montreuil, https://alefia.co/consultant-ia/pantin, https://alefia.co/consultant-ia/aubervilliers, https://alefia.co/consultant-ia/boulogne-billancourt, https://alefia.co/consultant-ia/nanterre, https://alefia.co/consultant-ia/creteil, https://alefia.co/consultant-ia/versailles, https://alefia.co/consultant-ia/argenteuil
 - Déplacement inclus à Paris et en Seine-Saint-Denis ; ailleurs en Île-de-France, frais annoncés avant de venir.
 
+## Tâches à automatiser avec l'IA (mise en place à 60 € HT de l'heure)
+
+Une page par tâche, avec les étapes, les outils (ChatGPT, Claude, Gemini, Copilot, Make, Zapier, n8n, WhatsApp Business, Google Business Profile...), les prérequis et les précautions.
+
+- Sommaire : https://alefia.co/automatisation
+- Relancer ses devis : https://alefia.co/automatisation/relancer-devis-ia
+- Faire ses devis à partir de notes de visite : https://alefia.co/automatisation/faire-devis-ia
+- Répondre aux avis Google : https://alefia.co/automatisation/repondre-avis-google-ia
+- Répondre aux messages WhatsApp : https://alefia.co/automatisation/repondre-whatsapp-ia
+- Trier ses emails (Gmail, Outlook) : https://alefia.co/automatisation/trier-emails-ia
+- Connecter Gmail à ChatGPT ou Claude : https://alefia.co/automatisation/connecter-gmail-chatgpt
+- Comptes rendus de réunion : https://alefia.co/automatisation/compte-rendu-reunion-ia
+- Saisir ses factures fournisseurs : https://alefia.co/automatisation/factures-fournisseurs-ia
+- Créer un assistant IA qui connaît son entreprise : https://alefia.co/automatisation/assistant-ia-entreprise
+- Publier sur Instagram et Facebook : https://alefia.co/automatisation/publications-reseaux-sociaux-ia
+
 ## Configuration des agents IA (veille datée)
 
 Alefia suit les agents IA grand public et aide les indépendants et les TPE à les configurer (choix de l'agent, connexion aux outils, droits, validations), au même tarif de 60 € HT de l'heure. Chaque fiche cite ses sources et sa date de vérification.

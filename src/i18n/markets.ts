@@ -41,8 +41,8 @@ export const PAGE_VERSIONS: Record<string, MarketId[]> = {
 };
 
 // Pages indexables (sitemap), sans préfixe de marché. Le reste est noindex ou archivé.
-export const INDEXABLE_PATHS = ['/', '/adv', '/formation-ia', '/agent-ia'];
-export const INDEXABLE_PREFIXES = ['/formation-ia/', '/consultant-ia/', '/agent-ia/'];
+export const INDEXABLE_PATHS = ['/', '/adv', '/formation-ia', '/agent-ia', '/automatisation'];
+export const INDEXABLE_PREFIXES = ['/formation-ia/', '/consultant-ia/', '/agent-ia/', '/automatisation/'];
 
 export const localizedPath = (market: MarketId, path: string) => {
   const prefix = MARKETS[market].prefix;
