@@ -6,7 +6,9 @@ interface Props {
   variant?: 'color' | 'white';
 }
 
-const { href = '/', variant = 'color' } = Astro.props;
+// Sans href : remonte en haut sur la home, ramène à la home sur toutes les autres pages.
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const { href = isHome ? '#top' : '/', variant = 'color' } = Astro.props;
 const src = variant === 'white' ? '/images/brand/alefia-logo-white.svg' : '/images/brand/alefia-logo.svg';
 ---
 
