@@ -1,0 +1,169 @@
+---
+// Guide pas à pas rattaché à une fiche agent : /agent-ia/<agent>/<guide>. Contenu : src/data/guides.ts.
+// Réponse directe en tête, faits sourcés et datés, HowTo + FAQ + Article en JSON-LD.
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import RappelForm from '../../../components/site/RappelForm.astro';
+import SectionFaq from '../../../components/site/SectionFaq.astro';
+import { SITE_URL, faqSchema } from '../../../data/offer';
+import { PRICE_HT, PX_FORM_ANCHOR } from '../../../data/proximite';
+import { agentBySlug, frDate } from '../../../data/agents';
+import type { AgentPage } from '../../../data/agents';
+import { guides, guidesFor } from '../../../data/guides';
+import type { Guide } from '../../../data/guides';
+import { automatisations } from '../../../data/automatisations';
+import '../../../styles/studio.css';
+import '../../../styles/proximite.css';
+import '../../../styles/local.css';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.agent, guide: guide.slug },
+    props: { guide, agent: agentBySlug(guide.agent) },
+  }));
+}
+
+const { guide, agent } = Astro.props as { guide: Guide; agent: AgentPage };
+const path = `/agent-ia/${agent.slug}/${guide.slug}`;
+const url = `${SITE_URL}${path}`;
+const verified = frDate(guide.verifiedAt);
+const siblings = guidesFor(agent.slug).filter((g) => g.slug !== guide.slug);
+const linkedAutos = automatisations.filter((a) => a.agents.includes(agent.slug)).slice(0, 3);
+const [h1Before, h1After] = guide.h1.split(guide.highlight);
+
+const faq = [
+  ...guide.faq,
+  { q: `Pouvez-vous configurer ${agent.name} avec moi ?`, a: `Oui. On le configure avec vous pour votre activité, sur place en Île-de-France (2 heures minimum) ou à distance (dès 1 heure), à ${PRICE_HT} € HT de l’heure, sans abonnement.` },
+];
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Agents IA', href: '/agent-ia' },
+  { name: agent.fullName, href: `/agent-ia/${agent.slug}` },
+  { name: guide.label, href: path },
+];
+
+const headline = guide.metaTitle.replace(/\s*\|\s*Alefia$/, '');
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline,
+  description: guide.metaDescription,
+  url,
+  inLanguage: 'fr-FR',
+  dateModified: guide.verifiedAt,
+  author: { '@id': `${SITE_URL}/#hassan` },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  about: { '@type': 'SoftwareApplication', name: agent.name, publisher: { '@type': 'Organization', name: agent.editor } },
+  citation: guide.sources.map((s) => s.url),
+};
+const stepsBlock = guide.sections.flatMap((s) => s.blocks).find((b) => b.kind === 'steps');
+const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  '@id': `${url}#howto`,
+  name: headline,
+  inLanguage: 'fr-FR',
+  step: stepsBlock.items.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.desc })),
+} : null;
+---
+
+<SiteLayout
+  title={guide.metaTitle}
+  description={guide.metaDescription}
+  breadcrumbs={breadcrumbs}
+  variant={`agent-ia/${agent.slug}/${guide.slug}`}
+  ctaHref={PX_FORM_ANCHOR}
+  footer="proximite"
+>
+  <Fragment slot="head">
+    <meta property="article:modified_time" content={guide.verifiedAt} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    {howToSchema && <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faq))} />
+  </Fragment>
+
+  <main id="top" class="px lc">
+    <!-- ============ HERO ============ -->
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/agent-ia">Agents IA</a><span aria-hidden="true">/</span><a href={`/agent-ia/${agent.slug}`}>{agent.name}</a><span aria-hidden="true">/</span><span aria-current="page">{guide.label}</span>
+        </nav>
+        <div class="lc-guide-head">
+          <p class="nl-kicker">{guide.kicker}</p>
+          <h1 class="nl-h1">{h1Before}<span class="nl-hl">{guide.highlight}</span>{h1After}</h1>
+          <p class="lc-verified">Vérifié le {verified}, sources en bas de page.</p>
+          <div class="lc-answer">
+            <p class="lc-answer-title">En bref</p>
+            <p>{guide.answer}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTENU ============ -->
+    {guide.sections.map((section, i) => (
+      <section class:list={['nl-section', { 'nl-mist': i % 2 === 0 }]}>
+        <div class="nl-wrap lc-guide">
+          <h2 class="nl-h2">{section.h2}</h2>
+          {section.blocks.map((block) => {
+            if (block.kind === 'p') return <p class="lc-guide-p">{block.text}</p>;
+            if (block.kind === 'note') return <p class="lc-guide-note">{block.text}</p>;
+            if (block.kind === 'list') return <ul class="nl-list nl-list-yes">{block.items.map((it) => <li>{it}</li>)}</ul>;
+            if (block.kind === 'steps') return <ol class="lc-steps lc-steps-rich">{block.items.map((s) => <li><strong>{s.title}</strong><span>{s.desc}</span></li>)}</ol>;
+            if (block.kind === 'table') return (
+              <div class="lc-table-wrap">
+                <table class="lc-table">
+                  <thead><tr>{block.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                  <tbody>{block.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+                </table>
+                {block.note && <p class="lc-guide-note">{block.note}</p>}
+              </div>
+            );
+            return null;
+          })}
+        </div>
+      </section>
+    ))}
+
+    <SectionFaq items={faq} title={`${guide.label} : vos questions`} />
+
+    <!-- ============ SOURCES ============ -->
+    <section class="nl-section nl-mist" id="sources">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Sources</p>
+        <h2 class="nl-h2">D’où viennent ces informations.</h2>
+        <p class="nl-section-lead">Vérifiées le {verified}. Les outils d’IA évoluent vite : nous mettons ce guide à jour quand {agent.editor} change quelque chose.</p>
+        <ul class="lc-sources">
+          {guide.sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ VOIR AUSSI ============ -->
+    <section class="nl-section" id="autres">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Voir aussi</p>
+        <h2 class="nl-h2">Pour aller plus loin avec {agent.name}.</h2>
+        <ul class="nl-related">
+          <li><a href={`/agent-ia/${agent.slug}`}>{agent.fullName} : la fiche complète<span aria-hidden="true">→</span></a></li>
+          {siblings.map((g) => <li><a href={`/agent-ia/${agent.slug}/${g.slug}`}>{g.label}<span aria-hidden="true">→</span></a></li>)}
+          {linkedAutos.map((a) => <li><a href={`/automatisation/${a.slug}`}>{a.label}<span aria-hidden="true">→</span></a></li>)}
+          <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FORMULAIRE ============ -->
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">On configure {agent.name} avec vous&nbsp;?</h2>
+          <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour voir ce que {agent.name} peut faire pour votre activité, et ce qu’il vaut mieux garder pour vous.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>

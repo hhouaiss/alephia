@@ -11,6 +11,7 @@ import { FRANCE_LABEL, agents, frDate } from '../../data/agents';
 import type { AgentPage } from '../../data/agents';
 import { departements } from '../../data/lieux';
 import { automatisations } from '../../data/automatisations';
+import { guidesFor } from '../../data/guides';
 import '../../styles/studio.css';
 import '../../styles/proximite.css';
 import '../../styles/local.css';
@@ -24,6 +25,7 @@ const url = `${SITE_URL}/agent-ia/${agent.slug}`;
 const others = agents.filter((a) => a.slug !== agent.slug);
 const verified = frDate(agent.verifiedAt);
 const linkedAutos = automatisations.filter((a) => a.agents.includes(agent.slug));
+const agentGuides = guidesFor(agent.slug);
 
 const faq = [
   ...agent.faq,
@@ -145,6 +147,20 @@ const articleSchema = {
       </div>
     </section>
 
+    {agentGuides.length > 0 && (
+      <section class="nl-section" id="guides">
+        <div class="nl-wrap">
+          <p class="nl-kicker">Guides pas à pas</p>
+          <h2 class="nl-h2">Bien utiliser {agent.name}.</h2>
+          <ul class="lc-cards">
+            {agentGuides.map((g) => (
+              <li><a href={`/agent-ia/${agent.slug}/${g.slug}`}><strong>{g.label}</strong><span>{g.metaDescription.split('. ')[0]}.</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
     <!-- ============ PRÉCAUTIONS ============ -->
     <section class="nl-section nl-mist" id="precautions">
       <div class="nl-wrap nl-split">
@@ -182,6 +198,9 @@ const articleSchema = {
         <ul class="nl-related">
           {others.map((a) => (
             <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+          {agentGuides.map((g) => (
+            <li><a href={`/agent-ia/${agent.slug}/${g.slug}`}>Guide : {g.label}<span aria-hidden="true">→</span></a></li>
           ))}
           <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
           {linkedAutos.map((a) => (

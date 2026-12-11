@@ -61,7 +61,10 @@ Une page par tâche, avec les étapes, les outils (ChatGPT, Claude, Gemini, Copi
 Alefia suit les agents IA grand public et aide les indépendants et les TPE à les configurer (choix de l'agent, connexion aux outils, droits, validations), au même tarif de 60 € HT de l'heure. Chaque fiche cite ses sources et sa date de vérification.
 
 - Comparatif, vérifié le 11 décembre 2026 : https://alefia.co/agent-ia
-- Muse de Meta (disponible en France depuis le 7 décembre 2026, gratuit avec quota, Power 21 €/mois, Maximum 100 €/mois) : https://alefia.co/agent-ia/meta-muse
+- Muse de Meta (disponible en France depuis le 7 décembre 2026, gratuit avec quota, Power 20 $/mois soit environ 21 €, Max 100 $/mois) : https://alefia.co/agent-ia/meta-muse
+  - Bien démarrer avec Muse : https://alefia.co/agent-ia/meta-muse/premiers-pas
+  - Muse sur WhatsApp (connexion depuis l'application Muse, aucun numéro à enregistrer) : https://alefia.co/agent-ia/meta-muse/whatsapp
+  - Prix de Muse, gratuit, Power ou Max : https://alefia.co/agent-ia/meta-muse/prix
 - dots d'OpenAI (agents permanents dans ChatGPT, disponibles en France depuis le 2 décembre 2026 pour Plus, Pro, Business Standard et Business Premium) : https://alefia.co/agent-ia/openai-dots
 - Agent Gemini de Google (déploiement mondial depuis le 9 décembre 2026, France comprise selon le Journal du Net, intégré à Workspace) : https://alefia.co/agent-ia/google-gemini-agent
 - Claude Duet d'Anthropic (pas encore ouvert dans l'Espace économique européen au 11 décembre 2026) : https://alefia.co/agent-ia/claude-duet
