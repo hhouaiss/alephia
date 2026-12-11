@@ -435,12 +435,11 @@ html { scroll-behavior: smooth; }
 .nl-footer { background: var(--ink); color: rgba(255, 255, 255, 0.66); font-size: 15px; padding: 48px 0 110px; }
 @media (min-width: 768px) { .nl-footer { padding-bottom: 32px; } }
 .nl-footer-inner { display: grid; gap: 28px; }
-@media (min-width: 900px) { .nl-footer-inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; } }
+@media (min-width: 900px) { .nl-footer-inner { grid-template-columns: minmax(200px, auto) 1fr auto; align-items: center; gap: 40px; } }
 .nl-footer-brand p { margin-top: 10px; max-width: 30ch; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.5); }
 .nl-footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; font-weight: 600; }
 .nl-footer-links a { color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
 @media (min-width: 900px) { .nl-footer-links { justify-content: center; gap: 10px 22px; } }
-@media (min-width: 1200px) { .nl-footer-links { flex-wrap: nowrap; } }
 .nl-footer-mail {
   display: inline-flex; align-items: center; gap: 10px; justify-self: start;
   padding: 11px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.22);
