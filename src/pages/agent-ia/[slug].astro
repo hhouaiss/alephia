@@ -10,6 +10,7 @@ import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
 import { FRANCE_LABEL, agents, frDate } from '../../data/agents';
 import type { AgentPage } from '../../data/agents';
 import { departements } from '../../data/lieux';
+import { automatisations } from '../../data/automatisations';
 import '../../styles/studio.css';
 import '../../styles/proximite.css';
 import '../../styles/local.css';
@@ -22,6 +23,7 @@ const { agent } = Astro.props as { agent: AgentPage };
 const url = `${SITE_URL}/agent-ia/${agent.slug}`;
 const others = agents.filter((a) => a.slug !== agent.slug);
 const verified = frDate(agent.verifiedAt);
+const linkedAutos = automatisations.filter((a) => a.agents.includes(agent.slug));
 
 const faq = [
   ...agent.faq,
@@ -182,6 +184,9 @@ const articleSchema = {
             <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
           ))}
           <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
+          {linkedAutos.map((a) => (
+            <li><a href={`/automatisation/${a.slug}`}>{a.label}<span aria-hidden="true">→</span></a></li>
+          ))}
         </ul>
         <p class="lc-near">On vient vous aider sur place&nbsp;:
           {departements.map((d, i) => <>{i > 0 && ', '}<a href={`/consultant-ia/${d.slug}`}>{d.name}</a></>)}.

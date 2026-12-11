@@ -1,0 +1,206 @@
+---
+// Page SEO/GEO "Automatisation" : une tâche concrète par page (façon Zapier). Contenu : src/data/automatisations.ts.
+// Vend la mise en place à l'heure (60 € HT/h) avec le formulaire de rappel (source_page = /automatisation/<slug>).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import RappelForm from '../../components/site/RappelForm.astro';
+import SectionFaq from '../../components/site/SectionFaq.astro';
+import { SITE_URL, faqSchema } from '../../data/offer';
+import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { automatisations, automatisationBySlug } from '../../data/automatisations';
+import type { Automatisation } from '../../data/automatisations';
+import { agentBySlug } from '../../data/agents';
+import type { AgentPage } from '../../data/agents';
+import { departements } from '../../data/lieux';
+import '../../styles/studio.css';
+import '../../styles/proximite.css';
+import '../../styles/local.css';
+
+export function getStaticPaths() {
+  return automatisations.map((auto) => ({ params: { slug: auto.slug }, props: { auto } }));
+}
+
+const { auto } = Astro.props as { auto: Automatisation };
+const url = `${SITE_URL}/automatisation/${auto.slug}`;
+const related = auto.related.map(automatisationBySlug).filter(Boolean) as Automatisation[];
+const agents = auto.agents.map(agentBySlug).filter(Boolean) as AgentPage[];
+const [h1Before, h1After] = auto.h1.split(auto.highlight);
+
+const faq = [
+  ...auto.faq,
+  { q: 'Pouvez-vous le mettre en place pour moi ?', a: `Oui. On le met en place avec vous, sur place en Île-de-France (2 heures minimum) ou à distance (dès 1 heure), à ${PRICE_HT} € HT de l’heure, sans abonnement. Le nombre d’heures est annoncé avant de commencer.` },
+];
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Automatisations', href: '/automatisation' },
+  { name: auto.label, href: `/automatisation/${auto.slug}` },
+];
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  '@id': `${url}#howto`,
+  name: auto.metaTitle.replace(/\s*\|\s*Alefia$/, ''),
+  description: auto.metaDescription,
+  inLanguage: 'fr-FR',
+  tool: auto.tools.map((t) => ({ '@type': 'HowToTool', name: t.name })),
+  step: auto.how.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.desc })),
+};
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Mise en place : ${auto.label.toLowerCase()} avec l’IA`,
+  url,
+  provider: { '@id': `${SITE_URL}/#organization` },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
+  },
+};
+---
+
+<SiteLayout
+  title={auto.metaTitle}
+  description={auto.metaDescription}
+  breadcrumbs={breadcrumbs}
+  variant={`automatisation/${auto.slug}`}
+  ctaHref={PX_FORM_ANCHOR}
+  footer="proximite"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faq))} />
+  </Fragment>
+
+  <main id="top" class="px lc">
+    <!-- ============ HERO ============ -->
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/automatisation">Automatisations</a><span aria-hidden="true">/</span><span aria-current="page">{auto.label}</span>
+        </nav>
+        <div class="nl-page-hero-grid">
+          <div>
+            <p class="nl-kicker">{auto.kicker}</p>
+            <h1 class="nl-h1">{h1Before}<span class="nl-hl">{auto.highlight}</span>{h1After}</h1>
+            <p class="nl-lead">{auto.intro}</p>
+            <div class="nl-actions nl-actions-hero">
+              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">On le met en place pour moi <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="nl-brief" aria-label="En bref">
+            <p class="nl-brief-title">Pour qui</p>
+            <ul>
+              {auto.who.map((w) => <li><strong>{w}</strong></li>)}
+              <li>Mise en place à <strong>{PRICE_HT}&nbsp;€ HT/h</strong></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LE PROBLÈME ============ -->
+    <section class="nl-section px-cream" id="constat">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Le constat</p>
+          <h2 class="nl-h2">Ce qui coince aujourd’hui.</h2>
+        </div>
+        <ul class="nl-pains">
+          {auto.pains.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COMMENT ÇA MARCHE ============ -->
+    <section class="nl-section" id="comment">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Comment ça marche</p>
+          <h2 class="nl-h2">{auto.label}, étape par étape.</h2>
+          <p class="nl-section-lead">On le fait avec vous, sur vos vrais outils. Vous repartez avec quelque chose qui tourne, et vous savez comment ça marche.</p>
+        </div>
+        <ol class="lc-steps lc-steps-rich">
+          {auto.how.map((s) => <li><strong>{s.title}</strong><span>{s.desc}</span></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ OUTILS ============ -->
+    <section class="nl-section nl-mist" id="outils">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Les outils</p>
+          <h2 class="nl-h2">Avec quoi on le fait.</h2>
+          <p class="nl-section-lead">On part de ce que vous avez déjà. Pas d’abonnement en plus s’il n’est pas utile.</p>
+        </div>
+        <dl class="lc-facts">
+          {auto.tools.map((t) => (
+            <div><dt>{t.name}</dt><dd>{t.role}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PRÉREQUIS + PRÉCAUTIONS ============ -->
+    <section class="nl-section" id="avant">
+      <div class="nl-wrap lc-two">
+        <div>
+          <p class="nl-kicker">Avant de commencer</p>
+          <h2 class="nl-h2">Ce qu’il vous faut.</h2>
+          <ul class="nl-list nl-list-yes">
+            {auto.needs.map((n) => <li>{n}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="nl-kicker">Points d’attention</p>
+          <h2 class="nl-h2">Ce qu’on surveille.</h2>
+          <ul class="nl-list nl-list-no">
+            {auto.cautions.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <SectionFaq items={faq} title={`${auto.label} : vos questions`} mist />
+
+    <!-- ============ VOIR AUSSI ============ -->
+    <section class="nl-section" id="autres">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Voir aussi</p>
+        <h2 class="nl-h2">D’autres tâches à confier à l’IA.</h2>
+        <ul class="nl-related">
+          {related.map((r) => (
+            <li><a href={`/automatisation/${r.slug}`}>{r.label}<span aria-hidden="true">→</span></a></li>
+          ))}
+          {agents.map((a) => (
+            <li><a href={`/agent-ia/${a.slug}`}>Configurer {a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+          {auto.slug === 'factures-fournisseurs-ia' && <li><a href="/adv">Automatiser la saisie des commandes (négoce B2B)<span aria-hidden="true">→</span></a></li>}
+          <li><a href="/automatisation">Toutes les automatisations<span aria-hidden="true">→</span></a></li>
+        </ul>
+        <p class="lc-near">On vient le mettre en place chez vous&nbsp;:
+          {departements.map((d, i) => <>{i > 0 && ', '}<a href={`/consultant-ia/${d.slug}`}>{d.name}</a></>)}.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FORMULAIRE ============ -->
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">On le met en place pour vous&nbsp;?</h2>
+          <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour regarder vos outils et vous dire combien d’heures il faut, avant de commencer.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>
