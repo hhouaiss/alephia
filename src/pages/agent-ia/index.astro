@@ -1,0 +1,130 @@
+---
+// Hub "Agents IA" : comparatif daté des agents grands publics (Muse, dots, Claude Duet, Grok Bot...).
+// Le tableau est la partie la plus reprise par les moteurs de réponse IA : le garder à jour à chaque sortie.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import RappelForm from '../../components/site/RappelForm.astro';
+import SectionFaq from '../../components/site/SectionFaq.astro';
+import { SITE_URL, faqSchema } from '../../data/offer';
+import type { FaqItem } from '../../data/offer';
+import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { AGENTS_VERIFIED_AT, FRANCE_LABEL, agents, frDate } from '../../data/agents';
+import { departements } from '../../data/lieux';
+import '../../styles/studio.css';
+import '../../styles/proximite.css';
+import '../../styles/local.css';
+
+const verified = frDate(AGENTS_VERIFIED_AT);
+const available = agents.filter((a) => a.france === 'disponible');
+
+const title = 'Agents IA pour les entreprises : comparatif 2026 | Alefia';
+const description = `Muse de Meta, dots d’OpenAI, agent Gemini, Claude Duet, Grok Bot : quels agents IA sont disponibles en France, combien ils coûtent et lequel choisir pour une TPE. Comparatif vérifié le ${verified}.`;
+
+const faq: FaqItem[] = [
+  { q: 'Qu’est-ce qu’un agent IA ?', a: 'Un agent IA est un assistant qui ne se contente pas de répondre : il mène des tâches à votre place, sur la durée, en utilisant vos applications (emails, agenda, CRM, boutique en ligne). Il vous demande votre accord pour les actions sensibles.' },
+  { q: 'Quels agents IA sont disponibles en France ?', a: `Au ${verified} : ${new Intl.ListFormat('fr', { type: 'conjunction' }).format(available.map((a) => a.fullName))}. Claude Duet n’est pas encore ouvert dans l’Union européenne.` },
+  { q: 'Quel agent IA choisir pour une petite entreprise ?', a: 'Tout dépend de vos outils. Si vous travaillez déjà dans ChatGPT, les dots sont le choix naturel. Si vos emails et documents sont chez Google, regardez l’agent Gemini. Si votre activité passe par Instagram, Facebook et WhatsApp, Muse est à regarder. Pour des automatisations fiables entre vos logiciels de gestion, des outils comme Make ou n8n restent souvent plus adaptés.' },
+  { q: 'Un agent IA peut-il remplacer un assistant ?', a: 'Pour une partie des tâches : trier, préparer, relancer, résumer. Il ne remplace pas le jugement. Gardez une validation humaine sur tout ce qui part vers vos clients.' },
+  { q: 'Pouvez-vous m’aider à configurer un agent IA ?', a: `Oui. On choisit l’agent avec vous, on le connecte à vos outils avec les bons droits et on fixe ce qu’il peut faire seul. ${PRICE_HT} € HT de l’heure, sur place en Île-de-France ou à distance.` },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Agents IA grand public pour les entreprises',
+  itemListElement: agents.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.fullName, url: `${SITE_URL}/agent-ia/${a.slug}` })),
+};
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Agents IA', href: '/agent-ia' },
+];
+---
+
+<SiteLayout title={title} description={description} breadcrumbs={breadcrumbs} variant="agent-ia" ctaHref={PX_FORM_ANCHOR} footer="proximite">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faq))} />
+  </Fragment>
+
+  <main id="top" class="px lc">
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Agents IA</span>
+        </nav>
+        <div class="nl-page-hero-grid">
+          <div>
+            <p class="nl-kicker">Veille Alefia · mise à jour le <time datetime={AGENTS_VERIFIED_AT}>{verified}</time></p>
+            <h1 class="nl-h1">Agents IA pour les entreprises&nbsp;: <span class="nl-hl">lesquels sont disponibles en France&nbsp;?</span></h1>
+            <p class="nl-lead">Meta, OpenAI, Google, Anthropic et xAI ont tous sorti un agent IA en 2026. On les suit de près, on vérifie ce qui est vraiment disponible en France, et on aide les indépendants et les TPE à les configurer.</p>
+            <div class="nl-actions nl-actions-hero">
+              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Me faire aider à choisir <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="nl-brief" aria-label="En bref">
+            <p class="nl-brief-title">En bref</p>
+            <ul>
+              <li><strong>{agents.length} agents</strong> suivis</li>
+              <li><strong>{available.length} disponibles</strong> en France</li>
+              <li><strong>Sources citées</strong> sur chaque fiche</li>
+              <li><strong>Configuration</strong> à {PRICE_HT}&nbsp;€ HT/h</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="nl-section" id="comparatif">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Comparatif</p>
+        <h2 class="nl-h2">Les agents IA au {verified}.</h2>
+        <div class="lc-table-wrap">
+          <table class="lc-table">
+            <caption class="nl-sr">Comparatif des agents IA : éditeur, disponibilité en France, prix</caption>
+            <thead>
+              <tr><th scope="col">Agent</th><th scope="col">Éditeur</th><th scope="col">En France</th><th scope="col">Prix</th><th scope="col">En une phrase</th></tr>
+            </thead>
+            <tbody>
+              {agents.map((a) => (
+                <tr>
+                  <th scope="row"><a href={`/agent-ia/${a.slug}`}>{a.name}</a></th>
+                  <td>{a.editor}</td>
+                  <td><span class={`lc-status lc-status-${a.france}`}>{FRANCE_LABEL[a.france]}</span></td>
+                  <td>{a.pricing}</td>
+                  <td>{a.definition.split('. ')[0]}.</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="nl-section nl-mist" id="fiches">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Fiches détaillées</p>
+        <h2 class="nl-h2">Configurer chaque agent pour votre entreprise.</h2>
+        <ul class="nl-related">
+          {agents.map((a) => (
+            <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+        <p class="lc-near">On vient vous aider sur place&nbsp;:
+          {departements.map((d, i) => <>{i > 0 && ', '}<a href={`/consultant-ia/${d.slug}`}>{d.name}</a></>)}.
+        </p>
+      </div>
+    </section>
+
+    <SectionFaq items={faq} title="Agents IA : vos questions" />
+
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">Quel agent pour vous&nbsp;?</h2>
+          <p class="nl-funnel-lead">Dites-nous comment vous travaillez. Hassan vous rappelle sous 24&nbsp;heures ouvrées et vous dit franchement lequel vaut le coup, ou s’il y a plus simple.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>

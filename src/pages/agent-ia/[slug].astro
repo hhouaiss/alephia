@@ -1,0 +1,203 @@
+---
+// Page SEO/GEO "Agent IA" : un agent grand public par page (Muse, dots, Claude Duet, Grok Bot...). Contenu : src/data/agents.ts.
+// Vend la configuration à l'heure (60 € HT/h) avec le formulaire de rappel (source_page = /agent-ia/<slug>).
+// Faits sourcés et datés : c'est ce qui fait citer la page par les moteurs de réponse IA.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import RappelForm from '../../components/site/RappelForm.astro';
+import SectionFaq from '../../components/site/SectionFaq.astro';
+import { SITE_URL, faqSchema } from '../../data/offer';
+import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { FRANCE_LABEL, agents, frDate } from '../../data/agents';
+import type { AgentPage } from '../../data/agents';
+import { departements } from '../../data/lieux';
+import '../../styles/studio.css';
+import '../../styles/proximite.css';
+import '../../styles/local.css';
+
+export function getStaticPaths() {
+  return agents.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }));
+}
+
+const { agent } = Astro.props as { agent: AgentPage };
+const url = `${SITE_URL}/agent-ia/${agent.slug}`;
+const others = agents.filter((a) => a.slug !== agent.slug);
+const verified = frDate(agent.verifiedAt);
+
+const faq = [
+  ...agent.faq,
+  { q: `Pouvez-vous configurer ${agent.name} pour mon entreprise ?`, a: `Oui${agent.france === 'disponible' ? '' : `, dès qu’il est accessible depuis la France. En attendant, on prépare votre base et on vous propose une alternative disponible`}. Une séance coûte ${PRICE_HT} € HT de l’heure, sur place en Île-de-France (2 heures minimum) ou à distance (dès 1 heure).` },
+];
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Agents IA', href: '/agent-ia' },
+  { name: agent.fullName, href: `/agent-ia/${agent.slug}` },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: agent.metaTitle.replace(/\s*\|\s*Alefia$/, ''),
+  description: agent.metaDescription,
+  url,
+  inLanguage: 'fr-FR',
+  dateModified: agent.verifiedAt,
+  author: { '@id': `${SITE_URL}/#hassan` },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  about: { '@type': 'SoftwareApplication', name: agent.name, applicationCategory: 'BusinessApplication', publisher: { '@type': 'Organization', name: agent.editor } },
+  citation: agent.sources.map((s) => s.url),
+};
+---
+
+<SiteLayout
+  title={agent.metaTitle}
+  description={agent.metaDescription}
+  breadcrumbs={breadcrumbs}
+  variant={`agent-ia/${agent.slug}`}
+  ctaHref={PX_FORM_ANCHOR}
+  footer="proximite"
+>
+  <Fragment slot="head">
+    <meta property="article:modified_time" content={agent.verifiedAt} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faq))} />
+  </Fragment>
+
+  <main id="top" class="px lc">
+    <!-- ============ HERO ============ -->
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/agent-ia">Agents IA</a><span aria-hidden="true">/</span><span aria-current="page">{agent.name}</span>
+        </nav>
+        <div class="nl-page-hero-grid">
+          <div>
+            <p class="nl-kicker">Agent IA · {agent.editor}</p>
+            <h1 class="nl-h1">{agent.fullName}&nbsp;: <span class="nl-hl">le configurer pour votre entreprise.</span></h1>
+            <p class="nl-lead">{agent.definition}</p>
+            <p class={`lc-status lc-status-${agent.france}`}>{FRANCE_LABEL[agent.france]} · {agent.franceNote}</p>
+            <div class="nl-actions nl-actions-hero">
+              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Me faire aider à le configurer <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="nl-brief" aria-label="En bref">
+            <p class="nl-brief-title">En bref</p>
+            <ul>
+              <li><strong>Éditeur</strong> {agent.editor}</li>
+              <li><strong>Lancement</strong> {agent.launched}</li>
+              <li><strong>Prix</strong> {agent.pricing}</li>
+              <li><strong>Vérifié le</strong> <time datetime={agent.verifiedAt}>{verified}</time></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FICHE ============ -->
+    <section class="nl-section" id="fiche">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Fiche</p>
+          <h2 class="nl-h2">{agent.name}, l’essentiel.</h2>
+          <p class="nl-section-lead">Informations vérifiées le <time datetime={agent.verifiedAt}>{verified}</time>, à partir des sources citées en bas de page.</p>
+        </div>
+        <dl class="lc-facts">
+          {agent.facts.map((f) => (
+            <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ USAGES ============ -->
+    <section class="nl-section px-cream" id="usages">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Pour une petite entreprise</p>
+          <h2 class="nl-h2">À quoi {agent.name} peut vous servir.</h2>
+          <p class="nl-section-lead">Des idées de départ. On choisit ensemble celle qui vous fait gagner le plus de temps.</p>
+        </div>
+        <ul class="nl-pains">
+          {agent.uses.map((u) => (
+            <li>
+              <h3>{u.who}</h3>
+              <p>{u.what}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURATION ============ -->
+    <section class="nl-section" id="configuration">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Ce qu’on fait avec vous</p>
+          <h2 class="nl-h2">Configurer {agent.name}, étape par étape.</h2>
+          <p class="nl-section-lead">En séance, sur place en Île-de-France ou à distance. {PRICE_HT}&nbsp;€ HT de l’heure, sans abonnement.</p>
+        </div>
+        <ol class="lc-steps">
+          {agent.setup.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRÉCAUTIONS ============ -->
+    <section class="nl-section nl-mist" id="precautions">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">Avant de vous lancer</p>
+          <h2 class="nl-h2">Les points d’attention.</h2>
+        </div>
+        <ul class="nl-list nl-list-no">
+          {agent.cautions.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <SectionFaq items={faq} title={`${agent.name} : vos questions`} />
+
+    <!-- ============ SOURCES ============ -->
+    <section class="nl-section" id="sources">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Sources</p>
+        <h2 class="nl-h2">D’où viennent ces informations.</h2>
+        <p class="nl-section-lead">Dernière vérification le <time datetime={agent.verifiedAt}>{verified}</time> par Hassan Houaiss. Les agents IA évoluent vite&nbsp;: nous mettons cette page à jour à chaque annonce.</p>
+        <ul class="lc-sources">
+          {agent.sources.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener">{s.label} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AUTRES AGENTS + LIEUX ============ -->
+    <section class="nl-section nl-mist" id="autres">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Voir aussi</p>
+        <h2 class="nl-h2">Les autres agents IA.</h2>
+        <ul class="nl-related">
+          {others.map((a) => (
+            <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+          <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
+        </ul>
+        <p class="lc-near">On vient vous aider sur place&nbsp;:
+          {departements.map((d, i) => <>{i > 0 && ', '}<a href={`/consultant-ia/${d.slug}`}>{d.name}</a></>)}.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FORMULAIRE ============ -->
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">On configure {agent.name} avec vous&nbsp;?</h2>
+          <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour voir si {agent.name} est le bon outil pour vous, ou s’il y a plus simple.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>

@@ -200,6 +200,8 @@ un bandeau de phrases qui défile. S'appuie sur alefia.css (nl-) et studio.css (
 .px-zone { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
 .px-zone li { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: var(--white); }
 .px-zone li:last-child { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.px-zone a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 3px; }
+.px-zone a:hover { text-decoration-color: var(--amber); }
 .px-form-title { font-size: 26px; font-weight: 800; }
 .px-form-sub { margin: 6px 0 22px; color: var(--ink-2); }
 
