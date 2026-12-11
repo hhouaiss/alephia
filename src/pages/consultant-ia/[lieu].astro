@@ -1,0 +1,248 @@
+---
+// Page SEO locale "Consultant IA à <lieu>" (départements et villes d'Île-de-France). Contenu : src/data/lieux.ts.
+// Même offre et même formulaire que la home (60 € HT/h, POST /api/coup-de-main, source_page = /consultant-ia/<lieu>).
+// La page /expert-ia reste la landing des pubs TikTok/Instagram, en noindex (ne pas la renommer).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import RappelForm from '../../components/site/RappelForm.astro';
+import SectionFaq from '../../components/site/SectionFaq.astro';
+import { MALT_URL, SITE_URL, faqSchema, reviews } from '../../data/offer';
+import type { FaqItem } from '../../data/offer';
+import { CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR, services, steps } from '../../data/proximite';
+import { lieux, lieuBySlug } from '../../data/lieux';
+import type { Lieu } from '../../data/lieux';
+import { agents } from '../../data/agents';
+import '../../styles/studio.css';
+import '../../styles/proximite.css';
+import '../../styles/local.css';
+
+export function getStaticPaths() {
+  return lieux.map((lieu) => ({ params: { lieu: lieu.slug }, props: { lieu } }));
+}
+
+const { lieu } = Astro.props as { lieu: Lieu };
+const url = `${SITE_URL}/consultant-ia/${lieu.slug}`;
+const parent = lieu.parent ? lieuBySlug(lieu.parent) : undefined;
+const near = lieu.near.map(lieuBySlug).filter(Boolean) as Lieu[];
+const villesDuDept = lieux.filter((l) => l.parent === lieu.slug);
+
+const travel = lieu.travelIncluded
+  ? `Déplacement inclus ${lieu.in}`
+  : `Déplacement ${lieu.in} : frais annoncés avant de venir`;
+
+const baseFaq: FaqItem[] = [
+  { q: `Combien coûte un consultant IA ${lieu.in} ?`, a: `${PRICE_HT} € HT de l’heure (${PRICE_TTC} € TTC), sans abonnement. Sur place : 2 heures minimum. À distance : dès 1 heure. ${lieu.travelIncluded ? `Le déplacement est inclus ${lieu.in}.` : 'Les frais de déplacement sont annoncés avant de venir.'}` },
+  { q: 'Que pouvez-vous faire en une séance ?', a: 'Configurer ChatGPT, Claude, Gemini ou Copilot pour votre métier, mettre en place une première automatisation (emails, devis, factures, saisie), ou créer un assistant qui connaît vos documents. Vous repartez avec quelque chose qui fonctionne.' },
+  { q: 'Faut-il des connaissances techniques ?', a: 'Non. On part de votre façon de travailler et de vos outils actuels, et on vous explique ce qu’on fait au fur et à mesure.' },
+  { q: 'Pouvez-vous configurer un agent IA comme Muse, dots ou Claude Duet ?', a: 'Oui. On choisit avec vous l’agent adapté à votre besoin, on le connecte à vos outils avec les bons droits et on fixe ce qu’il peut faire seul ou non.' },
+];
+const faq = [...lieu.faq, ...baseFaq];
+
+const breadcrumbs = [
+  { name: 'Accueil', href: '/' },
+  ...(parent ? [{ name: `Consultant IA ${parent.in}`, href: `/consultant-ia/${parent.slug}` }] : []),
+  { name: `Consultant IA ${lieu.in}`, href: `/consultant-ia/${lieu.slug}` },
+];
+
+const place = lieu.kind === 'ville'
+  ? { '@type': 'City', name: lieu.name, containedInPlace: { '@type': 'AdministrativeArea', name: parent?.name ?? 'Île-de-France' } }
+  : { '@type': 'AdministrativeArea', name: lieu.name, containedInPlace: { '@type': 'AdministrativeArea', name: 'Île-de-France' } };
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: `Consultant IA ${lieu.in}`,
+  serviceType: 'Accompagnement IA de proximité',
+  description: lieu.metaDescription,
+  url,
+  provider: { '@id': `${SITE_URL}/#organization` },
+  areaServed: place,
+  audience: { '@type': 'BusinessAudience', name: 'Indépendants, commerçants, TPE et PME' },
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
+  },
+};
+---
+
+<SiteLayout
+  title={lieu.metaTitle}
+  description={lieu.metaDescription}
+  breadcrumbs={breadcrumbs}
+  variant={`consultant-ia/${lieu.slug}`}
+  ctaHref={PX_FORM_ANCHOR}
+  footer="proximite"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faq))} />
+  </Fragment>
+
+  <main id="top" class="px lc">
+    <!-- ============ HERO ============ -->
+    <section class="nl-hero nl-page-hero">
+      <div class="nl-wrap">
+        <nav class="nl-crumbs" aria-label="Fil d’Ariane">
+          <a href="/">Accueil</a><span aria-hidden="true">/</span>
+          {parent && <><a href={`/consultant-ia/${parent.slug}`}>{parent.name}</a><span aria-hidden="true">/</span></>}
+          <span aria-current="page">Consultant IA {lieu.in}</span>
+        </nav>
+        <div class="nl-page-hero-grid">
+          <div>
+            <p class="nl-kicker">Consultant et expert IA de proximité · {lieu.name}{lieu.kind === 'ville' ? ` (${lieu.dept})` : ` · ${lieu.dept}`}</p>
+            <h1 class="nl-h1">Un consultant IA {lieu.in}, <span class="nl-hl">qui vient chez vous.</span></h1>
+            <p class="nl-lead">{lieu.intro}</p>
+            <div class="nl-actions nl-actions-hero">
+              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="nl-brief" aria-label="En bref">
+            <p class="nl-brief-title">En bref</p>
+            <ul>
+              <li><strong>{PRICE_HT}&nbsp;€ HT de l’heure</strong>, sans abonnement</li>
+              <li><strong>{travel}</strong></li>
+              <li><strong>Sur place</strong> dès 2&nbsp;h, <strong>à distance</strong> dès 1&nbsp;h</li>
+              <li><strong>Rappel sous 24&nbsp;h</strong> ouvrées</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DÉFINITION (lisible par les moteurs de réponse IA) ============ -->
+    <section class="nl-section lc-def">
+      <div class="nl-wrap">
+        <p class="lc-def-text">
+          <strong>Alefia</strong> est un service de conseil et d’accompagnement IA de proximité basé en Seine-Saint-Denis, fondé par Hassan Houaiss, consultant et expert IA.
+          Nous aidons les indépendants, les commerçants et les petites entreprises {lieu.in} à utiliser l’intelligence artificielle :
+          prise en main de ChatGPT, Claude, Gemini et Copilot, automatisation des tâches répétitives et configuration d’agents IA.
+          Tarif unique : {PRICE_HT}&nbsp;€ HT de l’heure.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ TISSU LOCAL ============ -->
+    <section class="nl-section px-cream" id="local">
+      <div class="nl-wrap nl-split">
+        <div>
+          <p class="nl-kicker">{lieu.name}</p>
+          <h2 class="nl-h2">Ce qu’on fait le plus souvent {lieu.in}.</h2>
+        </div>
+        <ul class="nl-pains">
+          {lieu.local.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="nl-section" id="services">
+      <div class="nl-wrap">
+        <div class="px-head">
+          <h2 class="nl-h2">Concrètement, on fait quoi&nbsp;?</h2>
+        </div>
+        <ol class="px-services">
+          {services.map((s, i) => (
+            <li>
+              <p class="px-service-n">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <p class="px-example"><span>Par exemple</span>{s.example}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="px-how">
+          <p class="px-how-title">Comment ça se passe&nbsp;?</p>
+          <ol class="px-how-steps">
+            {steps.map((s, i) => (
+              <li>
+                <span class="px-step-n" aria-hidden="true">{i + 1}</span>
+                <div><strong>{s.title}</strong><span>{s.desc}</span></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENTS IA ============ -->
+    <section class="nl-section nl-mist" id="agents">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Les nouveaux agents IA</p>
+        <h2 class="nl-h2">Muse, dots, Claude Duet&nbsp;: on vous aide à les configurer.</h2>
+        <p class="nl-section-lead">Les grands éditeurs sortent des agents qui travaillent à votre place. On suit chaque sortie et on vous dit ce qui vaut le coup pour votre activité.</p>
+        <ul class="nl-related">
+          {agents.map((a) => (
+            <li><a href={`/agent-ia/${a.slug}`}>{a.fullName}<span aria-hidden="true">→</span></a></li>
+          ))}
+          <li><a href="/agent-ia">Comparatif des agents IA<span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AVIS + PRIX ============ -->
+    <section class="nl-section px-cream" id="avis">
+      <div class="nl-wrap">
+        <div class="px-head px-head-row">
+          <h2 class="nl-h2">Ce qu’en disent ceux qui ont travaillé avec Hassan.</h2>
+          <a href={MALT_URL} target="_blank" rel="noopener noreferrer" class="px-malt-link">Voir les avis sur Malt <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="px-reviews" aria-label="Avis clients Malt">
+          {reviews.map((r) => (
+            <li>
+              <span class="px-quote-mark" aria-hidden="true">“</span>
+              <p>{r.text}</p>
+              <span class="px-review-by"><strong>{r.author}</strong>, {r.company} · avis Malt</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="nl-section" id="prix">
+      <div class="nl-wrap">
+        <div class="px-price lc-price">
+          <p class="px-price-label">Un seul tarif, {lieu.in} comme ailleurs</p>
+          <p class="px-price-amount">{PRICE_HT}&nbsp;€ <span>HT / heure</span></p>
+          <p class="px-price-ttc">soit {PRICE_TTC}&nbsp;€ TTC</p>
+          <ul class="px-conditions">{CONDITIONS.map((c) => <li>{c}</li>)}</ul>
+          <a href={PX_FORM_ANCHOR} class="nl-btn nl-btn-full" data-cta="prix">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <SectionFaq items={faq} title={`Consultant IA ${lieu.in} : vos questions`} />
+
+    <!-- ============ À CÔTÉ ============ -->
+    <section class="nl-section nl-mist" id="autour">
+      <div class="nl-wrap">
+        <p class="nl-kicker">Autour de {lieu.name}</p>
+        <h2 class="nl-h2">On intervient aussi à côté.</h2>
+        <ul class="nl-related">
+          {[...new Set([...villesDuDept, ...near])].map((l) => (
+            <li><a href={`/consultant-ia/${l.slug}`}>Consultant IA {l.in}<span aria-hidden="true">→</span></a></li>
+          ))}
+          <li><a href="/">Toute l’Île-de-France<span aria-hidden="true">→</span></a></li>
+          {lieu.slug === 'aubervilliers' && <li><a href="/adv">Automatiser la saisie des commandes (négoce B2B)<span aria-hidden="true">→</span></a></li>}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FORMULAIRE ============ -->
+    <section class="nl-section nl-blue nl-anchor" id="demande">
+      <div class="nl-wrap nl-funnel-grid">
+        <div class="nl-funnel-intro">
+          <h2 class="nl-h2">On passe vous voir {lieu.in}&nbsp;?</h2>
+          <p class="nl-funnel-lead">Dites-nous ce qui vous fait perdre du temps. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour en parler, sans engagement.</p>
+          <p class="nl-funnel-lead">Vous préférez rester derrière votre écran&nbsp;? On travaille aussi à distance.</p>
+        </div>
+        <RappelForm />
+      </div>
+    </section>
+  </main>
+</SiteLayout>

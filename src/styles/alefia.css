@@ -459,6 +459,14 @@ html { scroll-behavior: smooth; }
 .nl-footer-links a, .nl-footer-legal a, .nl-footer-btn { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.15s, text-decoration-color 0.15s; }
 .nl-footer-links a:hover, .nl-footer-legal a:hover, .nl-footer-btn:hover { color: var(--white); text-decoration-color: var(--amber); }
 
+/* ---------- Pied de page : liens locaux et agents IA (pages SEO) ---------- */
+.nl-footer-seo { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: grid; gap: 24px; }
+@media (min-width: 760px) { .nl-footer-seo { grid-template-columns: repeat(3, 1fr); } }
+.nl-footer-seo-title { margin-bottom: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.5); }
+.nl-footer-seo ul { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.nl-footer-seo a { font-size: 14px; color: rgba(255, 255, 255, 0.78); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 0.15s, text-decoration-color 0.15s; }
+.nl-footer-seo a:hover { color: var(--white); text-decoration-color: var(--amber); }
+
 /* ---------- Retour en haut ---------- */
 .nl-totop {
   position: fixed; right: 28px; bottom: 28px; z-index: 45;

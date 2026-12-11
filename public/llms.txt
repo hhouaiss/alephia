@@ -35,6 +35,21 @@ Pour les indépendants, commerçants et dirigeants de petites entreprises qui ve
 - Sur place à Paris et en Île-de-France, ou à distance.
 - Tarif unique : 60 € HT de l'heure (72 € TTC), sans abonnement. Sur place : 2 h minimum. À distance : dès 1 h.
 - Page : https://alefia.co/
+- Pages locales « consultant IA » (même offre, même tarif) :
+  - Départements : https://alefia.co/consultant-ia/paris, https://alefia.co/consultant-ia/seine-saint-denis, https://alefia.co/consultant-ia/hauts-de-seine, https://alefia.co/consultant-ia/val-de-marne, https://alefia.co/consultant-ia/yvelines, https://alefia.co/consultant-ia/essonne, https://alefia.co/consultant-ia/val-d-oise, https://alefia.co/consultant-ia/seine-et-marne
+  - Villes : https://alefia.co/consultant-ia/saint-denis, https://alefia.co/consultant-ia/montreuil, https://alefia.co/consultant-ia/pantin, https://alefia.co/consultant-ia/aubervilliers, https://alefia.co/consultant-ia/boulogne-billancourt, https://alefia.co/consultant-ia/nanterre, https://alefia.co/consultant-ia/creteil, https://alefia.co/consultant-ia/versailles, https://alefia.co/consultant-ia/argenteuil
+- Déplacement inclus à Paris et en Seine-Saint-Denis ; ailleurs en Île-de-France, frais annoncés avant de venir.
+
+## Configuration des agents IA (veille datée)
+
+Alefia suit les agents IA grand public et aide les indépendants et les TPE à les configurer (choix de l'agent, connexion aux outils, droits, validations), au même tarif de 60 € HT de l'heure. Chaque fiche cite ses sources et sa date de vérification.
+
+- Comparatif, vérifié le 11 décembre 2026 : https://alefia.co/agent-ia
+- Muse de Meta (disponible en France depuis le 7 décembre 2026, gratuit avec quota, Power 21 €/mois, Maximum 100 €/mois) : https://alefia.co/agent-ia/meta-muse
+- dots d'OpenAI (agents permanents dans ChatGPT, disponibles en France depuis le 2 décembre 2026 pour Plus, Pro, Business Standard et Business Premium) : https://alefia.co/agent-ia/openai-dots
+- Agent Gemini de Google (déploiement mondial depuis le 9 décembre 2026, France comprise selon le Journal du Net, intégré à Workspace) : https://alefia.co/agent-ia/google-gemini-agent
+- Claude Duet d'Anthropic (pas encore ouvert dans l'Espace économique européen au 11 décembre 2026) : https://alefia.co/agent-ia/claude-duet
+- Grok Bot de xAI (bêta, utilisé depuis la France par Alefia en décembre 2026) : https://alefia.co/agent-ia/grok-bot
 
 ## 3. Formations IA par métier
 
