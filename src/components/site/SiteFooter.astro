@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
   <div class="nl-wrap">
     <div class="nl-footer-inner">
       <div class="nl-footer-brand">
-        <Logo variant="white" href={minimal ? "#top" : "/"} />
+        <Logo variant="white" />
         <p>{proximite || minimal ? 'Votre partenaire IA de proximité, en Île-de-France.' : adv ? 'Nous automatisons la saisie des commandes du négoce B2B, directement dans votre ERP.' : conseil ? CONSEIL_SLOGAN : studio ? STUDIO_SLOGAN : SLOGAN}</p>
       </div>
       {!minimal && <nav class="nl-footer-links" aria-label="Liens du pied de page">
