@@ -117,13 +117,21 @@ export const guides: Guide[] = [
     slug: 'whatsapp',
     label: 'Utiliser Muse sur WhatsApp',
     verifiedAt: '2026-12-11',
-    metaTitle: 'Meta Muse sur WhatsApp : comment le connecter et l’utiliser | Alefia',
-    metaDescription: 'Il n’y a pas de numéro à enregistrer : Muse se relie à WhatsApp depuis l’application Muse. La marche à suivre officielle, les conditions et les pièges à éviter. Vérifié le 11 décembre 2026.',
+    metaTitle: 'Muse sur WhatsApp : c’est quoi, et comment l’utiliser ? | Alefia',
+    metaDescription: 'Muse sur WhatsApp, c’est l’agent IA de Meta, joignable dans WhatsApp comme un contact. Ce qu’il fait, comment le connecter (aucun numéro à enregistrer) et les pièges à éviter. Vérifié le 11 décembre 2026.',
     kicker: 'Guide Muse · WhatsApp',
-    h1: 'Meta Muse sur WhatsApp : comment le connecter et l’utiliser.',
-    highlight: 'le connecter et l’utiliser',
-    answer: 'Il n’y a pas de numéro à ajouter à vos contacts. Ouvrez l’application Muse, touchez « Connecter à WhatsApp » (ou Paramètres puis WhatsApp), validez, et vous arrivez dans la discussion avec votre agent sur WhatsApp. C’est le même Muse que dans l’application, avec la même mémoire.',
+    h1: 'Muse sur WhatsApp : c’est quoi, et comment l’utiliser ?',
+    highlight: 'c’est quoi',
+    answer: 'Muse sur WhatsApp, c’est Muse, l’agent IA de Meta, à qui vous écrivez dans WhatsApp comme à un contact : il mène des tâches pour vous et vous demande votre accord avant les actions importantes. Il n’y a pas de numéro à ajouter à vos contacts : ouvrez l’application Muse, touchez « Connecter à WhatsApp » (ou Paramètres puis WhatsApp), validez, et vous arrivez dans la discussion avec votre agent sur WhatsApp. C’est le même Muse que dans l’application, avec la même mémoire.',
     sections: [
+      {
+        h2: 'C’est quoi, Muse sur WhatsApp ?',
+        blocks: [
+          { kind: 'p', text: 'Muse est l’agent IA personnel de Meta, ouvert en France le 7 décembre 2026 pour les plus de 18 ans. Un agent ne se contente pas de répondre à une question : il mène une tâche jusqu’au bout (chercher, comparer, préparer un email, réserver), et vous demande votre accord avant d’envoyer ou de payer.' },
+          { kind: 'p', text: 'Sur WhatsApp, vous lui écrivez comme à un contact. C’est le même Muse que dans l’application ou sur muse.ai, avec la même mémoire. Ce n’est pas Meta AI, l’assistant qui répond aux questions dans WhatsApp : Muse, lui, agit à votre place.' },
+          { kind: 'note', text: 'Muse est gratuit, avec une limite d’usage hebdomadaire. Des abonnements payants existent pour un usage intensif : voir notre guide des prix de Muse.' },
+        ],
+      },
       {
         h2: 'Connecter Muse à WhatsApp, pas à pas',
         blocks: [
@@ -157,6 +165,8 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
+      { q: 'C’est quoi Muse sur WhatsApp ?', a: 'C’est l’agent IA de Meta, que vous pouvez joindre dans WhatsApp comme un contact. Il mène des tâches pour vous (recherches, emails, réservations) et vous demande votre accord avant les actions importantes.' },
+      { q: 'Muse sur WhatsApp est-il payant ?', a: 'Non, Muse est gratuit avec une limite d’usage hebdomadaire. Des abonnements payants (Power, Max) donnent plus de capacité.' },
       { q: 'Quel est le numéro WhatsApp de Muse ?', a: 'Il n’y en a pas à enregistrer. La connexion se fait depuis l’application Muse, qui vous redirige vers la discussion avec votre agent dans WhatsApp.' },
       { q: 'Faut-il installer l’application Muse pour l’utiliser dans WhatsApp ?', a: 'La connexion officielle se fait depuis l’application Muse. Une fois le lien fait, vous pouvez discuter avec Muse dans WhatsApp sans rouvrir l’application.' },
       { q: 'Muse sur WhatsApp garde-t-il la mémoire de l’application ?', a: 'Oui, c’est le même agent, avec la même mémoire, que vous lui écriviez dans l’application, sur muse.ai ou dans WhatsApp.' },
@@ -171,7 +181,7 @@ export const guides: Guide[] = [
     slug: 'prix',
     label: 'Prix de Muse : gratuit ou payant ?',
     verifiedAt: '2026-12-11',
-    metaTitle: 'Prix de Meta Muse en France : gratuit, Power ou Max ? | Alefia',
+    metaTitle: 'Meta Muse est-il gratuit ? Prix en France, Power et Max | Alefia',
     metaDescription: 'Muse est gratuit avec une limite d’usage. Power (20 $/mois) et Max (100 $/mois) donnent plus de capacité. Ce que contient chaque formule, et comment choisir pour une petite entreprise. Vérifié le 11 décembre 2026.',
     kicker: 'Guide Muse · Prix',
     h1: 'Prix de Meta Muse : gratuit, Power ou Max ?',
@@ -213,6 +223,7 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
+      { q: 'Muse est-il payant ?', a: 'Non, pas pour commencer : Muse est gratuit avec une limite d’usage. Les abonnements Power (20 $ par mois) et Max (100 $ par mois) sont facultatifs.' },
       { q: 'Muse est-il vraiment gratuit ?', a: 'Oui, pour la plupart des usages courants, selon Meta. L’usage gratuit est limité et se renouvelle chaque semaine. Meta ne publie pas le montant exact de cette limite.' },
       { q: 'Combien coûte Muse Power en France ?', a: 'Meta affiche 20 dollars par mois. La presse française indique environ 21 € par mois. Le montant exact en euros s’affiche avant le paiement.' },
       { q: 'Peut-on résilier l’abonnement Muse ?', a: 'Oui, c’est un abonnement mensuel, résiliable à tout moment.' },
