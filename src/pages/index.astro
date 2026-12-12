@@ -3,10 +3,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Logo from '../components/site/Logo.astro';
 import RappelForm from '../components/site/RappelForm.astro';
 import VideoPlayer from '../components/site/VideoPlayer.astro';
-import { MALT_URL, SITE_URL, reviews } from '../data/offer';
+import SectionFaq from '../components/site/SectionFaq.astro';
+import { MALT_URL, SITE_URL, faqSchema, reviews } from '../data/offer';
 import {
   CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR,
-  example, included, mottos, services, steps,
+  example, homeFaq, included, mottos, services, steps,
 } from '../data/proximite';
 import '../styles/studio.css';
 import '../styles/proximite.css';
@@ -39,6 +40,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
   footer="proximite"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(homeFaq))} />
   <header class="nl-top px-top" slot="header">
     <div class="nl-wrap nl-top-inner">
       <Logo />
@@ -204,6 +206,9 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
         </div>
       </div>
     </section>
+
+    <!-- ============ FAQ (juste avant le formulaire) ============ -->
+    <SectionFaq items={homeFaq} title="Avant de nous appeler" mist />
 
     <!-- ============ 7. ZONE + FORMULAIRE ============ -->
     <section class="nl-section nl-blue nl-anchor" id="demande">
