@@ -85,3 +85,13 @@ export const mottos = [
   'On n’automatise pas votre entreprise juste pour dire qu’on fait de l’IA.',
   'Vous faites votre métier. On s’occupe du reste.',
 ];
+
+// FAQ de la home (audit conversion du 2026-12-12) : lever les doutes juste avant le formulaire.
+export const homeFaq = [
+  { q: 'Combien ça coûte ?', a: `${PRICE_HT} € HT de l’heure (${PRICE_TTC} € TTC), sans abonnement. Sur place : 2 heures minimum. À distance : dès 1 heure. Facturé après l’intervention, à l’heure réelle.` },
+  { q: 'Le premier appel est-il payant ?', a: 'Non. Hassan vous rappelle, écoute ce qui vous fait perdre du temps et vous dit franchement si l’IA peut vous aider, et en combien d’heures. Vous décidez ensuite.' },
+  { q: 'Faut-il des connaissances techniques ?', a: 'Non. On part de votre façon de travailler et de vos outils actuels, et on vous explique ce qu’on fait au fur et à mesure.' },
+  { q: 'Vous vous déplacez où ?', a: 'Partout en Île-de-France. Le déplacement est inclus à Paris et en Seine-Saint-Denis. Ailleurs, les frais sont annoncés avant de venir. On peut aussi travailler à distance.' },
+  { q: 'Est-ce que je m’engage sur quelque chose ?', a: 'Non. Pas d’abonnement, pas de forfait sur plusieurs mois. Vous prenez les heures dont vous avez besoin, quand vous en avez besoin.' },
+  { q: 'Et mes données ?', a: 'On fixe dès le début ce qu’on peut donner à une IA, et ce qu’on ne donne jamais. Pour les données sensibles (clients, santé, juridique), on choisit des outils adaptés ou on ne passe pas par l’IA.' },
+];
