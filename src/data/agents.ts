@@ -32,6 +32,10 @@ export interface AgentPage {
   metaDescription: string;
   /** Définition courte (1 à 2 phrases), reprise en tête de page et dans le comparatif */
   definition: string;
+  /** H1 sur mesure (sinon « <fullName> : le configurer pour votre entreprise. ») ; `highlight` est surligné */
+  h1?: { text: string; highlight: string };
+  /** Ce que fait l'agent, en général (sourcé) : section « À quoi sert » en haut de page */
+  whatItDoes?: string[];
   /** Faits vérifiés */
   facts: { label: string; value: string }[];
   /** Usages possibles pour un indépendant ou une TPE (idées, pas des promesses) */
@@ -55,11 +59,20 @@ export const agents: AgentPage[] = [
     launched: 'Septembre 2026 aux États-Unis, 7 décembre 2026 en France',
     verifiedAt: '2026-12-11',
     france: 'disponible',
-    franceNote: 'Disponible en France depuis le 7 décembre 2026, sur iOS, Android, le site muse.ai et WhatsApp, pour les plus de 18 ans.',
+    franceNote: 'Depuis le 7 décembre 2026, sur iOS, Android, le site muse.ai et WhatsApp, pour les plus de 18 ans.',
     pricing: 'Version gratuite avec un quota hebdomadaire. Abonnements Power (20 $ par mois, environ 21 € selon la presse française) et Max (100 $ par mois). Le prix exact en euros s’affiche avant le paiement.',
-    metaTitle: 'Muse de Meta : le configurer pour votre entreprise | Alefia',
-    metaDescription: 'Muse, l’agent IA de Meta, est arrivé en France (gratuit avec quota, ou dès 21 €/mois). Ce qu’il fait, et comment le configurer pour un indépendant ou une TPE. Aide sur place en Île-de-France, 60 € HT/h.',
+    metaTitle: 'Muse de Meta, c’est quoi ? L’application expliquée | Alefia',
+    metaDescription: 'Muse, c’est l’agent IA de Meta, gratuit et disponible en France depuis le 7 décembre 2026 (application, muse.ai, WhatsApp). À quoi il sert, ce qu’il coûte, et comment l’utiliser pour son entreprise.',
     definition: 'Muse est l’agent IA personnel de Meta. Contrairement à un chatbot qui répond à une question, il mène des tâches longues à votre place et vous demande votre accord avant les actions sensibles, comme envoyer un email.',
+    h1: { text: 'Muse de Meta, c’est quoi ? L’application expliquée.', highlight: 'c’est quoi ?' },
+    whatItDoes: [
+      'Envoyer des emails, toujours après votre accord',
+      'Réserver un voyage, remplir un formulaire, naviguer sur un site à votre place',
+      'Acheter pour vous, avec votre accord, via Link ou PayPal, sans voir votre numéro de carte',
+      'Préparer un tableau de bord, un comparatif ou un itinéraire',
+      'Continuer une tâche après que vous avez fermé l’application',
+      'Travailler avec des services connectés : messagerie, agenda, Instagram, et des partenaires français comme Carrefour, Accor, SeLoger, la Fnac ou leboncoin',
+    ],
     facts: [
       { label: 'Éditeur', value: 'Meta' },
       { label: 'Lancement', value: '8 septembre 2026 aux États-Unis, 7 décembre 2026 en France' },
@@ -74,7 +87,7 @@ export const agents: AgentPage[] = [
       { who: 'Un artisan', what: 'Rassembler les informations d’un client et préparer un premier message de réponse, à relire avant l’envoi.' },
     ],
     setup: [
-      'Choisir entre la version gratuite, un forfait ou des packs de tokens selon votre usage',
+      'Choisir entre la version gratuite et un abonnement selon votre usage',
       'Séparer compte personnel et usage professionnel',
       'Écrire les consignes de l’agent : qui vous êtes, ce que vous vendez, votre façon d’écrire',
       'Définir ce qu’il peut faire seul et ce qui doit toujours passer par vous',
@@ -86,6 +99,8 @@ export const agents: AgentPage[] = [
       'Gardez la validation humaine sur tout ce qui part vers un client.',
     ],
     faq: [
+      { q: 'C’est quoi l’application Muse ?', a: 'Muse est l’application de l’agent IA personnel de Meta, lancée en France le 7 décembre 2026. Vous lui confiez une tâche (un email, une réservation, une recherche), il la mène à votre place et vous demande votre accord avant les actions importantes.' },
+      { q: 'À quoi sert Muse ?', a: 'À déléguer des tâches du quotidien : envoyer un email, réserver, remplir un formulaire, comparer des offres, acheter avec votre accord. Pour une entreprise, il peut préparer des messages, des recherches ou des publications, à relire avant l’envoi.' },
       { q: 'Muse est-il disponible en France ?', a: 'Oui, depuis le 7 décembre 2026, sur iOS, Android, le site muse.ai et WhatsApp, pour les plus de 18 ans.' },
       { q: 'Combien coûte Muse ?', a: 'Une version gratuite existe, avec un quota hebdomadaire. Meta affiche deux abonnements : Power à 20 $ par mois (environ 21 € selon la presse française) et Max à 100 $ par mois. Le prix exact en euros s’affiche avant le paiement.' },
       { q: 'Quelle différence entre Muse et Meta AI ?', a: 'Meta AI est un assistant qui répond à vos questions. Muse est un agent : il mène des tâches sur la durée, avec ses propres outils, et vous demande votre accord avant les actions sensibles.' },
@@ -108,7 +123,7 @@ export const agents: AgentPage[] = [
     launched: '29 septembre 2026 (DevDay)',
     verifiedAt: '2026-12-11',
     france: 'disponible',
-    franceNote: 'Disponible en France depuis le 2 décembre 2026 pour les abonnés ChatGPT Plus, Pro, Business Standard et Business Premium de 18 ans et plus. L’accès sur Plus est progressif.',
+    franceNote: 'Depuis le 2 décembre 2026 pour les abonnés ChatGPT Plus, Pro, Business Standard et Business Premium de 18 ans et plus. L’accès sur Plus est progressif.',
     pricing: 'Inclus sans surcoût dans ChatGPT Plus, Pro, Business Standard et Business Premium, et activé par défaut pour Enterprise. Non inclus dans la version gratuite.',
     metaTitle: 'dots d’OpenAI : le configurer pour votre entreprise | Alefia',
     metaDescription: 'Les dots d’OpenAI sont des agents IA qui travaillent en continu dans ChatGPT. Ce qu’ils font, qui y a accès, et comment en configurer un pour votre TPE. Aide en Île-de-France, 60 € HT/h.',
@@ -212,7 +227,7 @@ export const agents: AgentPage[] = [
     launched: 'Octobre 2026 en préversion aux États-Unis, puis plus de 150 pays',
     verifiedAt: '2026-12-11',
     france: 'pas-encore',
-    franceNote: 'Pas encore disponible en France : Anthropic ne l’a pas ouvert dans l’Espace économique européen, au Royaume-Uni ni en Suisse à cette date.',
+    franceNote: 'Anthropic ne l’a pas encore ouvert dans l’Espace économique européen, au Royaume-Uni ni en Suisse à cette date.',
     pricing: 'Sans surcoût pour les abonnés Claude Pro, Max, Ultra et Team, dans les limites d’usage de Claude.',
     metaTitle: 'Claude Duet en France : disponibilité et configuration | Alefia',
     metaDescription: 'Claude Duet, l’agent proactif d’Anthropic, n’est pas encore ouvert en France. Ce qu’il fait, quand l’attendre, et comment préparer votre entreprise. Accompagnement IA en Île-de-France.',
