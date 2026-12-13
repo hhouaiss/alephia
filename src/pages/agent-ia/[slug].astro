@@ -78,7 +78,11 @@ const articleSchema = {
         <div class="nl-page-hero-grid">
           <div>
             <p class="nl-kicker">Agent IA · {agent.editor}</p>
-            <h1 class="nl-h1">{agent.fullName}&nbsp;: <span class="nl-hl">le configurer pour votre entreprise.</span></h1>
+            {agent.h1 ? (
+              <h1 class="nl-h1">{agent.h1.text.split(agent.h1.highlight)[0]}<span class="nl-hl">{agent.h1.highlight}</span>{agent.h1.text.split(agent.h1.highlight)[1]}</h1>
+            ) : (
+              <h1 class="nl-h1">{agent.fullName}&nbsp;: <span class="nl-hl">le configurer pour votre entreprise.</span></h1>
+            )}
             <p class="nl-lead">{agent.definition}</p>
             <p class={`lc-status lc-status-${agent.france}`}>{FRANCE_LABEL[agent.france]} · {agent.franceNote}</p>
             <div class="nl-actions nl-actions-hero">
@@ -97,6 +101,21 @@ const articleSchema = {
         </div>
       </div>
     </section>
+
+    {agent.whatItDoes && (
+      <section class="nl-section nl-mist" id="a-quoi-sert">
+        <div class="nl-wrap nl-split">
+          <div>
+            <p class="nl-kicker">À quoi sert {agent.name}</p>
+            <h2 class="nl-h2">Ce que {agent.name} fait pour vous.</h2>
+            <p class="nl-section-lead">D’après l’annonce de {agent.editor} pour la France. Pour les actions importantes, {agent.name} attend toujours votre accord.</p>
+          </div>
+          <ul class="nl-list nl-list-yes">
+            {agent.whatItDoes.map((w) => <li>{w}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <!-- ============ FICHE ============ -->
     <section class="nl-section" id="fiche">
