@@ -16,6 +16,33 @@ export const CONDITIONS = [
   'Facturé après l’intervention, à l’heure réelle.',
 ];
 
+// Diagnostic offert (2026-12-14) : premier échange de 15 min par Calendly, puis travail à 60 € HT/h.
+// Calendly propose Google Meet ou téléphone : ne jamais écrire « en visio » seul. Jamais « gratuit » non plus.
+export const DIAG_STEPS = [
+  'Diagnostic offert (15\u00a0min)',
+  'Estimation en heures, avant de commencer',
+  `On travaille ensemble à ${PRICE_HT}\u00a0€\u00a0HT/h, facturé après`,
+];
+/** Question prix identique partout (home, villes, automatisations, FAQPage JSON-LD et llms.txt). */
+export const PRICE_FAQ = {
+  q: 'Combien coûte l’aide d’Alefia ?',
+  a: `Le premier échange est un appel de diagnostic offert de 15 minutes. On vous dit ce que l’IA peut faire pour vous et en combien d’heures. Si vous voulez continuer, c’est ${PRICE_HT} € HT de l’heure (${PRICE_TTC} € TTC), facturé après, sans abonnement, sur place en Île-de-France ou à distance.`,
+};
+/** Offres schema.org du Service : diagnostic offert + tarif horaire. */
+export const serviceOffers = [
+  {
+    '@type': 'Offer',
+    name: 'Diagnostic IA offert (15 min)',
+    price: 0,
+    priceCurrency: 'EUR',
+    url: CALENDLY_URL,
+  },
+  {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
+  },
+];
+
 export const situations = [
   {
     title: 'Vous perdez du temps avec les tâches répétitives.',
@@ -90,8 +117,7 @@ export const mottos = [
 
 // FAQ de la home (audit conversion du 2026-12-12) : lever les doutes juste avant le formulaire.
 export const homeFaq = [
-  { q: 'Combien ça coûte ?', a: `${PRICE_HT} € HT de l’heure (${PRICE_TTC} € TTC), sans abonnement. Sur place : 2 heures minimum. À distance : dès 1 heure. Facturé après l’intervention, à l’heure réelle.` },
-  { q: 'Le premier appel est-il payant ?', a: 'Non. Hassan vous rappelle, écoute ce qui vous fait perdre du temps et vous dit franchement si l’IA peut vous aider, et en combien d’heures. Vous décidez ensuite.' },
+  PRICE_FAQ,
   { q: 'Faut-il des connaissances techniques ?', a: 'Non. On part de votre façon de travailler et de vos outils actuels, et on vous explique ce qu’on fait au fur et à mesure.' },
   { q: 'Vous vous déplacez où ?', a: 'Partout en Île-de-France. Le déplacement est inclus à Paris et en Seine-Saint-Denis. Ailleurs, les frais sont annoncés avant de venir. On peut aussi travailler à distance.' },
   { q: 'Est-ce que je m’engage sur quelque chose ?', a: 'Non. Pas d’abonnement, pas de forfait sur plusieurs mois. Vous prenez les heures dont vous avez besoin, quand vous en avez besoin.' },

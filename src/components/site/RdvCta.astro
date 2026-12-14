@@ -1,45 +1,33 @@
 ---
-// Prise de rendez-vous Calendly (appel de 15 min), en plus du formulaire de rappel.
-// variant "box" : encart en haut de page (guides, fiches) ; "inline" : ligne dans la section bleue du formulaire.
-// Les clics sont suivis par SiteLayout via data-cta (événement cta_click, location calendly-…).
-import { CALENDLY_URL, PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+// Encart « diagnostic offert » (Calendly, 15 min) des pages SEO : guides et fiches agents.
+// Le bouton ouvre Calendly en popup (src/lib/calendly.ts, initialisé par RdvSection en bas de page) ;
+// sans JS, il ouvre Calendly dans un nouvel onglet. Suivi : data-cta = calendly-<location>.
+import { CALENDLY_URL, PRICE_HT } from '../../data/proximite';
 
 interface Props {
+  /** Emplacement, repris dans data-cta (calendly-<location>) et dans utm_content. */
   location: string;
-  variant?: 'box' | 'inline';
-  title?: string;
-  text?: string;
+  title: string;
+  label?: string;
+  note?: string;
 }
 const {
   location,
-  variant = 'box',
-  title = 'Vous voulez l’utiliser pour votre activité ?',
-  text = `On le configure avec vous, à distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 15 minutes pour en parler.`,
+  title,
+  label = 'Réserver mon diagnostic offert',
+  note = `15 min d’appel : ce que l’IA peut faire pour votre activité, et en combien d’heures. Ensuite, ${PRICE_HT} € HT de l’heure si on travaille ensemble.`,
 } = Astro.props;
 ---
 
-{variant === 'box' ? (
-  <aside class="rdv-box" aria-label="Prendre rendez-vous">
-    <p class="rdv-title">{title}</p>
-    <p class="rdv-text">{text}</p>
-    <div class="rdv-actions">
-      <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 15 min <span aria-hidden="true">→</span></a>
-      <a href={PX_FORM_ANCHOR} class="rdv-alt" data-cta={`rappel-${location}`}>ou être rappelé</a>
-    </div>
-  </aside>
-) : (
-  <div class="rdv-inline">
-    <p>Vous préférez choisir votre créneau&nbsp;?</p>
-    <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 15 min <span aria-hidden="true">→</span></a>
-  </div>
-)}
+<aside class="rdv-box" aria-label="Diagnostic offert">
+  <p class="rdv-title">{title}</p>
+  <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`} data-calendly={location}>{label} <span aria-hidden="true">→</span></a>
+  <p class="rdv-note">{note}</p>
+</aside>
 
 <style>
-  .rdv-box { margin-top: 24px; padding: 20px 22px; border-radius: 16px; background: var(--blue); color: var(--white); }
+  .rdv-box { margin-top: 24px; padding: 20px 22px; border-radius: 16px; background: var(--blue); color: var(--white); display: grid; gap: 14px; justify-items: start; }
   .rdv-title { font-size: 19px; font-weight: 800; line-height: 1.3; }
-  .rdv-text { margin-top: 8px; font-size: 16px; line-height: 1.55; opacity: 0.92; }
-  .rdv-actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-  .rdv-alt { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .rdv-inline { margin-top: 24px; display: grid; gap: 12px; justify-items: start; }
-  .rdv-inline p { font-weight: 700; }
+  .rdv-box :global(.nl-btn) { max-width: 100%; white-space: normal; text-align: left; }
+  .rdv-note { font-size: 15px; line-height: 1.5; opacity: 0.9; }
 </style>

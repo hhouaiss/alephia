@@ -14,6 +14,8 @@ export interface Automatisation {
   slug: string;
   /** Libellé court pour les listes : "Relancer ses devis" */
   label: string;
+  /** Pour la phrase sous le bouton diagnostic : « on regarde comment {diagTask} dans votre cas » */
+  diagTask: string;
   /** Catégorie, pour regrouper sur la page sommaire */
   category: 'Clients et ventes' | 'Emails et organisation' | 'Documents et gestion' | 'Communication';
   metaTitle: string;
@@ -47,6 +49,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'relancer-devis-ia',
     label: 'Relancer ses devis',
+    diagTask: 'relancer vos devis avec l’IA',
     category: 'Clients et ventes',
     metaTitle: 'Relancer ses devis automatiquement avec l’IA | Alefia',
     metaDescription: 'Un devis envoyé sans réponse ? Mettez en place une relance automatique, écrite par l’IA et validée par vous. Pour artisans et indépendants. Mise en place à 60 € HT/h.',
@@ -86,6 +89,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'faire-devis-ia',
     label: 'Faire ses devis plus vite',
+    diagTask: 'faire vos devis plus vite avec l’IA',
     category: 'Clients et ventes',
     metaTitle: 'Faire ses devis avec l’IA, à partir de vos notes | Alefia',
     metaDescription: 'Transformez vos notes de visite ou un message vocal en devis propre avec l’IA, à partir de vos prix habituels. Pour artisans et indépendants d’Île-de-France. 60 € HT/h.',
@@ -125,6 +129,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'repondre-avis-google-ia',
     label: 'Répondre aux avis Google',
+    diagTask: 'répondre à vos avis Google avec l’IA',
     category: 'Clients et ventes',
     metaTitle: 'Répondre aux avis Google avec l’IA, sans y passer vos soirées | Alefia',
     metaDescription: 'Répondez à chaque avis Google en quelques secondes avec l’IA, dans votre ton, avis négatifs compris. Pour commerces, restaurants et artisans. Mise en place à 60 € HT/h.',
@@ -163,6 +168,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'repondre-whatsapp-ia',
     label: 'Répondre aux messages WhatsApp',
+    diagTask: 'répondre à vos messages WhatsApp avec l’IA',
     category: 'Clients et ventes',
     metaTitle: 'Répondre plus vite aux clients sur WhatsApp avec l’IA | Alefia',
     metaDescription: 'Messages rapides, réponses préparées par l’IA, tri des demandes : gagnez du temps sur WhatsApp Business sans perdre le contact humain. Pour commerçants et artisans. 60 € HT/h.',
@@ -203,6 +209,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'trier-emails-ia',
     label: 'Trier ses emails',
+    diagTask: 'trier vos emails avec l’IA',
     category: 'Emails et organisation',
     metaTitle: 'Trier ses emails avec l’IA dans Gmail ou Outlook | Alefia',
     metaDescription: 'Une boîte mail qui se trie seule : demandes clients en haut, factures rangées, réponses préparées. Avec Gemini, Copilot ou ChatGPT. Mise en place à 60 € HT/h en Île-de-France.',
@@ -242,6 +249,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'connecter-gmail-chatgpt',
     label: 'Connecter Gmail à ChatGPT',
+    diagTask: 'connecter votre Gmail à ChatGPT',
     category: 'Emails et organisation',
     metaTitle: 'Connecter Gmail à ChatGPT ou Claude : le guide pour les pros | Alefia',
     metaDescription: 'Connectez Gmail à ChatGPT ou à Claude pour retrouver un email, résumer un échange ou préparer une réponse. Réglages, limites et sécurité. Mise en place à 60 € HT/h.',
@@ -281,6 +289,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'compte-rendu-reunion-ia',
     label: 'Comptes rendus de réunion',
+    diagTask: 'faire vos comptes rendus de réunion avec l’IA',
     category: 'Emails et organisation',
     metaTitle: 'Comptes rendus de réunion automatiques avec l’IA | Alefia',
     metaDescription: 'Fini les notes à reprendre : l’IA transcrit vos réunions et rendez-vous, puis rédige le compte rendu et les actions à suivre. Google Meet, Teams, Zoom. 60 € HT/h.',
@@ -322,6 +331,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'factures-fournisseurs-ia',
     label: 'Saisir ses factures fournisseurs',
+    diagTask: 'saisir vos factures fournisseurs avec l’IA',
     category: 'Documents et gestion',
     metaTitle: 'Saisir ses factures fournisseurs automatiquement avec l’IA | Alefia',
     metaDescription: 'L’IA lit vos factures fournisseurs (PDF, photo, email), en extrait montants, dates et TVA, et prépare la saisie ou le tableau pour votre comptable. 60 € HT/h.',
@@ -361,6 +371,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'assistant-ia-entreprise',
     label: 'Créer un assistant IA pour son entreprise',
+    diagTask: 'créer un assistant IA pour votre entreprise',
     category: 'Documents et gestion',
     metaTitle: 'Créer un assistant IA qui connaît votre entreprise | Alefia',
     metaDescription: 'Un GPT personnalisé, un projet Claude ou un Gem Gemini qui connaît vos services, vos prix et vos documents. Pour répondre aux clients et préparer vos écrits. 60 € HT/h.',
@@ -402,6 +413,7 @@ export const automatisations: Automatisation[] = [
   {
     slug: 'publications-reseaux-sociaux-ia',
     label: 'Publier sur les réseaux sociaux',
+    diagTask: 'préparer vos publications sur les réseaux sociaux avec l’IA',
     category: 'Communication',
     metaTitle: 'Publier sur Instagram et Facebook avec l’IA, sans y passer des heures | Alefia',
     metaDescription: 'Un mois de publications Instagram et Facebook préparé en une séance avec l’IA, dans votre ton, puis programmé. Pour commerces, restaurants et artisans. 60 € HT/h.',

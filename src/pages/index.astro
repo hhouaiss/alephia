@@ -6,7 +6,7 @@ import VideoPlayer from '../components/site/VideoPlayer.astro';
 import SectionFaq from '../components/site/SectionFaq.astro';
 import { MALT_URL, SITE_URL, faqSchema, reviews } from '../data/offer';
 import {
-  CALENDLY_URL, CONDITIONS, PRICE_HT, PRICE_TTC,
+  CALENDLY_URL, CONDITIONS, PRICE_HT, PRICE_TTC, serviceOffers,
   example, homeFaq, included, mottos, services, steps,
 } from '../data/proximite';
 import '../styles/studio.css';
@@ -24,10 +24,7 @@ const serviceSchema = {
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
   audience: { '@type': 'BusinessAudience', name: 'Indépendants, commerçants, TPE et PME' },
-  offers: {
-    '@type': 'Offer',
-    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
-  },
+  offers: serviceOffers,
 };
 const seoDescription = 'Alefia aide les indépendants et les petites entreprises d’Île-de-France à se servir de l’IA : prise en main, automatisations, assistants. Sur place ou à distance, 60 € HT de l’heure, sans abonnement.';
 ---
@@ -232,7 +229,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
         <div class="px-rdv">
           <p class="nl-q px-rdv-title">Choisissez votre créneau</p>
           <p class="px-rdv-sub">Appel de diagnostic offert, 15&nbsp;min. Ensuite {PRICE_HT}&nbsp;€ HT de l’heure, seulement si vous continuez.</p>
-          <div class="px-rdv-cal" data-calendly-inline="inline">
+          <div class="px-rdv-cal" data-calendly-inline="inline-home">
             <p class="px-rdv-fallback" data-calendly-fallback>
               Le calendrier se charge… S’il ne s’affiche pas, <a href={CALENDLY_URL} target="_blank" rel="noopener" data-cta="calendly-inline-fallback">ouvrez-le dans un nouvel onglet</a>.
             </p>
@@ -254,11 +251,6 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
 </script>
 
 <style>
-  .px-steps-price { margin-top: 18px; display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--cream-2); }
-  .px-steps-price li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; line-height: 1.4; }
-  .px-nowrap { white-space: nowrap; }
-  .px-steps-price span[aria-hidden] { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 12px; font-weight: 800; margin-top: 1px; }
-  .px-cta-note { margin-top: 10px; font-size: 14px; opacity: 0.75; }
   .px-rdv { min-width: 0; }
   .px-rdv-sub { margin-top: 6px; font-size: 15px; opacity: 0.85; }
   .px-rdv-cal { margin-top: 16px; min-height: 700px; border-radius: 16px; background: var(--white); overflow: hidden; }

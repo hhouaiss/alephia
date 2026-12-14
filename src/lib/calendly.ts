@@ -62,12 +62,16 @@ const openInNewTab = (url: string) => {
   else window.location.href = url;
 };
 
+// Emplacement du dernier bouton cliqué (data-cta), transmis avec les étapes de réservation du popup.
+let lastLocation = 'unknown';
+
 export const initCalendly = (base: string) => {
   // Boutons : URL complète dans le href (secours), popup au clic.
   document.querySelectorAll<HTMLAnchorElement>('a[data-calendly]').forEach((a) => {
     const url = calendlyUrl(base, a.dataset.calendly || 'site');
     a.href = url;
     a.addEventListener('click', (e) => {
+      lastLocation = a.dataset.cta || `calendly-${a.dataset.calendly || 'site'}`;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nouvel onglet voulu
       e.preventDefault();
       loadCalendly()
@@ -78,8 +82,9 @@ export const initCalendly = (base: string) => {
 
   // Calendrier intégré : chargé quand la section approche de l'écran.
   const inline = document.querySelector<HTMLElement>('[data-calendly-inline]');
+  const inlineLocation = inline?.dataset.calendlyInline || 'inline';
   if (inline) {
-    const url = calendlyUrl(base, inline.dataset.calendlyInline || 'inline');
+    const url = calendlyUrl(base, inlineLocation);
     let started = false;
     const start = () => {
       if (started) return;
@@ -102,11 +107,15 @@ export const initCalendly = (base: string) => {
   }
 
   // Suivi des étapes de réservation (messages postés par l'iframe Calendly).
+  // location : inline-<type de page> pour le calendrier intégré, sinon le dernier bouton cliqué (popup).
+  // page_variant est ajouté par track().
   window.addEventListener('message', (e) => {
     if (e.origin !== CALENDLY_ORIGIN) return;
     const event = (e.data as { event?: unknown } | null)?.event;
-    if (event === 'calendly.event_type_viewed') track('rdv_view');
-    else if (event === 'calendly.date_and_time_selected') track('rdv_slot_selected');
-    else if (event === 'calendly.event_scheduled') track('rdv_booked', { event_category: 'lead', event_label: 'calendly' });
+    const inlineFrame = inline?.querySelector('iframe');
+    const location = inlineFrame && e.source === inlineFrame.contentWindow ? inlineLocation : lastLocation;
+    if (event === 'calendly.event_type_viewed') track('rdv_view', { location });
+    else if (event === 'calendly.date_and_time_selected') track('rdv_slot_selected', { location });
+    else if (event === 'calendly.event_scheduled') track('rdv_booked', { event_category: 'lead', event_label: 'calendly', location });
   });
 };
