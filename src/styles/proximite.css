@@ -254,3 +254,10 @@ un bandeau de phrases qui défile. S'appuie sur alefia.css (nl-) et studio.css (
   .px-models-list img { width: 22px; height: 22px; }
   .px-models-list .px-model-wordmark { height: 16px; }
 }
+
+/* Diagnostic offert : note sous les boutons et 3 étapes de la carte prix (home, pages villes) */
+.px-steps-price { margin-top: 18px; display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--cream-2, #f4ead6); }
+.px-steps-price li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; line-height: 1.4; }
+.px-nowrap { white-space: nowrap; }
+.px-steps-price span[aria-hidden] { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 12px; font-weight: 800; margin-top: 1px; }
+.px-cta-note { margin-top: 10px; font-size: 14px; opacity: 0.75; }

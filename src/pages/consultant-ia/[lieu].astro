@@ -3,12 +3,11 @@
 // Même offre et même formulaire que la home (60 € HT/h, POST /api/coup-de-main, source_page = /consultant-ia/<lieu>).
 // La page /expert-ia reste la landing des pubs TikTok/Instagram, en noindex (ne pas la renommer).
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import RappelForm from '../../components/site/RappelForm.astro';
-import RdvCta from '../../components/site/RdvCta.astro';
+import RdvSection from '../../components/site/RdvSection.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { MALT_URL, SITE_URL, faqSchema, reviews } from '../../data/offer';
 import type { FaqItem } from '../../data/offer';
-import { CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR, services, steps } from '../../data/proximite';
+import { CALENDLY_URL, CONDITIONS, DIAG_STEPS, PRICE_FAQ, PRICE_HT, PX_FORM_ANCHOR, PRICE_TTC, serviceOffers, services, steps } from '../../data/proximite';
 import { lieux, lieuBySlug } from '../../data/lieux';
 import type { Lieu } from '../../data/lieux';
 import { agents } from '../../data/agents';
@@ -31,8 +30,19 @@ const travel = lieu.travelIncluded
   ? `Déplacement inclus ${lieu.in}`
   : `Déplacement ${lieu.in} : frais annoncés avant de venir`;
 
+// Diagnostic offert (2026-12-14) : title et meta calculés ici (lieu.metaTitle/metaDescription ne servent plus).
+// Title (règle Léa, 2026-12-14) : au-delà de 62 caractères on retire « | Alefia », puis le prix (qui reste dans la meta).
+const TITLE_MAX = 62;
+const titleCandidates = [
+  `Consultant IA ${lieu.name} : diagnostic offert, ${PRICE_HT} € HT/h | Alefia`,
+  `Consultant IA ${lieu.name} : diagnostic offert, ${PRICE_HT} € HT/h`,
+  `Consultant IA ${lieu.name} : diagnostic offert`,
+];
+const seoTitle = titleCandidates.find((t) => t.length <= TITLE_MAX) ?? titleCandidates[titleCandidates.length - 1];
+const seoDescription = `Un consultant IA près de chez vous ${lieu.in} : diagnostic offert de 15 min, puis ${PRICE_HT} € HT de l’heure, sur place ou à distance. Sans abonnement.`;
+
 const baseFaq: FaqItem[] = [
-  { q: `Combien coûte un consultant IA ${lieu.in} ?`, a: `${PRICE_HT} € HT de l’heure (${PRICE_TTC} € TTC), sans abonnement. Sur place : 2 heures minimum. À distance : dès 1 heure. ${lieu.travelIncluded ? `Le déplacement est inclus ${lieu.in}.` : 'Les frais de déplacement sont annoncés avant de venir.'}` },
+  PRICE_FAQ,
   { q: 'Que pouvez-vous faire en une séance ?', a: 'Configurer ChatGPT, Claude, Gemini ou Copilot pour votre métier, mettre en place une première automatisation (emails, devis, factures, saisie), ou créer un assistant qui connaît vos documents. Vous repartez avec quelque chose qui fonctionne.' },
   { q: 'Faut-il des connaissances techniques ?', a: 'Non. On part de votre façon de travailler et de vos outils actuels, et on vous explique ce qu’on fait au fur et à mesure.' },
   { q: 'Pouvez-vous configurer un agent IA comme Muse, dots ou Claude Duet ?', a: 'Oui. On choisit avec vous l’agent adapté à votre besoin, on le connecte à vos outils avec les bons droits et on fixe ce qu’il peut faire seul ou non.' },
@@ -55,24 +65,24 @@ const serviceSchema = {
   '@id': `${url}#service`,
   name: `Consultant IA ${lieu.in}`,
   serviceType: 'Accompagnement IA de proximité',
-  description: lieu.metaDescription,
+  description: seoDescription,
   url,
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: place,
   audience: { '@type': 'BusinessAudience', name: 'Indépendants, commerçants, TPE et PME' },
-  offers: {
-    '@type': 'Offer',
-    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
-  },
+  offers: serviceOffers,
 };
 ---
 
 <SiteLayout
-  title={lieu.metaTitle}
-  description={lieu.metaDescription}
+  title={seoTitle}
+  description={seoDescription}
   breadcrumbs={breadcrumbs}
   variant={`consultant-ia/${lieu.slug}`}
   ctaHref={PX_FORM_ANCHOR}
+  ctaLabel="Diagnostic offert"
+  stickyLabel="Diagnostic offert · 15 min"
+  stickyCalendly={CALENDLY_URL}
   footer="proximite"
 >
   <Fragment slot="head">
@@ -95,8 +105,9 @@ const serviceSchema = {
             <h1 class="nl-h1">Un consultant IA {lieu.in}, <span class="nl-hl">qui vient chez vous.</span></h1>
             <p class="nl-lead">{lieu.intro}</p>
             <div class="nl-actions nl-actions-hero">
-              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+              <a href={CALENDLY_URL} class="nl-btn" target="_blank" rel="noopener" data-cta="calendly-lieu-hero" data-calendly="lieu-hero">Réserver mon diagnostic offert <span aria-hidden="true">→</span></a>
             </div>
+            <p class="px-cta-note">15&nbsp;min d’appel&nbsp;: ce que l’IA peut faire pour vous, et en combien d’heures. Ensuite, {PRICE_HT}&nbsp;€ HT de l’heure, chez vous {lieu.in} ou à distance.</p>
           </div>
           <aside class="nl-brief" aria-label="En bref">
             <p class="nl-brief-title">En bref</p>
@@ -104,7 +115,7 @@ const serviceSchema = {
               <li><strong>{PRICE_HT}&nbsp;€ HT de l’heure</strong>, sans abonnement</li>
               <li><strong>{travel}</strong></li>
               <li><strong>Sur place</strong> dès 2&nbsp;h, <strong>à distance</strong> dès 1&nbsp;h</li>
-              <li><strong>Rappel sous 24&nbsp;h</strong> ouvrées</li>
+              <li><strong>Diagnostic offert</strong> de 15&nbsp;min avant de commencer</li>
             </ul>
           </aside>
         </div>
@@ -225,8 +236,11 @@ const serviceSchema = {
           <p class="px-price-label">Un seul tarif, {lieu.in} comme ailleurs</p>
           <p class="px-price-amount">{PRICE_HT}&nbsp;€ <span>HT / heure</span></p>
           <p class="px-price-ttc">soit {PRICE_TTC}&nbsp;€ TTC</p>
+          <ol class="px-steps-price" aria-label="Comment ça se passe">
+            {DIAG_STEPS.map((step, i) => <li><span aria-hidden="true">{i + 1}</span><span>{step}</span></li>)}
+          </ol>
           <ul class="px-conditions">{CONDITIONS.map((c) => <li>{c}</li>)}</ul>
-          <a href={PX_FORM_ANCHOR} class="nl-btn nl-btn-full" data-cta="prix">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+          <a href={CALENDLY_URL} class="nl-btn nl-btn-full" target="_blank" rel="noopener" data-cta="calendly-lieu-prix" data-calendly="lieu-prix">Commencer par le diagnostic offert <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -248,17 +262,10 @@ const serviceSchema = {
       </div>
     </section>
 
-    <!-- ============ FORMULAIRE ============ -->
-    <section class="nl-section nl-blue nl-anchor" id="demande">
-      <div class="nl-wrap nl-funnel-grid">
-        <div class="nl-funnel-intro">
-          <h2 class="nl-h2">On passe vous voir {lieu.in}&nbsp;?</h2>
-          <p class="nl-funnel-lead">Dites-nous ce qui vous fait perdre du temps. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour en parler, sans engagement.</p>
-          <p class="nl-funnel-lead">Vous préférez rester derrière votre écran&nbsp;? On travaille aussi à distance.</p>
-          <RdvCta variant="inline" location="consultant" />
-        </div>
-        <RappelForm />
-      </div>
-    </section>
+    <!-- ============ DIAGNOSTIC OFFERT (calendrier intégré + rappel replié) ============ -->
+    <RdvSection type="lieu" title={`On passe vous voir ${lieu.in} ?`}>
+      <p class="nl-funnel-lead">Dites-nous ce qui vous fait perdre du temps. En 15 minutes, Hassan vous dit ce que l’IA peut faire pour vous, et en combien d’heures.</p>
+      <p class="nl-funnel-lead">Vous préférez rester derrière votre écran&nbsp;? On travaille aussi à distance.</p>
+    </RdvSection>
   </main>
 </SiteLayout>

@@ -2,11 +2,11 @@
 // Guide pas à pas rattaché à une fiche agent : /agent-ia/<agent>/<guide>. Contenu : src/data/guides.ts.
 // Réponse directe en tête, faits sourcés et datés, HowTo + FAQ + Article en JSON-LD.
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import RappelForm from '../../../components/site/RappelForm.astro';
+import RdvSection from '../../../components/site/RdvSection.astro';
 import RdvCta from '../../../components/site/RdvCta.astro';
 import SectionFaq from '../../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../../data/offer';
-import { PRICE_HT, PX_FORM_ANCHOR } from '../../../data/proximite';
+import { CALENDLY_URL, PRICE_HT, PX_FORM_ANCHOR } from '../../../data/proximite';
 import { agentBySlug, frDate } from '../../../data/agents';
 import type { AgentPage } from '../../../data/agents';
 import { guides, guidesFor } from '../../../data/guides';
@@ -30,6 +30,11 @@ const verified = frDate(guide.verifiedAt);
 const siblings = guidesFor(agent.slug).filter((g) => g.slug !== guide.slug);
 const linkedAutos = automatisations.filter((a) => a.agents.includes(agent.slug)).slice(0, 3);
 const [h1Before, h1After] = guide.h1.split(guide.highlight);
+const rdv = {
+  title: `${agent.name} pour votre activité ?`,
+  label: `Réserver mon diagnostic ${agent.name} offert`,
+  note: `15 min d’appel : ce que ${agent.name} peut faire pour votre activité, et en combien d’heures on le configure. Ensuite, ${PRICE_HT} € HT de l’heure si on travaille ensemble.`,
+};
 
 const faq = [
   ...guide.faq,
@@ -75,6 +80,9 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
   breadcrumbs={breadcrumbs}
   variant={`agent-ia/${agent.slug}/${guide.slug}`}
   ctaHref={PX_FORM_ANCHOR}
+  ctaLabel="Diagnostic offert"
+  stickyLabel="Diagnostic offert · 15 min"
+  stickyCalendly={CALENDLY_URL}
   footer="proximite"
 >
   <Fragment slot="head">
@@ -99,11 +107,7 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
             <p class="lc-answer-title">En bref</p>
             <p>{guide.answer}</p>
           </div>
-          <RdvCta
-            location={`guide-haut`}
-            title={`Vous voulez utiliser ${agent.name} pour votre activité ?`}
-            text={`On configure ${agent.name} avec vous : consignes, autorisations, premières tâches utiles. À distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 15 minutes pour en parler.`}
-          />
+          <RdvCta location="guide-haut" {...rdv} />
         </div>
       </div>
     </section>
@@ -133,6 +137,13 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
       </section>
     ))}
 
+    <!-- ============ DIAGNOSTIC (fin de guide, avant la FAQ) ============ -->
+    <section class="nl-section">
+      <div class="nl-wrap lc-guide">
+        <RdvCta location="guide-fin" {...rdv} />
+      </div>
+    </section>
+
     <SectionFaq items={faq} title={`${guide.label} : vos questions`} />
 
     <!-- ============ SOURCES ============ -->
@@ -161,16 +172,9 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
       </div>
     </section>
 
-    <!-- ============ FORMULAIRE ============ -->
-    <section class="nl-section nl-blue nl-anchor" id="demande">
-      <div class="nl-wrap nl-funnel-grid">
-        <div class="nl-funnel-intro">
-          <h2 class="nl-h2">On configure {agent.name} avec vous&nbsp;?</h2>
-          <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour voir ce que {agent.name} peut faire pour votre activité, et ce qu’il vaut mieux garder pour vous.</p>
-          <RdvCta variant="inline" location="guide" />
-        </div>
-        <RappelForm />
-      </div>
-    </section>
+    <!-- ============ DIAGNOSTIC OFFERT (calendrier intégré + rappel replié) ============ -->
+    <RdvSection type="guide" title={`On configure ${agent.name} avec vous ?`}>
+      <p class="nl-funnel-lead">En 15 minutes, Hassan regarde avec vous ce que {agent.name} peut faire pour votre activité, ce qu’il vaut mieux garder pour vous, et combien d’heures il faut pour le configurer.</p>
+    </RdvSection>
   </main>
 </SiteLayout>

@@ -1,0 +1,58 @@
+---
+// Bas de page « diagnostic offert » des pages SEO (même parcours que la home) :
+// colonne de gauche libre (slot), calendrier Calendly intégré chargé à l'approche, rappel court replié en secours.
+// Initialise aussi les boutons [data-calendly] de la page (popup) : à placer une seule fois par page.
+// La section porte l'id "demande" (ancre des CTA, formulaire de rappel).
+import RappelForm from './RappelForm.astro';
+import { CALENDLY_URL, PRICE_HT } from '../../data/proximite';
+
+interface Props {
+  /** Type de page pour le suivi du calendrier intégré : location = inline-<type>. */
+  type: string;
+  title: string;
+}
+const { type, title } = Astro.props;
+---
+
+<section class="nl-section nl-blue nl-anchor" id="demande">
+  <div class="nl-wrap nl-funnel-grid">
+    <div class="nl-funnel-intro">
+      <h2 class="nl-h2">{title}</h2>
+      <slot />
+    </div>
+
+    <div class="rdv-col">
+      <p class="nl-q rdv-col-title">Choisissez votre créneau</p>
+      <p class="rdv-col-sub">Appel de diagnostic offert, 15&nbsp;min. Ensuite {PRICE_HT}&nbsp;€ HT de l’heure, seulement si vous continuez.</p>
+      <div class="rdv-cal" data-calendly-inline={`inline-${type}`}>
+        <p class="rdv-cal-fallback" data-calendly-fallback>
+          Le calendrier se charge… S’il ne s’affiche pas, <a href={CALENDLY_URL} target="_blank" rel="noopener" data-cta={`calendly-inline-fallback-${type}`}>ouvrez-le dans un nouvel onglet</a>.
+        </p>
+      </div>
+      <details class="rdv-alt">
+        <summary data-cta={`rappel-details-${type}`}>Vous préférez qu’on vous rappelle&nbsp;? Laissez juste votre numéro</summary>
+        <RappelForm short title="On vous rappelle" sub="Votre nom et votre numéro, c’est tout." />
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCalendly } from '../../lib/calendly';
+  import { CALENDLY_URL } from '../../data/proximite';
+  initCalendly(CALENDLY_URL);
+</script>
+
+<style>
+  .rdv-col { min-width: 0; }
+  .rdv-col-sub { margin-top: 6px; font-size: 15px; opacity: 0.85; }
+  .rdv-cal { margin-top: 16px; min-height: 700px; border-radius: 16px; background: var(--white); overflow: hidden; }
+  .rdv-cal :global(.calendly-inline-widget), .rdv-cal :global(iframe) { width: 100%; min-height: 700px; height: 700px; border: 0; }
+  .rdv-cal-fallback { padding: 24px; color: var(--ink); }
+  .rdv-cal-fallback a { color: var(--blue); font-weight: 700; text-decoration: underline; }
+  .rdv-alt { margin-top: 20px; }
+  .rdv-alt summary { cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .rdv-alt[open] summary { margin-bottom: 16px; }
+  /* Popup Calendly ouvert : la barre collante et le retour en haut ne passent pas par-dessus. */
+  :global(body:has(.calendly-overlay) #nl-sticky), :global(body:has(.calendly-overlay) #nl-totop) { display: none; }
+</style>

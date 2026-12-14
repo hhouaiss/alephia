@@ -2,11 +2,10 @@
 // Page SEO/GEO "Automatisation" : une tâche concrète par page (façon Zapier). Contenu : src/data/automatisations.ts.
 // Vend la mise en place à l'heure (60 € HT/h) avec le formulaire de rappel (source_page = /automatisation/<slug>).
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import RappelForm from '../../components/site/RappelForm.astro';
-import RdvCta from '../../components/site/RdvCta.astro';
+import RdvSection from '../../components/site/RdvSection.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../data/offer';
-import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { CALENDLY_URL, PRICE_FAQ, PRICE_HT, PX_FORM_ANCHOR, serviceOffers } from '../../data/proximite';
 import { automatisations, automatisationBySlug } from '../../data/automatisations';
 import type { Automatisation } from '../../data/automatisations';
 import { agentBySlug } from '../../data/agents';
@@ -28,6 +27,7 @@ const [h1Before, h1After] = auto.h1.split(auto.highlight);
 
 const faq = [
   ...auto.faq,
+  PRICE_FAQ,
   { q: 'Pouvez-vous le mettre en place pour moi ?', a: `Oui. On le met en place avec vous, sur place en Île-de-France (2 heures minimum) ou à distance (dès 1 heure), à ${PRICE_HT} € HT de l’heure, sans abonnement. Le nombre d’heures est annoncé avant de commencer.` },
 ];
 
@@ -54,10 +54,7 @@ const serviceSchema = {
   url,
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
-  offers: {
-    '@type': 'Offer',
-    priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE_HT, priceCurrency: 'EUR', unitText: 'heure', valueAddedTaxIncluded: false },
-  },
+  offers: serviceOffers,
 };
 ---
 
@@ -67,6 +64,9 @@ const serviceSchema = {
   breadcrumbs={breadcrumbs}
   variant={`automatisation/${auto.slug}`}
   ctaHref={PX_FORM_ANCHOR}
+  ctaLabel="Diagnostic offert"
+  stickyLabel="Diagnostic offert · 15 min"
+  stickyCalendly={CALENDLY_URL}
   footer="proximite"
 >
   <Fragment slot="head">
@@ -132,6 +132,10 @@ const serviceSchema = {
           {auto.how.map((s) => <li><strong>{s.title}</strong><span>{s.desc}</span></li>)}
         </ol>
       </div>
+      <div class="nl-wrap lc-diag">
+        <a href={CALENDLY_URL} class="nl-btn" target="_blank" rel="noopener" data-cta="calendly-auto-milieu" data-calendly="auto-milieu">Réserver mon diagnostic offert <span aria-hidden="true">→</span></a>
+        <p class="px-cta-note">15&nbsp;min d’appel&nbsp;: on regarde comment {auto.diagTask} dans votre cas, et en combien d’heures. Ensuite, {PRICE_HT}&nbsp;€ HT de l’heure.</p>
+      </div>
     </section>
 
     <!-- ============ OUTILS ============ -->
@@ -193,16 +197,14 @@ const serviceSchema = {
       </div>
     </section>
 
-    <!-- ============ FORMULAIRE ============ -->
-    <section class="nl-section nl-blue nl-anchor" id="demande">
-      <div class="nl-wrap nl-funnel-grid">
-        <div class="nl-funnel-intro">
-          <h2 class="nl-h2">On le met en place pour vous&nbsp;?</h2>
-          <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour regarder vos outils et vous dire combien d’heures il faut, avant de commencer.</p>
-          <RdvCta variant="inline" location="automatisation" />
-        </div>
-        <RappelForm />
-      </div>
-    </section>
+    <!-- ============ DIAGNOSTIC OFFERT (calendrier intégré + rappel replié) ============ -->
+    <RdvSection type="auto" title="On le met en place pour vous ?">
+      <p class="nl-funnel-lead">En 15 minutes, Hassan regarde vos outils et vous dit combien d’heures il faut, avant de commencer.</p>
+    </RdvSection>
   </main>
 </SiteLayout>
+
+<style>
+  .lc-diag { margin-top: 32px; display: grid; justify-items: start; gap: 2px; }
+  .lc-diag .nl-btn { max-width: 100%; white-space: normal; }
+</style>
