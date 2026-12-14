@@ -25,9 +25,12 @@ interface Props {
   footer?: 'minimal' | 'proximite' | 'adv' | 'conseil' | 'studio' | 'formation';
   // Image de partage (réseaux sociaux)
   image?: string;
+  // URL Calendly : la barre collante ouvre la prise de rendez-vous au lieu de descendre au formulaire (home).
+  // Absente par défaut : comportement inchangé sur les autres pages.
+  stickyCalendly?: string;
 }
 
-const { title, description, noindex = false, breadcrumbs = [], variant, stickyCta = true, ctaHref = '/#demande', stickyLabel = 'Être rappelé sous 24 h', footer = 'formation', image } = Astro.props;
+const { title, description, noindex = false, breadcrumbs = [], variant, stickyCta = true, ctaHref = '/#demande', stickyLabel = 'Être rappelé sous 24 h', footer = 'formation', image, stickyCalendly } = Astro.props;
 ---
 
 <Layout title={title} description={description} noindex={noindex} breadcrumbs={breadcrumbs} image={image ?? (footer === 'studio' ? undefined : '/og-image.jpg')}>
@@ -62,7 +65,11 @@ const { title, description, noindex = false, breadcrumbs = [], variant, stickyCt
     {stickyCta && (
       <!-- CTA collant mobile, masqué sur le hero et sur le tunnel -->
       <div id="nl-sticky" class="nl-sticky" aria-hidden="true">
-        <a href="#demande" tabindex="-1" class="nl-btn nl-btn-full" data-cta="sticky">{stickyLabel} <span aria-hidden="true">→</span></a>
+        {stickyCalendly ? (
+          <a href={stickyCalendly} target="_blank" rel="noopener" tabindex="-1" class="nl-btn nl-btn-full" data-cta="calendly-sticky" data-calendly="sticky">{stickyLabel} <span aria-hidden="true">→</span></a>
+        ) : (
+          <a href="#demande" tabindex="-1" class="nl-btn nl-btn-full" data-cta="sticky">{stickyLabel} <span aria-hidden="true">→</span></a>
+        )}
       </div>
     )}
   </div>
