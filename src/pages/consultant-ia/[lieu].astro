@@ -4,6 +4,7 @@
 // La page /expert-ia reste la landing des pubs TikTok/Instagram, en noindex (ne pas la renommer).
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import RappelForm from '../../components/site/RappelForm.astro';
+import RdvCta from '../../components/site/RdvCta.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { MALT_URL, SITE_URL, faqSchema, reviews } from '../../data/offer';
 import type { FaqItem } from '../../data/offer';
@@ -254,6 +255,7 @@ const serviceSchema = {
           <h2 class="nl-h2">On passe vous voir {lieu.in}&nbsp;?</h2>
           <p class="nl-funnel-lead">Dites-nous ce qui vous fait perdre du temps. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour en parler, sans engagement.</p>
           <p class="nl-funnel-lead">Vous préférez rester derrière votre écran&nbsp;? On travaille aussi à distance.</p>
+          <RdvCta variant="inline" location="consultant" />
         </div>
         <RappelForm />
       </div>

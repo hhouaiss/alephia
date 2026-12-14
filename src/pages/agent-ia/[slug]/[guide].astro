@@ -3,6 +3,7 @@
 // Réponse directe en tête, faits sourcés et datés, HowTo + FAQ + Article en JSON-LD.
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import RappelForm from '../../../components/site/RappelForm.astro';
+import RdvCta from '../../../components/site/RdvCta.astro';
 import SectionFaq from '../../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../../data/offer';
 import { PRICE_HT, PX_FORM_ANCHOR } from '../../../data/proximite';
@@ -98,6 +99,11 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
             <p class="lc-answer-title">En bref</p>
             <p>{guide.answer}</p>
           </div>
+          <RdvCta
+            location={`guide-haut`}
+            title={`Vous voulez utiliser ${agent.name} pour votre activité ?`}
+            text={`On configure ${agent.name} avec vous : consignes, autorisations, premières tâches utiles. À distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 30 minutes pour en parler.`}
+          />
         </div>
       </div>
     </section>
@@ -161,6 +167,7 @@ const howToSchema = stepsBlock && stepsBlock.kind === 'steps' ? {
         <div class="nl-funnel-intro">
           <h2 class="nl-h2">On configure {agent.name} avec vous&nbsp;?</h2>
           <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour voir ce que {agent.name} peut faire pour votre activité, et ce qu’il vaut mieux garder pour vous.</p>
+          <RdvCta variant="inline" location="guide" />
         </div>
         <RappelForm />
       </div>
