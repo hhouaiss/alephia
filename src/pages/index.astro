@@ -6,7 +6,7 @@ import VideoPlayer from '../components/site/VideoPlayer.astro';
 import SectionFaq from '../components/site/SectionFaq.astro';
 import { MALT_URL, SITE_URL, faqSchema, reviews } from '../data/offer';
 import {
-  CONDITIONS, PRICE_HT, PRICE_TTC, PX_FORM_ANCHOR,
+  CALENDLY_URL, CONDITIONS, PRICE_HT, PRICE_TTC,
   example, homeFaq, included, mottos, services, steps,
 } from '../data/proximite';
 import '../styles/studio.css';
@@ -14,7 +14,8 @@ import '../styles/proximite.css';
 
 // Home depuis le 2026-12-09 : Alefia, partenaire IA de proximité en Île-de-France (60 € HT/h).
 // Ancienne home conseil IA archivée sur /archive/conseil (noindex).
-// Une seule promesse, un prix affiché, un formulaire court (POST /api/coup-de-main).
+// Une seule promesse, un prix affiché. Depuis le 2026-12-14 (test) : prise de rendez-vous Calendly
+// (popup au clic, calendrier intégré en bas, src/lib/calendly.ts) ; le rappel reste en secours (formulaire court).
 const seoTitle = 'Besoin d’un coup de main avec l’IA ? On vient. | Alefia, Île-de-France';
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -35,8 +36,9 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
   title={seoTitle}
   description={seoDescription}
   variant="proximite"
-  ctaHref={PX_FORM_ANCHOR}
-  stickyLabel="Être rappelé sous 24 h"
+  ctaHref={CALENDLY_URL}
+  stickyLabel="Diagnostic offert · 15 min"
+  stickyCalendly={CALENDLY_URL}
   footer="proximite"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
@@ -45,8 +47,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
     <div class="nl-wrap nl-top-inner">
       <Logo />
       <nav class="nl-top-right" aria-label="Accès rapide">
-        <a href="#prix" class="px-top-link" data-cta="header-tarif">Tarif <strong>60&nbsp;€/h</strong></a>
-        <a href={PX_FORM_ANCHOR} class="nl-top-cta px-top-cta" data-cta="header">Être rappelé</a>
+        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="nl-top-cta px-top-cta" data-cta="calendly-header" data-calendly="header">Diagnostic offert</a>
       </nav>
     </div>
   </header>
@@ -61,7 +62,8 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
           <p class="px-lead">On vous aide à utiliser l’IA pour gagner du temps et vous simplifier le quotidien.</p>
           <p class="px-lead-2">Indépendant, commerçant ou dirigeant&nbsp;: on vient chez vous, dans vos locaux, ou on travaille à distance.</p>
           <div class="px-hero-ctas">
-            <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener" class="nl-btn" data-cta="calendly-hero" data-calendly="hero">Réserver mon diagnostic offert <span aria-hidden="true">→</span></a>
+            <p class="px-cta-note">15&nbsp;min d’appel de diagnostic&nbsp;: ce que l’IA peut faire pour vous, et en combien d’heures. Ensuite, {PRICE_HT}&nbsp;€ HT de l’heure si on travaille ensemble.</p>
           </div>
           <div class="px-models">
             <p class="px-models-label">On vous aide à tirer le meilleur de</p>
@@ -136,7 +138,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
           <img src="/images/team/hassan-hero.webp" alt="Hassan Houaiss, fondateur d’Alefia" width="800" height="800" loading="lazy" />
         </div>
         <div class="px-who-text">
-          <h2 class="nl-h2">Derrière Alefia, il y a un humain. Et il vous rappelle.</h2>
+          <h2 class="nl-h2">Derrière Alefia, il y a un humain. Et c’est lui que vous aurez en face.</h2>
           <div class="px-who-bio">
             <p>Je suis Hassan, fondateur d’Alefia.</p>
             <p>J’ai passé 10 ans dans le digital, notamment pour de grandes banques comme BNP Paribas, Hello bank! et le Crédit Mutuel. Depuis, je forme et j’accompagne des équipes sur l’IA.</p>
@@ -144,7 +146,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
             <p>Pas besoin d’être une grande entreprise pour avoir les bons outils. Et pas besoin de comprendre comment tout fonctionne pour en profiter.</p>
           </div>
           <p class="px-who-sign">Hassan Houaiss · Fondateur d’Alefia</p>
-          <a href={PX_FORM_ANCHOR} class="nl-btn px-btn-amber" data-cta="qui">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+          <a href={CALENDLY_URL} target="_blank" rel="noopener" class="nl-btn px-btn-amber" data-cta="calendly-qui" data-calendly="qui">Réserver un appel avec Hassan <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -180,11 +182,16 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
             <p class="px-price-label">Un seul tarif, pour tout</p>
             <p class="px-price-amount">{PRICE_HT}&nbsp;€ <span>HT / heure</span></p>
             <p class="px-price-ttc">soit {PRICE_TTC}&nbsp;€ TTC</p>
+            <ol class="px-steps-price" aria-label="Comment ça se passe">
+              <li><span aria-hidden="true">1</span><span>Diagnostic offert (15&nbsp;min)</span></li>
+              <li><span aria-hidden="true">2</span><span>Estimation en heures, avant de commencer</span></li>
+              <li><span aria-hidden="true">3</span><span>On travaille ensemble à <span class="px-nowrap">{PRICE_HT}&nbsp;€&nbsp;HT/h</span>, facturé après</span></li>
+            </ol>
             <ul class="px-included">{included.map((i) => <li>{i}</li>)}</ul>
             <p class="px-price-big">Besoin de 2 heures&nbsp;? Prenez 2 heures.<br />Besoin de 10 heures&nbsp;? Prenez 10 heures.</p>
             <p class="px-price-no">Pas d’abonnement imposé. Pas d’engagement sur plusieurs mois.</p>
             <ul class="px-conditions">{CONDITIONS.map((c) => <li>{c}</li>)}</ul>
-            <a href={PX_FORM_ANCHOR} class="nl-btn nl-btn-full" data-cta="prix">Être rappelé sous 24&nbsp;h <span aria-hidden="true">→</span></a>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener" class="nl-btn nl-btn-full" data-cta="calendly-prix" data-calendly="prix">Commencer par le diagnostic offert <span aria-hidden="true">→</span></a>
           </div>
 
           <div class="px-price-side">
@@ -210,7 +217,7 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
     <!-- ============ FAQ (juste avant le formulaire) ============ -->
     <SectionFaq items={homeFaq} title="Avant de nous appeler" mist />
 
-    <!-- ============ 7. ZONE + FORMULAIRE ============ -->
+    <!-- ============ 7. ZONE + PRISE DE RENDEZ-VOUS ============ -->
     <section class="nl-section nl-blue nl-anchor" id="demande">
       <div class="nl-wrap nl-funnel-grid">
         <div class="nl-funnel-intro">
@@ -222,8 +229,45 @@ const seoDescription = 'Alefia aide les indépendants et les petites entreprises
           </ul>
         </div>
 
-        <RappelForm />
+        <div class="px-rdv">
+          <p class="nl-q px-rdv-title">Choisissez votre créneau</p>
+          <p class="px-rdv-sub">Appel de diagnostic offert, 15&nbsp;min. Ensuite {PRICE_HT}&nbsp;€ HT de l’heure, seulement si vous continuez.</p>
+          <div class="px-rdv-cal" data-calendly-inline="inline">
+            <p class="px-rdv-fallback" data-calendly-fallback>
+              Le calendrier se charge… S’il ne s’affiche pas, <a href={CALENDLY_URL} target="_blank" rel="noopener" data-cta="calendly-inline-fallback">ouvrez-le dans un nouvel onglet</a>.
+            </p>
+          </div>
+          <details class="px-rdv-alt">
+            <summary data-cta="rappel-details">Vous préférez qu’on vous rappelle&nbsp;? Laissez juste votre numéro</summary>
+            <RappelForm short title="On vous rappelle" sub="Votre nom et votre numéro, c’est tout." />
+          </details>
+        </div>
       </div>
     </section>
   </main>
 </SiteLayout>
+
+<script>
+  import { initCalendly } from '../lib/calendly';
+  import { CALENDLY_URL } from '../data/proximite';
+  initCalendly(CALENDLY_URL);
+</script>
+
+<style>
+  .px-steps-price { margin-top: 18px; display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--cream-2); }
+  .px-steps-price li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; line-height: 1.4; }
+  .px-nowrap { white-space: nowrap; }
+  .px-steps-price span[aria-hidden] { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 12px; font-weight: 800; margin-top: 1px; }
+  .px-cta-note { margin-top: 10px; font-size: 14px; opacity: 0.75; }
+  .px-rdv { min-width: 0; }
+  .px-rdv-sub { margin-top: 6px; font-size: 15px; opacity: 0.85; }
+  .px-rdv-cal { margin-top: 16px; min-height: 700px; border-radius: 16px; background: var(--white); overflow: hidden; }
+  .px-rdv-cal :global(.calendly-inline-widget), .px-rdv-cal :global(iframe) { width: 100%; min-height: 700px; height: 700px; border: 0; }
+  .px-rdv-fallback { padding: 24px; color: var(--ink); }
+  .px-rdv-fallback a { color: var(--blue); font-weight: 700; text-decoration: underline; }
+  .px-rdv-alt { margin-top: 20px; }
+  .px-rdv-alt summary { cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .px-rdv-alt[open] summary { margin-bottom: 16px; }
+  /* Popup Calendly ouvert : la barre collante et le retour en haut ne doivent pas passer par-dessus. */
+  :global(body:has(.calendly-overlay) #nl-sticky), :global(body:has(.calendly-overlay) #nl-totop) { display: none; }
+</style>
