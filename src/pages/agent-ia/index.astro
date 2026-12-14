@@ -3,6 +3,7 @@
 // Le tableau est la partie la plus reprise par les moteurs de réponse IA : le garder à jour à chaque sortie.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import RappelForm from '../../components/site/RappelForm.astro';
+import RdvCta from '../../components/site/RdvCta.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../data/offer';
 import type { FaqItem } from '../../data/offer';
@@ -122,6 +123,7 @@ const breadcrumbs = [
         <div class="nl-funnel-intro">
           <h2 class="nl-h2">Quel agent pour vous&nbsp;?</h2>
           <p class="nl-funnel-lead">Dites-nous comment vous travaillez. Hassan vous rappelle sous 24&nbsp;heures ouvrées et vous dit franchement lequel vaut le coup, ou s’il y a plus simple.</p>
+          <RdvCta variant="inline" location="agents" />
         </div>
         <RappelForm />
       </div>

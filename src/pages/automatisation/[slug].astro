@@ -3,6 +3,7 @@
 // Vend la mise en place à l'heure (60 € HT/h) avec le formulaire de rappel (source_page = /automatisation/<slug>).
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import RappelForm from '../../components/site/RappelForm.astro';
+import RdvCta from '../../components/site/RdvCta.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../data/offer';
 import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
@@ -198,6 +199,7 @@ const serviceSchema = {
         <div class="nl-funnel-intro">
           <h2 class="nl-h2">On le met en place pour vous&nbsp;?</h2>
           <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour regarder vos outils et vous dire combien d’heures il faut, avant de commencer.</p>
+          <RdvCta variant="inline" location="automatisation" />
         </div>
         <RappelForm />
       </div>

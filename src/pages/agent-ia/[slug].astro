@@ -4,9 +4,10 @@
 // Faits sourcés et datés : c'est ce qui fait citer la page par les moteurs de réponse IA.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import RappelForm from '../../components/site/RappelForm.astro';
+import RdvCta from '../../components/site/RdvCta.astro';
 import SectionFaq from '../../components/site/SectionFaq.astro';
 import { SITE_URL, faqSchema } from '../../data/offer';
-import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+import { CALENDLY_URL, PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
 import { FRANCE_LABEL, agents, frDate } from '../../data/agents';
 import type { AgentPage } from '../../data/agents';
 import { departements } from '../../data/lieux';
@@ -86,7 +87,8 @@ const articleSchema = {
             <p class="nl-lead">{agent.definition}</p>
             <p class={`lc-status lc-status-${agent.france}`}>{FRANCE_LABEL[agent.france]} · {agent.franceNote}</p>
             <div class="nl-actions nl-actions-hero">
-              <a href={PX_FORM_ANCHOR} class="nl-btn" data-cta="hero">Me faire aider à le configurer <span aria-hidden="true">→</span></a>
+              <a href={CALENDLY_URL} class="nl-btn" target="_blank" rel="noopener" data-cta="calendly-agent-hero">Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+              <a href={PX_FORM_ANCHOR} class="nl-btn st-btn-ghost" data-cta="hero">Être rappelé</a>
             </div>
           </div>
           <aside class="nl-brief" aria-label="En bref">
@@ -238,6 +240,7 @@ const articleSchema = {
         <div class="nl-funnel-intro">
           <h2 class="nl-h2">On configure {agent.name} avec vous&nbsp;?</h2>
           <p class="nl-funnel-lead">Laissez votre numéro. Hassan vous rappelle sous 24&nbsp;heures ouvrées pour voir si {agent.name} est le bon outil pour vous, ou s’il y a plus simple.</p>
+          <RdvCta variant="inline" location="agent" />
         </div>
         <RappelForm />
       </div>

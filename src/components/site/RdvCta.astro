@@ -1,0 +1,45 @@
+---
+// Prise de rendez-vous Calendly (appel de 30 min), en plus du formulaire de rappel.
+// variant "box" : encart en haut de page (guides, fiches) ; "inline" : ligne dans la section bleue du formulaire.
+// Les clics sont suivis par SiteLayout via data-cta (événement cta_click, location calendly-…).
+import { CALENDLY_URL, PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
+
+interface Props {
+  location: string;
+  variant?: 'box' | 'inline';
+  title?: string;
+  text?: string;
+}
+const {
+  location,
+  variant = 'box',
+  title = 'Vous voulez l’utiliser pour votre activité ?',
+  text = `On le configure avec vous, à distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 30 minutes pour en parler.`,
+} = Astro.props;
+---
+
+{variant === 'box' ? (
+  <aside class="rdv-box" aria-label="Prendre rendez-vous">
+    <p class="rdv-title">{title}</p>
+    <p class="rdv-text">{text}</p>
+    <div class="rdv-actions">
+      <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+      <a href={PX_FORM_ANCHOR} class="rdv-alt" data-cta={`rappel-${location}`}>ou être rappelé</a>
+    </div>
+  </aside>
+) : (
+  <div class="rdv-inline">
+    <p>Vous préférez choisir votre créneau&nbsp;?</p>
+    <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+  </div>
+)}
+
+<style>
+  .rdv-box { margin-top: 24px; padding: 20px 22px; border-radius: 16px; background: var(--blue); color: var(--white); }
+  .rdv-title { font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .rdv-text { margin-top: 8px; font-size: 16px; line-height: 1.55; opacity: 0.92; }
+  .rdv-actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .rdv-alt { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .rdv-inline { margin-top: 24px; display: grid; gap: 12px; justify-items: start; }
+  .rdv-inline p { font-weight: 700; }
+</style>

@@ -2,6 +2,7 @@
 // Sommaire des automatisations (façon Zapier) : toutes les tâches, regroupées par catégorie.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import RappelForm from '../../components/site/RappelForm.astro';
+import RdvCta from '../../components/site/RdvCta.astro';
 import { SITE_URL } from '../../data/offer';
 import { PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
 import { AUTOMATISATION_CATEGORIES, automatisations } from '../../data/automatisations';
@@ -97,6 +98,7 @@ const breadcrumbs = [
         <div class="nl-funnel-intro">
           <h2 class="nl-h2">Une tâche vous prend trop de temps&nbsp;?</h2>
           <p class="nl-funnel-lead">Racontez-nous. Hassan vous rappelle sous 24&nbsp;heures ouvrées et vous dit franchement si l’IA peut vous aider, et en combien d’heures.</p>
+          <RdvCta variant="inline" location="automatisations" />
         </div>
         <RappelForm />
       </div>
