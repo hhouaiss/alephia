@@ -1,5 +1,5 @@
 ---
-// Prise de rendez-vous Calendly (appel de 30 min), en plus du formulaire de rappel.
+// Prise de rendez-vous Calendly (appel de 15 min), en plus du formulaire de rappel.
 // variant "box" : encart en haut de page (guides, fiches) ; "inline" : ligne dans la section bleue du formulaire.
 // Les clics sont suivis par SiteLayout via data-cta (événement cta_click, location calendly-…).
 import { CALENDLY_URL, PRICE_HT, PX_FORM_ANCHOR } from '../../data/proximite';
@@ -14,7 +14,7 @@ const {
   location,
   variant = 'box',
   title = 'Vous voulez l’utiliser pour votre activité ?',
-  text = `On le configure avec vous, à distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 30 minutes pour en parler.`,
+  text = `On le configure avec vous, à distance dès 1 heure ou sur place en Île-de-France, à ${PRICE_HT} € HT de l’heure. Commencez par un appel de 15 minutes pour en parler.`,
 } = Astro.props;
 ---
 
@@ -23,14 +23,14 @@ const {
     <p class="rdv-title">{title}</p>
     <p class="rdv-text">{text}</p>
     <div class="rdv-actions">
-      <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+      <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 15 min <span aria-hidden="true">→</span></a>
       <a href={PX_FORM_ANCHOR} class="rdv-alt" data-cta={`rappel-${location}`}>ou être rappelé</a>
     </div>
   </aside>
 ) : (
   <div class="rdv-inline">
     <p>Vous préférez choisir votre créneau&nbsp;?</p>
-    <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+    <a href={CALENDLY_URL} class="nl-btn nl-btn-amber" target="_blank" rel="noopener" data-cta={`calendly-${location}`}>Réserver un appel de 15 min <span aria-hidden="true">→</span></a>
   </div>
 )}
 

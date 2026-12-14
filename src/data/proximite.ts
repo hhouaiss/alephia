@@ -3,8 +3,8 @@
 // Règles : pas de tiret cadratin, rien de fictif (l'exemple chiffré est présenté comme un exemple).
 
 export const PX_FORM_ANCHOR = '#demande';
-/** Prise de rendez-vous directe (appel de 30 min) : en plus du formulaire de rappel sur les pages SEO */
-export const CALENDLY_URL = 'https://calendly.com/meet-alefia/30min';
+/** Prise de rendez-vous directe (appel de 15 min) : en plus du formulaire de rappel sur les pages SEO */
+export const CALENDLY_URL = 'https://calendly.com/meet-alefia/15min';
 
 // Tarif et conditions. À VALIDER par Hassan avant mise en ligne (minimum et déplacement).
 export const PRICE_HT = 60;
